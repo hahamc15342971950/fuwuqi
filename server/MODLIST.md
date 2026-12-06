@@ -16,11 +16,17 @@ server/
 | 文件 | 处理 | 原因 |
 | --- | --- | --- |
 | `create_ltab-4.1.0.jar` | 删除 | 与 4.1.1 同 modId 重复，服务端会报冲突 |
+| `sodium-neoforge-0.8.12` | 服务端移除 | 纯客户端渲染优化，服务端没有 LWJGL，加载即 `NoClassDefFoundError: org/lwjgl/Version` |
+| `vista-1.21.1-5.5.6` | 打补丁保留 | 与 Sable 的 `TrackedEntityMixin` 抢同一个注入点，服务端 `Done` 后 1 秒 FATAL 关服。只移除它自己的 `ChunkMapTrackedEntityMixin` 一条，方块与其余功能照常 |
 | `aeronautics_flashback-1.0.2.jar` | 删除 | 必需前置 Flashback 缺失，客户端专用（录像回放） |
 | `createrailwaysnavigator-*.jar` | 删除 | 必需前置 DragonLib 缺失，服务端会直接崩 |
 | `cc-tweaked-*1.122.0.jar.disabled` | 未包含 | 本身就是禁用状态，保留 1.120.2 |
 
 其余依赖（flywheel、ponder、simulated、aeronautics、sablecompanion、create_factory_abstractions）都已在对应模组的 `META-INF/jarjar/` 里内置，无需单独放。
+
+**Sable 保持原版，一个字节没动。** 冲突是从 Vista 一侧解除的，因为 Sable 是整个整合包的地基（载具、物理、传动全靠它）。
+
+`smsn`（Save My Shit Network）也在服务端保留，它拦住模组的联网检查，避免国内网络下启动卡住或被网络问题拖崩。
 
 ## KubeJS 内容
 
