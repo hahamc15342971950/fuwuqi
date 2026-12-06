@@ -1,3 +1,8 @@
-scratch/
+# 构建目录（源码在这里 clone，产物另行提交到 site/scratch）
+/scratch/
 node_modules/
 *.tar.gz
+*.log
+
+# 但站点里的构建产物要提交
+!site/scratch/

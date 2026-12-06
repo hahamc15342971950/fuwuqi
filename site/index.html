@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCMC · 一体化服务器</title>
+<meta name="description" content="Git 代码托管、Minecraft 服务端、Scratch 创作台、个人主页，一套脚本全部跑起来。">
+<meta property="og:title" content="SCMC · 一体化服务器">
+<meta property="og:description" content="Git + Minecraft + Scratch + 主页，一条命令部署。">
+<style>
+:root{
+  --bg:#07080d; --panel:rgba(18,22,34,.82); --line:rgba(120,180,255,.16);
+  --txt:#e8eefc; --dim:#8b97b5; --blue:#4d9dff; --purple:#8b5cf6; --green:#37e69a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;background:var(--bg);color:var(--txt);
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background-image:
+    radial-gradient(900px 500px at 15% -10%,rgba(77,157,255,.16),transparent 60%),
+    radial-gradient(700px 500px at 90% 0%,rgba(139,92,246,.14),transparent 60%),
+    linear-gradient(rgba(120,180,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,180,255,.045) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px;
+  padding:48px 18px 64px;
+}
+.wrap{max-width:1060px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.3em;color:var(--blue);text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(28px,6vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+h1 span{background:linear-gradient(100deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);margin-top:12px;font-size:14.5px;line-height:1.75;max-width:620px}
+.bar{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 30px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+.dot{width:7px;height:7px;border-radius:50%;background:#3a4258;flex:none}
+.dot.on{background:var(--green);box-shadow:0 0 10px rgba(55,230,154,.7)}
+.dot.off{background:#ff5d73;box-shadow:0 0 10px rgba(255,93,115,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.card{position:relative;display:flex;flex-direction:column;gap:11px;padding:20px;
+  border-radius:17px;background:var(--panel);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:.22s ease;text-decoration:none;color:inherit;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:rgba(120,180,255,.45);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.card::after{content:"";position:absolute;inset:0 auto auto 0;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--blue),var(--purple));opacity:.55}
+.tag{font-size:10.5px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.card h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.card p{font-size:13px;color:var(--dim);line-height:1.65}
+.meta{display:flex;flex-direction:column;gap:5px;margin-top:auto;padding-top:9px;font-size:12px;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;color:#9fb0d4}
+.meta b{color:var(--txt);font-weight:600;word-break:break-all}
+.go{font-size:12px;color:var(--blue)}
+.about{margin-top:30px;padding:22px;border-radius:17px;background:rgba(18,22,34,.6);border:1px solid var(--line)}
+.about h3{font-size:14.5px;margin-bottom:9px}
+.about p{font-size:13px;color:var(--dim);line-height:1.8}
+footer{margin-top:32px;font-size:11.5px;color:#5d6780;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+code{font-family:ui-monospace,Menlo,monospace;background:rgba(77,157,255,.1);color:#bcd8ff;
+  padding:2px 5px;border-radius:4px;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">SCMC · One Server</div>
+  <h1>一台机器，<span>全部跑起来</span></h1>
+  <p class="sub">Git、Minecraft、Scratch、个人主页，用一套脚本部署。网页部分托管在 GitHub Pages 上，走 Cloudflare 边缘缓存。</p>
+
+  <div class="bar">
+    <span class="pill"><i class="dot on"></i>Pages 在线</span>
+    <span class="pill"><i class="dot" id="d-scr"></i><span id="t-scr">Scratch</span></span>
+    <span class="pill"><i class="dot" id="d-mc"></i><span id="t-mc">MC 检测中</span></span>
+    <span class="pill"><i class="dot on"></i>CDN 已启用</span>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="scratch/" id="c-scr">
+      <span class="tag">Scratch</span>
+      <h2>创作台</h2>
+      <p>TurboWarp 编辑器，直接在浏览器里写作品、跑作品，支持 3D 和 Box2D 扩展。</p>
+      <div class="meta">
+        <span>入口 <b>scratch/</b></span>
+        <span>引擎 <b>TurboWarp</b></span>
+      </div>
+      <span class="go">打开编辑器 →</span>
+    </a>
+
+    <a class="card" href="https://github.com/hahamc15342971950/fuwuqi" target="_blank" rel="noopener">
+      <span class="tag">Git</span>
+      <h2>代码托管</h2>
+      <p>仓库在 GitHub，公开可读、私有可推，Actions 自动部署，不用自己养一台 Git 服务器。</p>
+      <div class="meta">
+        <span>仓库 <b>fuwuqi</b></span>
+        <span>分支 <b>main</b></span>
+      </div>
+      <span class="go">查看源码 →</span>
+    </a>
+
+    <div class="card">
+      <span class="tag">Minecraft</span>
+      <h2>Paper 服务端</h2>
+      <p>1.21.1 生存服，跑在自己的机器上。朋友加地址就能进，插件生态完整。</p>
+      <div class="meta">
+        <span>地址 <b id="mc-addr">—</b></span>
+        <span>版本 <b id="mc-ver">—</b></span>
+        <span>在线 <b id="mc-players">—</b></span>
+      </div>
+    </div>
+
+    <a class="card" href="https://github.com/hahamc15342971950/fuwuqi#readme" target="_blank" rel="noopener">
+      <span class="tag">Docs</span>
+      <h2>部署文档</h2>
+      <p>一键脚本、systemd、nginx、P2P 组网、备份与排错，全部写在 README 里。</p>
+      <div class="meta">
+        <span>命令 <b>sudo bash install.sh</b></span>
+        <span>平台 <b>x86_64 / arm64</b></span>
+      </div>
+      <span class="go">读文档 →</span>
+    </a>
+  </div>
+
+  <div class="about">
+    <h3>这套东西怎么分工</h3>
+    <p>网页和文档做成静态站放在 GitHub Pages，免费且不限流量（软限每月 100GB），前面挂 Cloudflare 之后由边缘节点缓存，国内访问会走就近节点。Scratch 编辑器是纯前端，一起打包在 Pages 上。Minecraft 和文件、存档这类必须常驻的东西留在自己的机器上，用 <code>scripts/setup-p2p.sh</code> 组私有网络给朋友连。</p>
+  </div>
+
+  <footer>
+    <span>SCMC · 刘思杨 / SCMC不变</span>
+    <span id="build">static · GitHub Pages + Cloudflare</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // ====== 改这里 ======
+  var CONFIG = {
+    mcHost: '',            // 填你的 MC 地址，例如 "play.example.com:25565"；留空则显示"见文档"
+    statusUrl: 'status.json' // 可选：把自建服务器的 /api/status 结果定时写成 status.json 放进仓库
+  };
+  // ===================
+
+  var host = location.hostname || '';
+  document.getElementById('mc-addr').textContent =
+    CONFIG.mcHost || (host ? host + ':25565' : '见文档');
+
+  // Scratch 是否可用：请求一下入口页
+  fetch('scratch/index.html', { method: 'HEAD' })
+    .then(function (r) {
+      var ok = r.ok;
+      document.getElementById('d-scr').className = 'dot ' + (ok ? 'on' : 'off');
+      document.getElementById('t-scr').textContent = ok ? 'Scratch 在线' : 'Scratch 未部署';
+      if (!ok) document.getElementById('c-scr').setAttribute('href', 'https://turbowarp.org/');
+    })
+    .catch(function () {
+      document.getElementById('d-scr').className = 'dot off';
+      document.getElementById('t-scr').textContent = 'Scratch 未部署';
+    });
+
+  // MC 状态：读可选的 status.json，没有就保持"—"
+  fetch(CONFIG.statusUrl, { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var mc = d && d.mc;
+      if (!mc) {
+        document.getElementById('d-mc').className = 'dot';
+        document.getElementById('t-mc').textContent = 'MC 状态未接入';
+        return;
+      }
+      document.getElementById('d-mc').className = 'dot ' + (mc.up ? 'on' : 'off');
+      document.getElementById('t-mc').textContent = mc.up ? 'MC 在线' : 'MC 离线';
+      document.getElementById('mc-ver').textContent = mc.version || '—';
+      document.getElementById('mc-players').textContent =
+        mc.up ? (mc.online + ' / ' + mc.max) : '—';
+    })
+    .catch(function () {
+      document.getElementById('d-mc').className = 'dot';
+      document.getElementById('t-mc').textContent = 'MC 状态未接入';
+    });
+})();
+</script>
+</body>
+</html>
