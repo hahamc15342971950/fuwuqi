@@ -83,6 +83,25 @@ SCMC_SRV=/opt/scmc SCMC_ADMIN=scmc SCMC_PASS='你的密码' sudo -E bash install
 - RCON：`25575`，密码在 `mc/server.properties`
 - MC 默认 `online-mode=false`（方便离线版客户端）。正版服请改成 `true` 并重启。
 
+## NeoForge 整合包（1.21.1）
+
+仓库里的 `server/` 是 `1.21.1-NeoForge` 整合包的服务端部分：73 个模组 + KubeJS 脚本。
+
+```bash
+cd server
+bash install-neoforge-server.sh        # 默认装到 ~/mc-neoforge
+cd ~/mc-neoforge && ./start.sh
+```
+
+脚本会下载 NeoForge 21.1.250 安装器、装服务端（约 200MB 依赖）、放入模组和 `kubejs`、生成 `eula.txt` 与 `server.properties`，最后打印启动方式。
+
+整理掉的内容和原因写在 `server/MODLIST.md`：重复的低版本 `create_ltab`、缺前置的 `aeronautics_flashback` 与 `createrailwaysnavigator`、以及禁用状态的 `cc-tweaked` 包。
+
+注意两点：
+
+- **Paper 装不了这些模组。** 模组服必须是 NeoForge 端，`install.sh`（Paper 那套）和这一套是互斥的，二选一。
+- **客户端要和服务端一致。** 玩家也得有同样 73 个模组和同一份 `kubejs`，注册表不一致会被踢。
+
 ## 外网访问
 
 服务器在内网时，外面进不来。**主方案是 P2P 组网**，不依赖公网 IP，也不用在路由器上开端口。
