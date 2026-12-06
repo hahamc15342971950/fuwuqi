@@ -42,11 +42,27 @@ SCMC_SRV=/opt/scmc SCMC_ADMIN=scmc SCMC_PASS='你的密码' sudo -E bash install
 
 ## 外网访问
 
-服务器在内网时，外面进不来。三种做法，按需要选：
+服务器在内网时，外面进不来。**主方案是 P2P 组网**，不依赖公网 IP，也不用在路由器上开端口。
 
-1. **自己远程访问**：Tailscale / ZeroTier 组私有网络，装完就相当于把服务器拉进你的虚拟内网，手机电脑都能连，走的是你自己的设备间加密隧道。
-2. **只暴露网页**：Cloudflare Tunnel（`cloudflared tunnel --url http://localhost:80`），拿到一个 https 域名，适合主页和 Gitea。
-3. **朋友连 MC**：playit.gg 或 frp 这类内网穿透，免费版够几个人的小服；延迟敏感的话让朋友用同一家加速器节点。
+### P2P（推荐）
+
+```bash
+sudo bash scripts/setup-p2p.sh
+```
+
+装上 Tailscale 后，这台机器会加入你自己的加密私网，终端会打印本机地址（`100.x.x.x`）。在你的手机、电脑上也装 Tailscale 并登录同一个账号，之后在**任何网络下**都能直接访问：
+
+- 网页 `http://100.x.x.x/`
+- Git `http://100.x.x.x/git/`
+- Scratch `http://100.x.x.x/scratch/`
+- MC `<100.x.x.x>:25565`
+
+点对点打洞直连，打不通时自动走中继，延迟通常比公网隧道低。这是自用私网，不是跨境代理。ZeroTier 是同类替代品，命令换成 `zerotier-cli join <网络ID>` 即可。
+
+### 其他两种
+
+1. **只暴露网页**：Cloudflare Tunnel（`cloudflared tunnel --url http://localhost:80`），拿一个 https 域名，适合主页和 Gitea，但只转发 HTTP，MC 走不了。
+2. **朋友连 MC**：playit.gg 或 frp。playit.gg 免费，跑起来会打印一个 claim 链接，浏览器登录认领后拿到 `<名字>.playit.gg` 地址；frp 需要你自己有一台有公网 IP 的机器做 frps。
 
 关于「免费 VPN」：在中国大陆，未经批准自建或经营跨境代理属于非法国际联网业务，这条不做，也不提供搭建方法。上面三种都是自用组网或合规的内网穿透，用途是访问你自己的机器，不是跨境代理。
 

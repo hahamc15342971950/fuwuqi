@@ -18,9 +18,11 @@ PAPER_URL="https://fill-data.papermc.io/v1/objects/39bd8c00b9e18de91dcabd3cc3dcf
 ADMIN_USER="${SCMC_ADMIN:-scmc}"
 ADMIN_PASS="${SCMC_PASS:-SCmc@2026}"
 WITH_SCRATCH=1
+WITH_P2P=0
 
 for arg in "$@"; do
   [ "$arg" = "--no-scratch" ] && WITH_SCRATCH=0
+  [ "$arg" = "--p2p" ] && WITH_P2P=1
 done
 
 log() { printf '\033[1;36m[SCMC]\033[0m %s\n' "$*"; }
@@ -169,11 +171,19 @@ if [ "$WITH_SCRATCH" = 1 ] && [ ! -f "$SRV/scratch/gui/build/index.html" ]; then
     [ -d gui ] || git clone --depth 1 https://github.com/TurboWarp/scratch-gui.git gui
     cd gui
     export NODE_OPTIONS='--openssl-legacy-provider --max-old-space-size=2048'
-    npm ci --no-audit --no-fund && npm run build
+    export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+    # 必须用官方源：镜像站的 uglify-es 包校验值不一致，会 EINTEGRITY
+    npm ci --registry=https://registry.npmjs.org --no-audit --no-fund && npm run build
   " >> "$SRV/logs/scratch-build.log" 2>&1 || log "Scratch 编译失败，详见日志（不影响其他服务）"
 fi
 
-# ---------- 11. 结果 ----------
+# ---------- 11. P2P 组网（可选） ----------
+if [ "$WITH_P2P" = 1 ]; then
+  log "安装 P2P 组网（Tailscale）"
+  bash "$SCRIPT_DIR/scripts/setup-p2p.sh" || log "P2P 安装未完成，可稍后手动执行 scripts/setup-p2p.sh"
+fi
+
+# ---------- 12. 结果 ----------
 IP="$(hostname -I | awk '{print $1}')"
 cat <<EOF
 
