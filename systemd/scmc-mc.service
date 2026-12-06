@@ -1,0 +1,17 @@
+[Unit]
+Description=SCMC Minecraft Paper 服务端
+After=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__SRV__/mc
+ExecStart=__SRV__/mc/start.sh
+Restart=always
+RestartSec=10
+# Paper 比较依赖文件句柄与内存映射
+LimitNOFILE=65535
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target

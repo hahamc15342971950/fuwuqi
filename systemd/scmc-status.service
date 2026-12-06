@@ -1,0 +1,14 @@
+[Unit]
+Description=SCMC 状态服务（MC 列表 ping + 健康检查）
+After=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__SRV__
+ExecStart=/usr/bin/python3 __SRV__/bin/status.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCMC Hub · 一体化服务器</title>
+<style>
+:root{
+  --bg:#07080d; --panel:rgba(18,22,34,.82); --line:rgba(120,180,255,.16);
+  --txt:#e8eefc; --dim:#8b97b5; --blue:#4d9dff; --purple:#8b5cf6; --green:#37e69a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;background:var(--bg);color:var(--txt);
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background-image:
+    radial-gradient(900px 500px at 15% -10%,rgba(77,157,255,.16),transparent 60%),
+    radial-gradient(700px 500px at 90% 0%,rgba(139,92,246,.14),transparent 60%),
+    linear-gradient(rgba(120,180,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,180,255,.045) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px;
+  padding:56px 20px 72px;
+}
+.wrap{max-width:1080px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.32em;color:var(--blue);text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+h1 span{background:linear-gradient(100deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);margin-top:12px;font-size:15px;line-height:1.7;max-width:640px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 34px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--dim)}
+.dot{width:7px;height:7px;border-radius:50%;background:#3a4258}
+.dot.on{background:var(--green);box-shadow:0 0 10px rgba(55,230,154,.7)}
+.dot.off{background:#ff5d73;box-shadow:0 0 10px rgba(255,93,115,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;
+  border-radius:18px;background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(12px);transition:.22s ease;text-decoration:none;color:inherit;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:rgba(120,180,255,.45);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.card::after{content:"";position:absolute;inset:0 auto auto 0;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--blue),var(--purple));opacity:.55}
+.tag{font-size:11px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.card h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.card p{font-size:13.5px;color:var(--dim);line-height:1.65}
+.meta{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:10px;font-size:12.5px;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;color:#9fb0d4}
+.meta b{color:var(--txt);font-weight:600}
+.go{font-size:12.5px;color:var(--blue)}
+.about{margin-top:34px;padding:24px;border-radius:18px;background:rgba(18,22,34,.6);border:1px solid var(--line)}
+.about h3{font-size:15px;margin-bottom:10px}
+.about p{font-size:13.5px;color:var(--dim);line-height:1.8}
+footer{margin-top:38px;font-size:12px;color:#5d6780;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+code{font-family:ui-monospace,Menlo,monospace;background:rgba(77,157,255,.1);color:#bcd8ff;
+  padding:2px 6px;border-radius:5px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">SCMC · One Server</div>
+  <h1>一台机器，<span>全部跑起来</span></h1>
+  <p class="sub">Git 代码托管、Minecraft 服务端、Scratch 创作环境、个人主页，统一在一个入口后面。下面的状态是实时探测的，不是写死的。</p>
+
+  <div class="bar">
+    <span class="pill"><i class="dot" id="d-mc"></i><span id="t-mc">MC 检测中</span></span>
+    <span class="pill"><i class="dot" id="d-git"></i><span id="t-git">Git 检测中</span></span>
+    <span class="pill"><i class="dot" id="d-scr"></i><span id="t-scr">Scratch 检测中</span></span>
+    <span class="pill"><i class="dot on"></i>运行中 <span id="t-up">—</span></span>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="/scratch/" target="_blank" rel="noopener">
+      <span class="tag">Scratch</span>
+      <h2>创作台</h2>
+      <p>自托管 TurboWarp 编辑器，网页里直接写作品、跑作品，素材不出这台机器。</p>
+      <div class="meta">
+        <span>入口 <b>/scratch/</b></span>
+        <span>引擎 <b>TurboWarp</b></span>
+      </div>
+      <span class="go">打开编辑器 →</span>
+    </a>
+
+    <a class="card" href="/git/" target="_blank" rel="noopener">
+      <span class="tag">Git</span>
+      <h2>代码托管</h2>
+      <p>Gitea 私有仓库，网页端管理，也可以 SSH 推拉，提交历史、Issue、Release 都在。</p>
+      <div class="meta">
+        <span>网页 <b>/git/</b></span>
+        <span>SSH <b>:2222</b></span>
+      </div>
+      <span class="go">进入仓库 →</span>
+    </a>
+
+    <div class="card">
+      <span class="tag">Minecraft</span>
+      <h2>Paper 服务端</h2>
+      <p>1.21.1 生存服，插件生态完整，Light/manual 都兼容。朋友直接加地址就能进。</p>
+      <div class="meta">
+        <span>地址 <b id="mc-addr">—</b></span>
+        <span>版本 <b id="mc-ver">检测中</b></span>
+        <span>在线 <b id="mc-players">—</b></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Status</span>
+      <h2>运行状态</h2>
+      <p>状态接口实时返回 MC 列表 ping、各服务健康度，方便做监控或者接到别的看板。</p>
+      <div class="meta">
+        <span>接口 <b>/api/status</b></span>
+        <span>返回 <b>JSON</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about">
+    <h3>这台服务器是什么</h3>
+    <p>由 nginx 做统一入口：根路径是这张主页，<code>/git/</code> 反代 Gitea，<code>/scratch/</code> 是 TurboWarp 静态站，<code>/api/status</code> 由一个小型状态服务提供。Minecraft 走独立端口 25565，RCON 在 25575。所有服务由 systemd 托管，开机自启。</p>
+  </div>
+
+  <footer>
+    <span>SCMC Hub · 刘思杨 / SCMC不变</span>
+    <span id="build">build 2026-12-06</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const host = location.hostname || 'localhost';
+  document.getElementById('mc-addr').textContent = host + ':25565';
+
+  function setDot(id, on) {
+    const el = document.getElementById(id);
+    el.className = 'dot ' + (on ? 'on' : 'off');
+  }
+  function fmt(s) {
+    if (s < 60) return s + 's';
+    if (s < 3600) return Math.floor(s / 60) + 'm';
+    if (s < 86400) return Math.floor(s / 3600) + 'h';
+    return Math.floor(s / 86400) + 'd';
+  }
+
+  fetch('/api/status').then(r => r.json()).then(d => {
+    const mc = d.mc || {};
+    setDot('d-mc', mc.up);
+    document.getElementById('t-mc').textContent = mc.up ? 'MC 在线' : 'MC 离线';
+    document.getElementById('mc-ver').textContent = mc.up ? mc.version : '离线';
+    document.getElementById('mc-players').textContent = mc.up ? (mc.online + ' / ' + mc.max) : '—';
+    setDot('d-git', d.services.git);
+    document.getElementById('t-git').textContent = d.services.git ? 'Git 在线' : 'Git 离线';
+    setDot('d-scr', d.services.scratch);
+    document.getElementById('t-scr').textContent = d.services.scratch ? 'Scratch 在线' : 'Scratch 离线';
+    document.getElementById('t-up').textContent = fmt(d.uptime_sec || 0);
+  }).catch(() => {
+    document.getElementById('t-mc').textContent = '状态接口不可用';
+  });
+})();
+</script>
+</body>
+</html>

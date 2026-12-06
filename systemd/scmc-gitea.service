@@ -1,0 +1,17 @@
+[Unit]
+Description=SCMC Gitea 代码托管
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__SRV__/gitea
+Environment=GITEA_WORK_DIR=__SRV__/gitea
+ExecStart=__SRV__/bin/gitea web --config __SRV__/gitea/custom/conf/app.ini
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
