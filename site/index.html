@@ -133,14 +133,13 @@ code{font-family:ui-monospace,Menlo,monospace;background:rgba(77,157,255,.1);col
 (function () {
   // ====== 改这里 ======
   var CONFIG = {
-    mcHost: '',            // 填你的 MC 地址，例如 "play.example.com:25565"；留空则显示"见文档"
+    mcHost: '',            // 填你的 MC 地址，例如 "scmc.playit.gg:25565"；留空则显示"未配置"
     statusUrl: 'status.json' // 可选：把自建服务器的 /api/status 结果定时写成 status.json 放进仓库
   };
   // ===================
 
-  var host = location.hostname || '';
   document.getElementById('mc-addr').textContent =
-    CONFIG.mcHost || (host ? host + ':25565' : '见文档');
+    CONFIG.mcHost || '未配置';
 
   // Scratch 是否可用：请求一下入口页
   fetch('scratch/index.html', { method: 'HEAD' })

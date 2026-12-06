@@ -34,7 +34,7 @@ push 到 `main` 会自动重新发布（见 `.github/workflows/pages.yml`）。�
 
 之后每次 push 自动部署。`site/_headers` 里已经写好了缓存策略（带哈希的 JS 强缓存一年，HTML 短缓存）。
 
-如果 CC 控制台打不开或想走 CLI，仓库里有 `.github/workflows/cloudflare-pages.yml`：加两个仓库密钥（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`），手动跑一次即可。
+如果控制台打不开或想走 CLI，仓库里有 `.github/workflows/cloudflare-pages.yml`：加两个仓库密钥（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`），手动跑一次即可。
 
 ### 路线二：自己的域名挂 Cloudflare 反代 GitHub Pages
 
