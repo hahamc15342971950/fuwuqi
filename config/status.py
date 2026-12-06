@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """SCMC Hub 状态服务：MC 服务器列表 ping + 各服务健康检查，输出 JSON。"""
 import json
+import os
 import socket
 import struct
 import subprocess
@@ -100,7 +101,7 @@ def collect():
         "mc": mc_ping(),
         "services": {
             "git": port_open(3000),
-            "scratch": port_open(8090),
+            "scratch": os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scratch", "gui", "build", "index.html")),
             "web": True,
         },
         "uptime_sec": int(time.time() - STARTED),
