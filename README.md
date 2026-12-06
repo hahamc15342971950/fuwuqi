@@ -4,6 +4,49 @@
 
 支持 x86_64 与 arm64（树莓派 4B 4GB 可跑，Scratch 编译另需约 2GB 空闲磁盘）。
 
+## 两种部署方式
+
+| 方式 | 花钱 | 适合 | 已就绪 |
+| --- | --- | --- | --- |
+| **A. 纯免费**：GitHub Pages + Cloudflare | 0 元 | 主页、Scratch、代码托管，任何人可访问 | ✅ 已上线 |
+| **B. 自建整机**：一台机器跑全部 | 电费 | Minecraft、私有 Git、内网服务 | ✅ 脚本已备 |
+
+**A 方案现在就能用**，不需要任何服务器：
+
+- 主页：<https://hahamc15342971950.github.io/fuwuqi/>
+- Scratch：<https://hahamc15342971950.github.io/fuwuqi/scratch/>
+- 代码托管：直接用 GitHub 仓库本身，不需要 Gitea
+
+push 到 `main` 会自动重新发布（见 `.github/workflows/pages.yml`）。想换成自己的域名并走 Cloudflare 边缘缓存，看下面「Cloudflare」一节。
+
+**B 方案**解决 A 做不了的事：Minecraft 必须常驻进程，GitHub 跑不了，这时候才需要一台自己的机器。
+
+## Cloudflare（免费 CDN）
+
+两条路，都免费，选一条即可。
+
+### 路线一：Cloudflare Pages（推荐，自带 CDN，不买域名也能用）
+
+1. Cloudflare 控制台 → Workers & Pages → Create → Pages → 连接到 Git
+2. 授权 GitHub，选 `hahamc15342971950/fuwuqi` 仓库
+3. 构建设置里：**构建命令留空**，**输出目录填 `site`**
+4. 保存后自动出站，地址形如 `scmc-hub.pages.dev`，全球边缘节点缓存
+
+之后每次 push 自动部署。`site/_headers` 里已经写好了缓存策略（带哈希的 JS 强缓存一年，HTML 短缓存）。
+
+如果 CC 控制台打不开或想走 CLI，仓库里有 `.github/workflows/cloudflare-pages.yml`：加两个仓库密钥（`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`），手动跑一次即可。
+
+### 路线二：自己的域名挂 Cloudflare 反代 GitHub Pages
+
+1. 域名 NS 改到 Cloudflare（免费套餐够用）
+2. DNS 加一条 `CNAME`，名称 `@` 或 `www`，指向 `hahamc15342971950.github.io`，**代理状态打开橙色小云**
+3. 仓库 Settings → Pages → Custom domain 填你的域名，勾上 Enforce HTTPS
+4. Cloudflare → SSL/TLS 设为 **Full**，并开 Always Use HTTPS、Brotli、Auto Minify
+
+这样访问路径变成 `你的域名 → Cloudflare 边缘 → GitHub Pages`，静态资源命中边缘，国内访问比直连 github.io 稳。
+
+> 注意：Cloudflare 免费版在国内的节点质量不稳定，实测不一定比直连快；真要稳定，还是得有自己的机器（B 方案）+ 境内 CDN。
+
 ## 组成
 
 | 模块 | 实现 | 端口 / 路径 |

@@ -1,0 +1,43 @@
+name: Deploy Cloudflare Pages
+
+# 需要先在仓库 Settings → Secrets and variables → Actions 里加两个密钥：
+#   CLOUDFLARE_API_TOKEN   在 Cloudflare 控制台 My Profile → API Tokens 创建，权限选 Cloudflare Pages:Edit
+#   CLOUDFLARE_ACCOUNT_ID  在 Cloudflare 控制台右下角/账户信息里能看到
+# 加好后手动跑一次，之后每次 push 到 main 会自动部署。
+#
+# 故意不做成 push 自动触发：没配密钥时自动触发会一直报红。
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/cloudflare-pages.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查密钥是否配置
+        id: check
+        run: |
+          if [ -z "${{ secrets.CLOUDFLARE_API_TOKEN }}" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::未配置 CLOUDFLARE_API_TOKEN，跳过 Cloudflare 部署"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 发布到 Cloudflare Pages
+        if: steps.check.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=scmc-hub --branch=main

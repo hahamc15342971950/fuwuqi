@@ -1,0 +1,25 @@
+# Cloudflare Pages / Workers 缓存与安全头
+# 放在站点根目录，Cloudflare 会自动读取
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=300
+
+/scratch/index.html
+  Cache-Control: public, max-age=300
+
+# 带内容哈希的静态资源：一年强缓存，边缘永久命中
+/scratch/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/scratch/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/scratch/static/*
+  Cache-Control: public, max-age=31536000, immutable
