@@ -39,6 +39,11 @@ log "复制模组（$(ls "$SCRIPT_DIR/mods" | wc -l) 个）"
 mkdir -p mods
 cp -f "$SCRIPT_DIR/mods/"*.jar mods/ 2>/dev/null || true
 
+# 如果你把自己整合包里的原版 sodium 直接拷进来，先跑一次这个：
+#   python3 "$SCRIPT_DIR/patch-sodium.py" mods/sodium-neoforge-*.jar mods/sodium-server.jar && \
+#   mv -f mods/sodium-server.jar mods/sodium-neoforge-服务端.jar
+# 说明见 MODLIST.md：只删窗口预检查，其余原样。
+
 log "复制 KubeJS 脚本"
 rm -rf kubejs
 cp -r "$SCRIPT_DIR/kubejs" kubejs
