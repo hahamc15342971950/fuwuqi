@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script>(function(e,t){e.LogAnalyticsObject=t;if(!e[t]){function c(){c.q.push(arguments)}c.q=[];e[t]=c}e[t].l=+new Date})(window,"collectEvent");var s=document.createElement("script");s.src="data:text/javascript,void 0";s.crossOrigin="anonymous";s.async=true;s.onerror=function(){console.warn("Failed to load Tea script")};document.head.appendChild(s)</script><script>window.appId="app_17kh5985syb";window.userId="";window.tenantId="6045616546";window.csrfToken="";window.appEnv="runtime";window.__teaChannelDomain__="https://mcs-bd.feishu.cn";window.__miaodaCommentIframeOrigin__="https://comment.doubao.link";globalThis.CLIENT_BASE_PATH="/app/app_17kh5985syb";globalThis.ENVIRONMENT="online"</script><script>"use strict";var MiaodaRuntime=(()=>{var Ne=Object.create;var M=Object.defineProperty;var Fe=Object.getOwnPropertyDescriptor;var He=Object.getOwnPropertyNames;var xe=Object.getPrototypeOf,Oe=Object.prototype.hasOwnProperty;var D=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),G=(t,e)=>{for(var o in e)M(t,o,{get:e[o],enumerable:!0})},Q=(t,e,o,h)=>{if(e&&typeof e=="object"||typeof e=="function")for(let l of He(e))!Oe.call(t,l)&&l!==o&&M(t,l,{get:()=>e[l],enumerable:!(h=Fe(e,l))||h.enumerable});return t};var Z=(t,e,o)=>(o=t!=null?Ne(xe(t)):{},Q(e||!t||!t.__esModule?M(o,"default",{value:t,enumerable:!0}):o,t)),De=t=>Q(M({},"__esModule",{value:!0}),t);var ee=D((Y,B)=>{"use strict";(function(t){"use strict";function e(n,m){var r=(n&65535)+(m&65535),I=(n>>16)+(m>>16)+(r>>16);return I<<16|r&65535}function o(n,m){return n<<m|n>>>32-m}function h(n,m,r,I,k,S){return e(o(e(e(m,n),e(I,S)),k),r)}function l(n,m,r,I,k,S,E){return h(m&r|~m&I,n,m,k,S,E)}function p(n,m,r,I,k,S,E){return h(m&I|r&~I,n,m,k,S,E)}function f(n,m,r,I,k,S,E){return h(m^r^I,n,m,k,S,E)}function g(n,m,r,I,k,S,E){return h(r^(m|~I),n,m,k,S,E)}function v(n,m){n[m>>5]|=128<<m%32,n[(m+64>>>9<<4)+14]=m;var r,I,k,S,E,c=1732584193,s=-271733879,d=-1732584194,a=271733878;for(r=0;r<n.length;r+=16)I=c,k=s,S=d,E=a,c=l(c,s,d,a,n[r],7,-680876936),a=l(a,c,s,d,n[r+1],12,-389564586),d=l(d,a,c,s,n[r+2],17,606105819),s=l(s,d,a,c,n[r+3],22,-1044525330),c=l(c,s,d,a,n[r+4],7,-176418897),a=l(a,c,s,d,n[r+5],12,1200080426),d=l(d,a,c,s,n[r+6],17,-1473231341),s=l(s,d,a,c,n[r+7],22,-45705983),c=l(c,s,d,a,n[r+8],7,1770035416),a=l(a,c,s,d,n[r+9],12,-1958414417),d=l(d,a,c,s,n[r+10],17,-42063),s=l(s,d,a,c,n[r+11],22,-1990404162),c=l(c,s,d,a,n[r+12],7,1804603682),a=l(a,c,s,d,n[r+13],12,-40341101),d=l(d,a,c,s,n[r+14],17,-1502002290),s=l(s,d,a,c,n[r+15],22,1236535329),c=p(c,s,d,a,n[r+1],5,-165796510),a=p(a,c,s,d,n[r+6],9,-1069501632),d=p(d,a,c,s,n[r+11],14,643717713),s=p(s,d,a,c,n[r],20,-373897302),c=p(c,s,d,a,n[r+5],5,-701558691),a=p(a,c,s,d,n[r+10],9,38016083),d=p(d,a,c,s,n[r+15],14,-660478335),s=p(s,d,a,c,n[r+4],20,-405537848),c=p(c,s,d,a,n[r+9],5,568446438),a=p(a,c,s,d,n[r+14],9,-1019803690),d=p(d,a,c,s,n[r+3],14,-187363961),s=p(s,d,a,c,n[r+8],20,1163531501),c=p(c,s,d,a,n[r+13],5,-1444681467),a=p(a,c,s,d,n[r+2],9,-51403784),d=p(d,a,c,s,n[r+7],14,1735328473),s=p(s,d,a,c,n[r+12],20,-1926607734),c=f(c,s,d,a,n[r+5],4,-378558),a=f(a,c,s,d,n[r+8],11,-2022574463),d=f(d,a,c,s,n[r+11],16,1839030562),s=f(s,d,a,c,n[r+14],23,-35309556),c=f(c,s,d,a,n[r+1],4,-1530992060),a=f(a,c,s,d,n[r+4],11,1272893353),d=f(d,a,c,s,n[r+7],16,-155497632),s=f(s,d,a,c,n[r+10],23,-1094730640),c=f(c,s,d,a,n[r+13],4,681279174),a=f(a,c,s,d,n[r],11,-358537222),d=f(d,a,c,s,n[r+3],16,-722521979),s=f(s,d,a,c,n[r+6],23,76029189),c=f(c,s,d,a,n[r+9],4,-640364487),a=f(a,c,s,d,n[r+12],11,-421815835),d=f(d,a,c,s,n[r+15],16,530742520),s=f(s,d,a,c,n[r+2],23,-995338651),c=g(c,s,d,a,n[r],6,-198630844),a=g(a,c,s,d,n[r+7],10,1126891415),d=g(d,a,c,s,n[r+14],15,-1416354905),s=g(s,d,a,c,n[r+5],21,-57434055),c=g(c,s,d,a,n[r+12],6,1700485571),a=g(a,c,s,d,n[r+3],10,-1894986606),d=g(d,a,c,s,n[r+10],15,-1051523),s=g(s,d,a,c,n[r+1],21,-2054922799),c=g(c,s,d,a,n[r+8],6,1873313359),a=g(a,c,s,d,n[r+15],10,-30611744),d=g(d,a,c,s,n[r+6],15,-1560198380),s=g(s,d,a,c,n[r+13],21,1309151649),c=g(c,s,d,a,n[r+4],6,-145523070),a=g(a,c,s,d,n[r+11],10,-1120210379),d=g(d,a,c,s,n[r+2],15,718787259),s=g(s,d,a,c,n[r+9],21,-343485551),c=e(c,I),s=e(s,k),d=e(d,S),a=e(a,E);return[c,s,d,a]}function L(n){var m,r="",I=n.length*32;for(m=0;m<I;m+=8)r+=String.fromCharCode(n[m>>5]>>>m%32&255);return r}function w(n){var m,r=[];for(r[(n.length>>2)-1]=void 0,m=0;m<r.length;m+=1)r[m]=0;var I=n.length*8;for(m=0;m<I;m+=8)r[m>>5]|=(n.charCodeAt(m/8)&255)<<m%32;return r}function C(n){return L(v(w(n),n.length*8))}function T(n,m){var r,I=w(n),k=[],S=[],E;for(k[15]=S[15]=void 0,I.length>16&&(I=v(I,n.length*8)),r=0;r<16;r+=1)k[r]=I[r]^909522486,S[r]=I[r]^1549556828;return E=v(k.concat(w(m)),512+m.length*8),L(v(S.concat(E),640))}function _(n){var m="0123456789abcdef",r="",I,k;for(k=0;k<n.length;k+=1)I=n.charCodeAt(k),r+=m.charAt(I>>>4&15)+m.charAt(I&15);return r}function R(n){return unescape(encodeURIComponent(n))}function i(n){return C(R(n))}function u(n){return _(i(n))}function b(n,m){return T(R(n),R(m))}function y(n,m){return _(b(n,m))}function P(n,m,r){return m?r?b(m,n):y(m,n):r?i(n):u(n)}typeof define=="function"&&define.amd?define(function(){return P}):typeof B=="object"&&B.exports?B.exports=P:t.md5=P})(Y)});var ne=D((N,te)=>{"use strict";(function(t,e){typeof N=="object"?te.exports=N=e():typeof define=="function"&&define.amd?define([],e):t.CryptoJS=e()})(N,function(){var t=t||(function(e,o){var h=Object.create||(function(){function i(){}return function(u){var b;return i.prototype=u,b=new i,i.prototype=null,b}})(),l={},p=l.lib={},f=p.Base=(function(){return{extend:function(i){var u=h(this);return i&&u.mixIn(i),(!u.hasOwnProperty("init")||this.init===u.init)&&(u.init=function(){u.$super.init.apply(this,arguments)}),u.init.prototype=u,u.$super=this,u},create:function(){var i=this.extend();return i.init.apply(i,arguments),i},init:function(){},mixIn:function(i){for(var u in i)i.hasOwnProperty(u)&&(this[u]=i[u]);i.hasOwnProperty("toString")&&(this.toString=i.toString)},clone:function(){return this.init.prototype.extend(this)}}})(),g=p.WordArray=f.extend({init:function(i,u){i=this.words=i||[],u!=o?this.sigBytes=u:this.sigBytes=i.length*4},toString:function(i){return(i||L).stringify(this)},concat:function(i){var u=this.words,b=i.words,y=this.sigBytes,P=i.sigBytes;if(this.clamp(),y%4)for(var n=0;n<P;n++){var m=b[n>>>2]>>>24-n%4*8&255;u[y+n>>>2]|=m<<24-(y+n)%4*8}else for(var n=0;n<P;n+=4)u[y+n>>>2]=b[n>>>2];return this.sigBytes+=P,this},clamp:function(){var i=this.words,u=this.sigBytes;i[u>>>2]&=4294967295<<32-u%4*8,i.length=e.ceil(u/4)},clone:function(){var i=f.clone.call(this);return i.words=this.words.slice(0),i},random:function(i){for(var u=[],b=(function(r){var r=r,I=987654321,k=4294967295;return function(){I=36969*(I&65535)+(I>>16)&k,r=18e3*(r&65535)+(r>>16)&k;var S=(I<<16)+r&k;return S/=4294967296,S+=.5,S*(e.random()>.5?1:-1)}}),y=0,P;y<i;y+=4){var n=b((P||e.random())*4294967296);P=n()*987654071,u.push(n()*4294967296|0)}return new g.init(u,i)}}),v=l.enc={},L=v.Hex={stringify:function(i){for(var u=i.words,b=i.sigBytes,y=[],P=0;P<b;P++){var n=u[P>>>2]>>>24-P%4*8&255;y.push((n>>>4).toString(16)),y.push((n&15).toString(16))}return y.join("")},parse:function(i){for(var u=i.length,b=[],y=0;y<u;y+=2)b[y>>>3]|=parseInt(i.substr(y,2),16)<<24-y%8*4;return new g.init(b,u/2)}},w=v.Latin1={stringify:function(i){for(var u=i.words,b=i.sigBytes,y=[],P=0;P<b;P++){var n=u[P>>>2]>>>24-P%4*8&255;y.push(String.fromCharCode(n))}return y.join("")},parse:function(i){for(var u=i.length,b=[],y=0;y<u;y++)b[y>>>2]|=(i.charCodeAt(y)&255)<<24-y%4*8;return new g.init(b,u)}},C=v.Utf8={stringify:function(i){try{return decodeURIComponent(escape(w.stringify(i)))}catch{throw new Error("Malformed UTF-8 data")}},parse:function(i){return w.parse(unescape(encodeURIComponent(i)))}},T=p.BufferedBlockAlgorithm=f.extend({reset:function(){this._data=new g.init,this._nDataBytes=0},_append:function(i){typeof i=="string"&&(i=C.parse(i)),this._data.concat(i),this._nDataBytes+=i.sigBytes},_process:function(i){var u=this._data,b=u.words,y=u.sigBytes,P=this.blockSize,n=P*4,m=y/n;i?m=e.ceil(m):m=e.max((m|0)-this._minBufferSize,0);var r=m*P,I=e.min(r*4,y);if(r){for(var k=0;k<r;k+=P)this._doProcessBlock(b,k);var S=b.splice(0,r);u.sigBytes-=I}return new g.init(S,I)},clone:function(){var i=f.clone.call(this);return i._data=this._data.clone(),i},_minBufferSize:0}),_=p.Hasher=T.extend({cfg:f.extend(),init:function(i){this.cfg=this.cfg.extend(i),this.reset()},reset:function(){T.reset.call(this),this._doReset()},update:function(i){return this._append(i),this._process(),this},finalize:function(i){i&&this._append(i);var u=this._doFinalize();return u},blockSize:512/32,_createHelper:function(i){return function(u,b){return new i.init(b).finalize(u)}},_createHmacHelper:function(i){return function(u,b){return new R.HMAC.init(i,b).finalize(u)}}}),R=l.algo={};return l})(Math);return t})});var oe=D((F,re)=>{"use strict";(function(t,e){typeof F=="object"?re.exports=F=e(ne()):typeof define=="function"&&define.amd?define(["./core"],e):e(t.CryptoJS)})(F,function(t){return(function(){var e=t,o=e.lib,h=o.WordArray,l=o.Hasher,p=e.algo,f=[],g=p.SHA1=l.extend({_doReset:function(){this._hash=new h.init([1732584193,4023233417,2562383102,271733878,3285377520])},_doProcessBlock:function(v,L){for(var w=this._hash.words,C=w[0],T=w[1],_=w[2],R=w[3],i=w[4],u=0;u<80;u++){if(u<16)f[u]=v[L+u]|0;else{var b=f[u-3]^f[u-8]^f[u-14]^f[u-16];f[u]=b<<1|b>>>31}var y=(C<<5|C>>>27)+i+f[u];u<20?y+=(T&_|~T&R)+1518500249:u<40?y+=(T^_^R)+1859775393:u<60?y+=(T&_|T&R|_&R)-1894007588:y+=(T^_^R)-899497514,i=R,R=_,_=T<<30|T>>>2,T=C,C=y}w[0]=w[0]+C|0,w[1]=w[1]+T|0,w[2]=w[2]+_|0,w[3]=w[3]+R|0,w[4]=w[4]+i|0},_doFinalize:function(){var v=this._data,L=v.words,w=this._nDataBytes*8,C=v.sigBytes*8;return L[C>>>5]|=128<<24-C%32,L[(C+64>>>9<<4)+14]=Math.floor(w/4294967296),L[(C+64>>>9<<4)+15]=w,v.sigBytes=L.length*4,this._process(),this._hash},clone:function(){var v=l.clone.call(this);return v._hash=this._hash.clone(),v}});e.SHA1=l._createHelper(g),e.HmacSHA1=l._createHmacHelper(g)})(),t.SHA1})});var wt={};G(wt,{TrackKey:()=>V,comments:()=>O,name:()=>vt,reportTeaEvent:()=>j,version:()=>gt});var ue=Z(ee(),1),fe=Z(oe(),1);function A(){return window.appId||null}function U(){var o;let t="suda-csrf-token",e=document.cookie.split("; ");for(let h of e){let[l,p]=h.split("=");if(l===t)return decodeURIComponent(p)}return(o=window.csrfToken)!=null?o:null}function $(){let t=globalThis.CLIENT_BASE_PATH||"/";return/^\/app\/[^/]/.test(t)}function ie(){switch(globalThis.ENVIRONMENT){case"gray":return"PRE";case"online":return"ONLINE";default:return"BOE"}}function se(){return window.appEnv!=null?window.appEnv==="runtime":!0}function ae(){let t=navigator.userAgent,e=/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i.test(t),o=/iPad|Tab|Tablet/i.test(t)&&navigator.maxTouchPoints>1;return e||o}async function ce(){var h;let t=A();if(!t)return{code:1,msg:"appId is required",data:{}};let e=$()?`/app/${t}/__runtime__/api/v1/studio/lark/user_info`:`/spark/b/${t}/lark/user_info`;return await(await fetch(e,{headers:{"X-Suda-Csrf-Token":(h=U())!=null?h:""}})).json()}var V={VIEW:"aily_agent_artifact_page_view"},Ue="08a441",$e="42b91e";function de(t){let e=String(t);return(0,fe.default)(Ue+(0,ue.default)(e+$e)).toString()}var W=!1;async function We(){var p,f,g,v;let{data:t}=await ce(),{tenantID:e,userID:o}=t||{},h=o&&o!=="0"?de(o):void 0,l=e&&e!=="0"?de(e):void 0;(p=window.collectEvent)==null||p.call(window,"init",{app_id:788827,channel:"cn",disable_auto_pv:!1,enable_ab_test:!1,enable_debug:!1,enable_stay_duration:!0,reportTime:1e3}),(g=window.collectEvent)==null||g.call(window,"config",{user_unique_id:h,device_type:ae()?"mobile":"pc",evtParams:{open_from:(f=new URLSearchParams(window.location.search).get("open-from"))!=null?f:void 0,env:ie(),user_id:h,tenant_id:l}}),W=!0,(v=window.collectEvent)==null||v.call(window,"start")}async function j({trackKey:t,trackParams:e={}}){var o;try{W||(W=!0,await We()),(o=window.collectEvent)==null||o.call(window,t,e)}catch(h){console.error(h)}}function le(){return j({trackKey:V.VIEW,trackParams:{artifact_uid:A(),agent_id:"agent_miaoda",url:window.location.href}})}function pe(){if(typeof crypto!="undefined"&&crypto.getRandomValues){let e=new Uint8Array(8);return crypto.getRandomValues(e),Array.from(e).map(o=>o.toString(16).padStart(2,"0")).join("")}let t="";for(let e=0;e<16;e++)t+=Math.floor(Math.random()*16).toString(16);return t}var me="x_sdk_device_id";function Ve(){try{let t=localStorage.getItem(me);return t||(t=pe(),localStorage.setItem(me,t)),t}catch{return pe()}}function je(){let t=typeof navigator!="undefined"?navigator.userAgent:"";return t&&(/Android/i.test(t)&&/Mobile/i.test(t)||/iPhone|iPod/i.test(t)||/BlackBerry|IEMobile|Opera Mini/i.test(t))?"mobile":"desktop"}var ze="pageSessionID";function Je(){try{return new URLSearchParams(window.location.search).get(ze)||""}catch{return""}}function Xe(t={}){let e=t.pvId||Je();return{app_id:window.appId||"",tenant_id:window.tenantId||"",user_id:window.userId||"",did:Ve(),module:"app_web",app_env:"runtime",source_type:"user",device_type:je(),release_commit_id:window.__RELEASE_COMMIT_ID__||"",...e?{pv_id:e}:{}}}function he(t){let e=Math.round(t);if(!Number.isFinite(e))throw new RangeError(`toNanoString: \u975E\u6CD5\u65F6\u95F4\u6233 ${t}`);return typeof BigInt!="function"?e===0?"0":`${e}000000`:String(BigInt(e)*BigInt(1e6))}var Ke="1.0.2";function qe(t,e){let o=Xe(e),h=he(Date.now());return{metricsData:{resource:{attributes:{sdk_version:Ke,sdk_lang:"javascript",sdk_type:"client-frontend"}},metrics:[{name:"apaas_internal_metrics_pv_uv",description:"Count of page views",unit:"",scopeName:"apaas_internal_metrics_pv_uv",sum:{aggregationTemporality:1,isMonotonic:!0,dataPoints:t.map(l=>({attributes:{...o,url:l.url,path:l.path,referrer:l.referrer},startTimeUnixNano:he(l.timestampMs),timeUnixNano:h,asDouble:1}))}}]}}}function Ge(t,e,o={},h){if(e.length===0)return;let l;try{l=JSON.stringify(qe(e,h))}catch{return}try{fetch(t,{method:"POST",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":window.csrfToken||"",...o},body:l,keepalive:!0}).catch(()=>{})}catch{}}var z="__APAAS_PV_TRACKER_STARTED__";function Qe(){try{let t=window;return t[z]?!1:(t[z]=!0,!0)}catch{return!0}}function ge(){try{window[z]=!1}catch{}}var Ze=class ve{constructor(){this.started=!1,this.disposers=[],this.holdsPvReporting=!1,this.buffer=[]}static get instance(){return this._instance||(this._instance=new ve),this._instance}start(e){var o;if(!this.started&&Qe()){this.holdsPvReporting=!0,this.config=e,this.started=!0;try{this.listenRouteChanges(),this.registerLifecycleListeners();let h=(o=e.flushIntervalMs)!=null?o:1e4;this.flushTimer=setInterval(()=>this.flush(),h)}catch(h){throw this.started=!1,this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.holdsPvReporting=!1,ge(),h}}}shutdown(){this.flush(),this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.firstFlushTimer&&(clearTimeout(this.firstFlushTimer),this.firstFlushTimer=void 0),this.started=!1;for(let e of this.disposers.splice(0))try{e()}catch{}this.holdsPvReporting&&(this.holdsPvReporting=!1,ge())}pageKey(){let{origin:e,pathname:o,search:h}=window.location;return`${e}${o}${h}`}scheduleFirstFlush(){var e;let o=(e=this.config)==null?void 0:e.firstFlushDelayMs;o==null||this.firstFlushTimer||(this.firstFlushTimer=setTimeout(()=>this.flush(),o))}recordPv(){let e=this.pageKey();this.lastKey!==e&&(this.lastKey=e,this.buffer.push({url:window.location.href,path:window.location.pathname,referrer:document.referrer,timestampMs:Date.now()}),this.scheduleFirstFlush())}flush(){if(!this.config||this.buffer.length===0)return;let e=this.buffer.splice(0);Ge(this.config.collectorUrl,e,this.config.headers,{pvId:this.config.pvId})}listenRouteChanges(){this.recordPv();let e=()=>this.recordPv();window.addEventListener("popstate",e),this.disposers.push(()=>window.removeEventListener("popstate",e)),this.patchHistory("pushState"),this.patchHistory("replaceState")}patchHistory(e){let o=history[e],h=()=>this.recordPv();history[e]=function(...l){let p=o.apply(this,l);return h(),p},this.disposers.push(()=>{history[e]=o})}registerLifecycleListeners(){let e=()=>{document.visibilityState==="hidden"&&this.flush()};document.addEventListener("visibilitychange",e),this.disposers.push(()=>document.removeEventListener("visibilitychange",e));let o=()=>this.flush();window.addEventListener("pagehide",o),this.disposers.push(()=>window.removeEventListener("pagehide",o))}},we=Ze.instance;function ye(){var o;let t=(o=A())!=null?o:"",e=$()?`/app/${t}/__runtime__/api/v1/observability/metrics/collect`:`/spark/app/${t}/runtime/api/v1/observability/metrics/collect`;we.start({collectorUrl:e})}var Ye=/\bLark\//i;function _e(){var e,o,h,l;let t=window;return typeof((h=(o=(e=t.webkit)==null?void 0:e.messageHandlers)==null?void 0:o.invokeNative)==null?void 0:h.postMessage)=="function"||typeof((l=t.Lark_Bridge)==null?void 0:l.invokeNative)=="function"?!0:Ye.test(navigator.userAgent)}function be({messageIds:t,token:e,docType:o=113}){var g,v;if(t.length===0||!e)return!1;let h={apiName:"markMiaodaFeedMessagesRead",data:{__v2__:!0,messageIds:t.map(String),token:e,docType:o}},l=window,p=(v=(g=l.webkit)==null?void 0:g.messageHandlers)==null?void 0:v.invokeNative;if(p!=null&&p.postMessage)return p.postMessage(h),!0;let f=l.Lark_Bridge;return f!=null&&f.invokeNative?(f.invokeNative(JSON.stringify(h)),!0):!1}var et=113,tt="/app/",nt="/__runtime__/api/v1/devops/read_lark_messages";function rt(t){if(!t||typeof t!="object")return[];let{data:e}=t;return Array.isArray(e)?e.map(String):e&&Array.isArray(e.message_ids)?e.message_ids.map(String):[]}var Ie=!1;async function ot(t){var h;let e=await fetch(`${tt}${t}${nt}`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":(h=U())!=null?h:""}});if(!e.ok)return[];let o=await e.json();return rt(o)}async function Se(){if(Ie||!_e())return;Ie=!0;let t=A();if(t)try{let e=await ot(t);if(!e.length)return;be({messageIds:e,token:t,docType:et})}catch{}}function Ee(){let t="inspector-id";document.addEventListener("DOMContentLoaded",()=>{let e=window.Babel;if(!e||!e.registerPlugin)return;let o=null,h=()=>{let p={},f=0;return document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach(g=>{let v=g.getAttribute("src");if(v){let L=v.split("?")[0],w=L.split("/").pop()||L;p[w]=w in p?"":L}else{f++;let L=f===1?"Inline Babel script":`Inline Babel script (${f})`;p[L]=g.getAttribute("data-filename")||`inline-${f-1}`}}),p};e.availablePlugins&&delete e.availablePlugins[t],e.registerPlugin(t,({types:p})=>({visitor:{JSXOpeningElement(f,g){let v=f.node;if(v.name&&v.name.type==="JSXMemberExpression")return;for(let y=0;y<v.attributes.length;y++){let P=v.attributes[y];if(P.type==="JSXAttribute"&&P.name&&P.name.name==="data-inspector-id")return}let L=g.file&&g.file.opts&&g.file.opts.filename||"?";o===null&&(o=h());let w=L.split("?")[0],C=w.split("/").pop()||w,T=o[L]||o[C]||w.replace(/^\/?[a-z][a-z0-9+.-]*:\/{1,2}[^/]+/i,"").replace(/^\/+/,"")||L,_=v.loc&&v.loc.start,R=_?_.line:0,i=_?_.column+1:0,u=v.name&&v.name.type==="JSXIdentifier"?v.name.name:T,b=`jsx:${T}:${u}:${R}:${i}`;v.attributes.push(p.jsxAttribute(p.jsxIdentifier("data-inspector-id"),p.stringLiteral(b)))}}}));let l="";try{let p=document.getElementById("__srcmap");if(p&&p.textContent){let f=JSON.parse(p.textContent),g=f==null?void 0:f.file;typeof g=="string"&&(l=g)}}catch{}document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((p,f)=>{let g=p.getAttribute("data-plugins")||"";if(g.indexOf(t)<0&&p.setAttribute("data-plugins",g?`${g},${t}`:t),!p.hasAttribute("data-filename")){let v=l?`${l}#inline-${f}`:`inline-${f}`;p.setAttribute("data-filename",p.getAttribute("src")||v)}})})}var O={};G(O,{destroy:()=>ut,init:()=>X,version:()=>dt});var it=new Set(["https://comment.feishuapp.cn","https://comment.aiforce.cloud","https://comment.doubaoapps.com","https://comment.feishu.link","https://comment.feishuapp.com","https://comment.doubaowork.link","https://comment.doubao.link"]);function H(t,e){try{let o=new URL(t.src,document.URL);return!t.isConnected||t.hasAttribute("srcdoc")||!(e?o.origin===e:it.has(o.origin))||o.username||o.password?void 0:o}catch{return}}function x(){try{let t=window.__miaodaCommentIframeOrigin__;if(!t)return;let e=new URL(t);return e.protocol==="https:"&&!e.username&&!e.password&&e.origin===t?t:void 0}catch{return}}var ke="ccm-comment-bootstrap",st=x();function Ce(){return(t,e,o)=>{let h=H(t,st);return h?new Promise((l,p)=>{var C;let f=()=>{clearTimeout(w),window.removeEventListener("message",L),o.removeEventListener("abort",v)},g=T=>{f(),p(T)},v=()=>g(new Error("Comment session destroyed")),L=T=>{let _=T.data;if(T.source!==t.contentWindow||T.origin!==h.origin||(_==null?void 0:_.channel)!==ke||_.version!==1||_.type!=="waiting"||_.bootstrapSource===void 0)return;if(typeof _.bootstrapSource!="string"||!_.bootstrapSource.length||_.bootstrapSource.length>65536||typeof _.bootstrapVersion!="string"||!/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*)?$/.test(_.bootstrapVersion)||_.bootstrapVersion.length>64||typeof _.buildId!="string"||!_.buildId.length||_.buildId.length>128){g(new Error("Invalid comment bootstrap payload"));return}f();let R=window,i=R.CCMCommentBootstrap,u=document.createElement("script");e&&(u.nonce=e),u.textContent=_.bootstrapSource;try{R.CCMCommentBootstrap=void 0,document.head.appendChild(u);let b=R.CCMCommentBootstrap;if(!b||typeof b.init!="function"||b.version!==_.bootstrapVersion||b.buildId!==_.buildId)throw new Error("Comment bootstrap blocked or version/buildId mismatch");l(b)}catch(b){R.CCMCommentBootstrap=i,p(b)}finally{u.remove()}},w=setTimeout(()=>g(new Error("Comment bootstrap announcement timed out")),15e3);if(window.addEventListener("message",L),o.addEventListener("abort",v,{once:!0}),o.aborted){v();return}(C=t.contentWindow)==null||C.postMessage({channel:ke,version:1,type:"request-bootstrap"},h.origin)}):Promise.reject(new Error("Untrusted comment iframe"))}}function Pe(t){let e;function o(){e==null||e.session.destroy()}function h(l){let{iframe:p}=l;if(!(p instanceof HTMLIFrameElement))throw new Error("A comment iframe is required");if((e==null?void 0:e.iframe)===p)return e.session;o();let f=new AbortController,g,v=new Promise((C,T)=>{let _=()=>{i(),C()},R=()=>{i(),T(new Error("Comment session destroyed"))},i=()=>{document.removeEventListener("DOMContentLoaded",_),f.signal.removeEventListener("abort",R)};f.signal.addEventListener("abort",R,{once:!0}),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",_,{once:!0}):_()}).then(async()=>{if(f.signal.aborted)throw new Error("Comment session destroyed");let C=await t(l,f.signal);if(g=C,f.signal.aborted)throw C.destroy(),new Error("Comment session destroyed");return C.ready}),L=C=>{C.persisted||w.destroy()},w={ready:v,destroy(){f.abort(),g==null||g.destroy(),window.removeEventListener("pagehide",L),(e==null?void 0:e.session)===w&&(e=void 0)}};return e={iframe:p,session:w},window.addEventListener("pagehide",L),v.catch(()=>w.destroy()),w}return{init:h,destroy:o}}var at=document.currentScript instanceof HTMLScriptElement?document.currentScript.nonce:void 0,Te="__miaodaCommentRuntime__",Re=window,ct=Ce(),Le,J=(Le=Re[Te])!=null?Le:Pe(async(t,e)=>{let o=await ct(t.iframe,t.nonce,e);if(e.aborted)throw new Error("Comment session destroyed");return o.init(t)});Re[Te]=J;var dt="alpha.20261125112151";function X({iframe:t,nonce:e=at}){return J.init({iframe:t,nonce:e})}var ut=J.destroy;function Ae(){let t=()=>{let e=document.getElementById("miaoda-html-comment");if(e instanceof HTMLIFrameElement)try{X({iframe:e}).ready.catch(o=>{console.warn("[MiaodaComments] initialization failed",o)})}catch(o){console.warn("[MiaodaComments] initialization failed",o)}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t,{once:!0}):t()}var ft=/^[MmLlHhVvCcSsQqTtAaZz0-9.,\- ]+$/,lt=/^app_[a-zA-Z0-9]+$/;function Me(t){return typeof t=="string"&&lt.test(t)?t:""}function pt(t,e){try{let o=new URL(String(t)),h=e?"https://accounts.doubao.com":"https://open.feishu.cn",l=e?"/authorize":"/open-apis/authen/v1/authorize";return o.protocol==="https:"&&!o.username&&!o.password&&o.origin===h&&o.pathname===l?o.href:""}catch{return""}}function mt(t){if(!t||typeof t!="object")return!1;let e=t;return[e.top,e.right,e.bottom,e.left].every(o=>typeof o=="number"&&Number.isFinite(o)&&o>=0)}function ht(t,e={}){var m,r,I,k;let o=H(t,e.trustedOrigin);if(!o)return()=>{};let h=(m=e.location)!=null?m:window.location,l=(r=e.fetch)!=null?r:window.fetch.bind(window),p=(I=e.navigate)!=null?I:(S=>window.location.assign(S)),f=Me((k=e.appId)!=null?k:window.appId),g=document.documentElement,v=g.style.getPropertyValue("overflow"),L=g.style.getPropertyPriority("overflow"),w=!1,C=!1,T=!1,_=!1,R=()=>{var S;(S=t.contentWindow)==null||S.postMessage({type:"ccm-share-init",pageUrl:h.href},o.origin)},i=S=>{S&&!w?(w=!0,g.style.setProperty("overflow","hidden")):!S&&w&&(w=!1,v?g.style.setProperty("overflow",v,L):g.style.removeProperty("overflow"))},u=async()=>{var s;if(C||!f)return;let S=h.hostname.toLowerCase(),E=S.endsWith(".doubao.link"),c=S.endsWith(".feishu.link");if(!(!E&&!c)){C=!0;try{let d=E?`${o.origin}/iframe/login?app_id=${encodeURIComponent(f)}&redirect_uri=${encodeURIComponent(h.href)}`:`/app/${encodeURIComponent(f)}/__runtime__/api/v1/account/login/url?acceptedPolicy=true&redirectURI=${encodeURIComponent(h.href)}`,a=await l(d,{credentials:"include",cache:"no-store"});if(!a.ok)throw new Error("LOGIN_URL_REQUEST_FAILED");let K=await a.json(),q=pt(K.status_code==="0"?(s=K.data)==null?void 0:s.loginURL:void 0,E);if(!q)throw new Error("INVALID_LOGIN_URL");p(q)}catch{C=!1}}},b=()=>{T||!f||(T=!0,p(`/app/${encodeURIComponent(f)}/runtime/page/logout?redirect=${encodeURIComponent(h.href)}`))},y=S=>{if(S.source!==t.contentWindow||S.origin!==o.origin)return;let E=S.data||{};if(E.version===1&&E.type==="ccm-share-login"){u();return}if(E.version===1&&E.type==="ccm-share-logout"){b();return}if(E.type==="ccm-share-ready"){R();return}if(E.type==="ccm-share-clip"){if(E.mode==="none")t.style.clipPath="none";else if(E.mode==="inset"&&mt(E.rect)){let{top:c,right:s,bottom:d,left:a}=E.rect;t.style.clipPath=`inset(${c}px ${s}px ${d}px ${a}px)`}else E.mode==="path"&&typeof E.path=="string"&&ft.test(E.path)&&(t.style.clipPath=`path("${E.path}")`);return}E.type==="ccm-share-scroll-lock"&&typeof E.locked=="boolean"&&i(E.locked)},P=()=>{_||(_=!0,t.removeEventListener("load",R),window.removeEventListener("message",y),window.removeEventListener("pagehide",n),i(!1))},n=S=>{S.persisted||P()};return t.addEventListener("load",R),window.addEventListener("message",y),window.addEventListener("pagehide",n),R(),P}function Be(t={}){let e=Me(window.appId),o=x();if(!e||!o)return()=>{};let h=!1,l=()=>{},p=()=>{if(h)return;let f=document.getElementById("miaoda-html-comment");f instanceof HTMLIFrameElement&&(l=ht(f,{...t,appId:e,trustedOrigin:o}))};return document.readyState==="loading"?document.addEventListener("DOMContentLoaded",p,{once:!0}):p(),()=>{h=!0,document.removeEventListener("DOMContentLoaded",p),l()}}var gt="alpha.20261125112151",vt="@lark-apaas/miaoda-coding-sdk";Ee();Be();se()&&(le(),ye());Se();Ae();return De(wt);})();
+</script><meta property="og:title" content="chicken-steak-tycoon"><meta property="og:image" content="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/1.svg"><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/1.svg"><script type="application/json" id="__srcmap">{"gen":"e7ef61c0","file":"index.html","entries":[{"id":"html:e7ef61c0:0","tag":"html","openStart":16,"attrEnd":34,"openEnd":35,"textRuns":[[35,36],[21916,21917],[71118,71119]],"parentId":null,"childIds":["html:e7ef61c0:1","html:e7ef61c0:6"],"line":2,"column":1,"closeStart":71119,"closeEnd":71126},{"id":"html:e7ef61c0:1","tag":"head","openStart":36,"attrEnd":41,"openEnd":42,"textRuns":[[42,43],[65,66],[193,194],[237,238],[284,285],[405,406],[21908,21909]],"parentId":"html:e7ef61c0:0","childIds":["html:e7ef61c0:2","html:e7ef61c0:3","html:e7ef61c0:4","html:e7ef61c0:5"],"line":3,"column":1,"closeStart":21909,"closeEnd":21916},{"id":"html:e7ef61c0:2","tag":"meta","openStart":43,"attrEnd":64,"openEnd":65,"textRuns":[],"parentId":"html:e7ef61c0:1","childIds":[],"line":4,"column":1,"closeEnd":65},{"id":"html:e7ef61c0:3","tag":"meta","openStart":66,"attrEnd":192,"openEnd":193,"textRuns":[],"parentId":"html:e7ef61c0:1","childIds":[],"line":5,"column":1,"closeEnd":193},{"id":"html:e7ef61c0:4","tag":"meta","openStart":194,"attrEnd":236,"openEnd":237,"textRuns":[],"parentId":"html:e7ef61c0:1","childIds":[],"line":6,"column":1,"closeEnd":237},{"id":"html:e7ef61c0:5","tag":"link","openStart":285,"attrEnd":404,"openEnd":405,"textRuns":[],"parentId":"html:e7ef61c0:1","childIds":[],"line":8,"column":1,"closeEnd":405},{"id":"html:e7ef61c0:6","tag":"body","openStart":21917,"attrEnd":21922,"openEnd":21923,"textRuns":[[21923,21924],[31810,31812],[71110,71111]],"parentId":"html:e7ef61c0:0","childIds":["html:e7ef61c0:7"],"line":335,"column":1,"closeStart":71111,"closeEnd":71118},{"id":"html:e7ef61c0:7","tag":"div","openStart":21924,"attrEnd":21943,"openEnd":21944,"textRuns":[[21944,21948],[21989,21992],[22777,22781],[22822,22825],[25664,25668],[25709,25712],[26408,26412],[26453,26456],[27973,27977],[28021,28024],[28367,28371],[28418,28421],[28982,28986],[29024,29027],[31243,31247],[31288,31291],[31776,31780],[31803,31804]],"parentId":"html:e7ef61c0:6","childIds":["html:e7ef61c0:8","html:e7ef61c0:26","html:e7ef61c0:81","html:e7ef61c0:98","html:e7ef61c0:123","html:e7ef61c0:130","html:e7ef61c0:140","html:e7ef61c0:186","html:e7ef61c0:195"],"line":336,"column":1,"closeStart":31804,"closeEnd":31810},{"id":"html:e7ef61c0:8","tag":"div","openStart":21992,"attrEnd":22025,"openEnd":22026,"textRuns":[[22026,22031],[22768,22771]],"parentId":"html:e7ef61c0:7","childIds":["html:e7ef61c0:9"],"line":339,"column":3,"closeStart":22771,"closeEnd":22777},{"id":"html:e7ef61c0:9","tag":"div","openStart":22031,"attrEnd":22054,"openEnd":22055,"textRuns":[[22055,22062],[22086,22093],[22159,22166],[22212,22219],[22603,22610],[22664,22671],[22757,22762]],"parentId":"html:e7ef61c0:8","childIds":["html:e7ef61c0:10","html:e7ef61c0:11","html:e7ef61c0:12","html:e7ef61c0:13","html:e7ef61c0:24","html:e7ef61c0:25"],"line":340,"column":5,"closeStart":22762,"closeEnd":22768},{"id":"html:e7ef61c0:10","tag":"h1","openStart":22062,"attrEnd":22065,"openEnd":22066,"textRuns":[[22066,22081]],"parentId":"html:e7ef61c0:9","childIds":[],"line":341,"column":7,"closeStart":22081,"closeEnd":22086},{"id":"html:e7ef61c0:11","tag":"p","openStart":22093,"attrEnd":22107,"openEnd":22108,"textRuns":[[22108,22155]],"parentId":"html:e7ef61c0:9","childIds":[],"line":342,"column":7,"closeStart":22155,"closeEnd":22159},{"id":"html:e7ef61c0:12","tag":"div","openStart":22166,"attrEnd":22205,"openEnd":22206,"textRuns":[],"parentId":"html:e7ef61c0:9","childIds":[],"line":343,"column":7,"closeStart":22206,"closeEnd":22212},{"id":"html:e7ef61c0:13","tag":"div","openStart":22219,"attrEnd":22237,"openEnd":22238,"textRuns":[[22238,22247],[22255,22298],[22302,22311],[22319,22347],[22360,22405],[22409,22418],[22426,22436],[22449,22467],[22484,22502],[22506,22515],[22523,22597]],"parentId":"html:e7ef61c0:9","childIds":["html:e7ef61c0:14","html:e7ef61c0:15","html:e7ef61c0:16","html:e7ef61c0:17","html:e7ef61c0:18","html:e7ef61c0:19","html:e7ef61c0:20","html:e7ef61c0:21","html:e7ef61c0:22","html:e7ef61c0:23"],"line":344,"column":7,"closeStart":22597,"closeEnd":22603},{"id":"html:e7ef61c0:14","tag":"b","openStart":22247,"attrEnd":22249,"openEnd":22250,"textRuns":[[22250,22251]],"parentId":"html:e7ef61c0:13","childIds":[],"line":345,"column":9,"closeStart":22251,"closeEnd":22255},{"id":"html:e7ef61c0:15","tag":"br","openStart":22298,"attrEnd":22301,"openEnd":22302,"textRuns":[],"parentId":"html:e7ef61c0:13","childIds":[],"line":345,"column":32,"closeEnd":22302},{"id":"html:e7ef61c0:16","tag":"b","openStart":22311,"attrEnd":22313,"openEnd":22314,"textRuns":[[22314,22315]],"parentId":"html:e7ef61c0:13","childIds":[],"line":346,"column":9,"closeStart":22315,"closeEnd":22319},{"id":"html:e7ef61c0:17","tag":"b","openStart":22347,"attrEnd":22349,"openEnd":22350,"textRuns":[[22350,22356]],"parentId":"html:e7ef61c0:13","childIds":[],"line":346,"column":27,"closeStart":22356,"closeEnd":22360},{"id":"html:e7ef61c0:18","tag":"br","openStart":22405,"attrEnd":22408,"openEnd":22409,"textRuns":[],"parentId":"html:e7ef61c0:13","childIds":[],"line":346,"column":51,"closeEnd":22409},{"id":"html:e7ef61c0:19","tag":"b","openStart":22418,"attrEnd":22420,"openEnd":22421,"textRuns":[[22421,22422]],"parentId":"html:e7ef61c0:13","childIds":[],"line":347,"column":9,"closeStart":22422,"closeEnd":22426},{"id":"html:e7ef61c0:20","tag":"b","openStart":22436,"attrEnd":22438,"openEnd":22439,"textRuns":[[22439,22445]],"parentId":"html:e7ef61c0:13","childIds":[],"line":347,"column":21,"closeStart":22445,"closeEnd":22449},{"id":"html:e7ef61c0:21","tag":"b","openStart":22467,"attrEnd":22469,"openEnd":22470,"textRuns":[[22470,22480]],"parentId":"html:e7ef61c0:13","childIds":[],"line":347,"column":36,"closeStart":22480,"closeEnd":22484},{"id":"html:e7ef61c0:22","tag":"br","openStart":22502,"attrEnd":22505,"openEnd":22506,"textRuns":[],"parentId":"html:e7ef61c0:13","childIds":[],"line":347,"column":53,"closeEnd":22506},{"id":"html:e7ef61c0:23","tag":"b","openStart":22515,"attrEnd":22517,"openEnd":22518,"textRuns":[[22518,22519]],"parentId":"html:e7ef61c0:13","childIds":[],"line":348,"column":9,"closeStart":22519,"closeEnd":22523},{"id":"html:e7ef61c0:24","tag":"button","openStart":22610,"attrEnd":22642,"openEnd":22643,"textRuns":[[22643,22655]],"parentId":"html:e7ef61c0:9","childIds":[],"line":350,"column":7,"closeStart":22655,"closeEnd":22664},{"id":"html:e7ef61c0:25","tag":"button","openStart":22671,"attrEnd":22735,"openEnd":22736,"textRuns":[[22736,22748]],"parentId":"html:e7ef61c0:9","childIds":[],"line":351,"column":7,"closeStart":22748,"closeEnd":22757,"styleAttr":[22722,22734]},{"id":"html:e7ef61c0:26","tag":"div","openStart":22825,"attrEnd":22864,"openEnd":22865,"textRuns":[[22865,22870],[24585,24591],[24748,24754],[25128,25134],[25655,25658]],"parentId":"html:e7ef61c0:7","childIds":["html:e7ef61c0:27","html:e7ef61c0:58","html:e7ef61c0:63","html:e7ef61c0:71"],"line":356,"column":3,"closeStart":25658,"closeEnd":25664},{"id":"html:e7ef61c0:27","tag":"header","openStart":22870,"attrEnd":22886,"openEnd":22887,"textRuns":[[22887,22894],[23137,23144],[23199,23206],[23405,23412],[23692,23699],[24033,24040],[24333,24340],[24571,24576]],"parentId":"html:e7ef61c0:26","childIds":["html:e7ef61c0:28","html:e7ef61c0:33","html:e7ef61c0:35","html:e7ef61c0:41","html:e7ef61c0:45","html:e7ef61c0:50","html:e7ef61c0:54"],"line":357,"column":5,"closeStart":24576,"closeEnd":24585},{"id":"html:e7ef61c0:28","tag":"div","openStart":22894,"attrEnd":22920,"openEnd":22921,"textRuns":[[22921,22930],[23087,23096],[23124,23131]],"parentId":"html:e7ef61c0:27","childIds":["html:e7ef61c0:29","html:e7ef61c0:32"],"line":358,"column":7,"closeStart":23131,"closeEnd":23137},{"id":"html:e7ef61c0:29","tag":"svg","openStart":22930,"attrEnd":22954,"openEnd":22955,"textRuns":[],"parentId":"html:e7ef61c0:28","childIds":["html:e7ef61c0:30"],"line":359,"column":9,"closeStart":23081,"closeEnd":23087},{"id":"html:e7ef61c0:30","tag":"circle","openStart":22955,"attrEnd":23033,"openEnd":23035,"textRuns":[],"parentId":"html:e7ef61c0:29","childIds":["html:e7ef61c0:31"],"line":359,"column":34},{"id":"html:e7ef61c0:31","tag":"circle","openStart":23035,"attrEnd":23079,"openEnd":23081,"textRuns":[],"parentId":"html:e7ef61c0:30","childIds":[],"line":359,"column":114},{"id":"html:e7ef61c0:32","tag":"span","openStart":23096,"attrEnd":23115,"openEnd":23116,"textRuns":[[23116,23117]],"parentId":"html:e7ef61c0:28","childIds":[],"line":360,"column":9,"closeStart":23117,"closeEnd":23124},{"id":"html:e7ef61c0:33","tag":"div","openStart":23144,"attrEnd":23165,"openEnd":23166,"textRuns":[[23166,23169],[23190,23193]],"parentId":"html:e7ef61c0:27","childIds":["html:e7ef61c0:34"],"line":362,"column":7,"closeStart":23193,"closeEnd":23199},{"id":"html:e7ef61c0:34","tag":"b","openStart":23169,"attrEnd":23184,"openEnd":23185,"textRuns":[[23185,23186]],"parentId":"html:e7ef61c0:33","childIds":[],"line":362,"column":30,"closeStart":23186,"closeEnd":23190},{"id":"html:e7ef61c0:35","tag":"div","openStart":23206,"attrEnd":23223,"openEnd":23224,"textRuns":[[23224,23233],[23344,23353],[23392,23399]],"parentId":"html:e7ef61c0:27","childIds":["html:e7ef61c0:36","html:e7ef61c0:40"],"line":363,"column":7,"closeStart":23399,"closeEnd":23405},{"id":"html:e7ef61c0:36","tag":"div","openStart":23233,"attrEnd":23253,"openEnd":23254,"textRuns":[],"parentId":"html:e7ef61c0:35","childIds":["html:e7ef61c0:37","html:e7ef61c0:39"],"line":364,"column":9,"closeStart":23338,"closeEnd":23344},{"id":"html:e7ef61c0:37","tag":"div","openStart":23254,"attrEnd":23273,"openEnd":23274,"textRuns":[],"parentId":"html:e7ef61c0:36","childIds":["html:e7ef61c0:38"],"line":364,"column":30,"closeStart":23302,"closeEnd":23308},{"id":"html:e7ef61c0:38","tag":"div","openStart":23274,"attrEnd":23295,"openEnd":23296,"textRuns":[],"parentId":"html:e7ef61c0:37","childIds":[],"line":364,"column":50,"closeStart":23296,"closeEnd":23302},{"id":"html:e7ef61c0:39","tag":"span","openStart":23308,"attrEnd":23327,"openEnd":23328,"textRuns":[[23328,23331]],"parentId":"html:e7ef61c0:36","childIds":[],"line":364,"column":84,"closeStart":23331,"closeEnd":23338},{"id":"html:e7ef61c0:40","tag":"div","openStart":23353,"attrEnd":23371,"openEnd":23372,"textRuns":[[23372,23386]],"parentId":"html:e7ef61c0:35","childIds":[],"line":365,"column":9,"closeStart":23386,"closeEnd":23392},{"id":"html:e7ef61c0:41","tag":"div","openStart":23412,"attrEnd":23433,"openEnd":23434,"textRuns":[[23434,23443],[23640,23649],[23679,23686]],"parentId":"html:e7ef61c0:27","childIds":["html:e7ef61c0:42","html:e7ef61c0:44"],"line":367,"column":7,"closeStart":23686,"closeEnd":23692},{"id":"html:e7ef61c0:42","tag":"svg","openStart":23443,"attrEnd":23498,"openEnd":23499,"textRuns":[],"parentId":"html:e7ef61c0:41","childIds":["html:e7ef61c0:43"],"line":368,"column":9,"closeStart":23634,"closeEnd":23640,"styleAttr":[23475,23497]},{"id":"html:e7ef61c0:43","tag":"path","openStart":23499,"attrEnd":23632,"openEnd":23634,"textRuns":[],"parentId":"html:e7ef61c0:42","childIds":[],"line":368,"column":65},{"id":"html:e7ef61c0:44","tag":"span","openStart":23649,"attrEnd":23668,"openEnd":23669,"textRuns":[[23669,23672]],"parentId":"html:e7ef61c0:41","childIds":[],"line":369,"column":9,"closeStart":23672,"closeEnd":23679},{"id":"html:e7ef61c0:45","tag":"button","openStart":23699,"attrEnd":23756,"openEnd":23757,"textRuns":[[23757,23766],[24017,24024]],"parentId":"html:e7ef61c0:27","childIds":["html:e7ef61c0:46"],"line":371,"column":7,"closeStart":24024,"closeEnd":24033},{"id":"html:e7ef61c0:46","tag":"svg","openStart":23766,"attrEnd":23861,"openEnd":23862,"textRuns":[],"parentId":"html:e7ef61c0:45","childIds":["html:e7ef61c0:47"],"line":372,"column":9,"closeStart":24011,"closeEnd":24017},{"id":"html:e7ef61c0:47","tag":"circle","openStart":23862,"attrEnd":23891,"openEnd":23893,"textRuns":[],"parentId":"html:e7ef61c0:46","childIds":["html:e7ef61c0:48"],"line":372,"column":105},{"id":"html:e7ef61c0:48","tag":"path","openStart":23893,"attrEnd":23947,"openEnd":23949,"textRuns":[],"parentId":"html:e7ef61c0:47","childIds":["html:e7ef61c0:49"],"line":372,"column":136},{"id":"html:e7ef61c0:49","tag":"circle","openStart":23949,"attrEnd":24009,"openEnd":24011,"textRuns":[],"parentId":"html:e7ef61c0:48","childIds":[],"line":372,"column":192},{"id":"html:e7ef61c0:50","tag":"button","openStart":24040,"attrEnd":24098,"openEnd":24099,"textRuns":[[24099,24108],[24317,24324]],"parentId":"html:e7ef61c0:27","childIds":["html:e7ef61c0:51"],"line":374,"column":7,"closeStart":24324,"closeEnd":24333},{"id":"html:e7ef61c0:51","tag":"svg","openStart":24108,"attrEnd":24203,"openEnd":24204,"textRuns":[],"parentId":"html:e7ef61c0:50","childIds":["html:e7ef61c0:52"],"line":375,"column":9,"closeStart":24311,"closeEnd":24317},{"id":"html:e7ef61c0:52","tag":"path","openStart":24204,"attrEnd":24264,"openEnd":24266,"textRuns":[],"parentId":"html:e7ef61c0:51","childIds":["html:e7ef61c0:53"],"line":375,"column":105},{"id":"html:e7ef61c0:53","tag":"path","openStart":24266,"attrEnd":24309,"openEnd":24311,"textRuns":[],"parentId":"html:e7ef61c0:52","childIds":[],"line":375,"column":167},{"id":"html:e7ef61c0:54","tag":"button","openStart":24340,"attrEnd":24398,"openEnd":24399,"textRuns":[[24399,24408],[24555,24562]],"parentId":"html:e7ef61c0:27","childIds":["html:e7ef61c0:55"],"line":377,"column":7,"closeStart":24562,"closeEnd":24571},{"id":"html:e7ef61c0:55","tag":"svg","openStart":24408,"attrEnd":24447,"openEnd":24448,"textRuns":[],"parentId":"html:e7ef61c0:54","childIds":["html:e7ef61c0:56"],"line":378,"column":9,"closeStart":24549,"closeEnd":24555},{"id":"html:e7ef61c0:56","tag":"rect","openStart":24448,"attrEnd":24496,"openEnd":24498,"textRuns":[],"parentId":"html:e7ef61c0:55","childIds":["html:e7ef61c0:57"],"line":378,"column":49},{"id":"html:e7ef61c0:57","tag":"rect","openStart":24498,"attrEnd":24547,"openEnd":24549,"textRuns":[],"parentId":"html:e7ef61c0:56","childIds":[],"line":378,"column":99},{"id":"html:e7ef61c0:58","tag":"section","openStart":24591,"attrEnd":24618,"openEnd":24619,"textRuns":[[24619,24626],[24701,24708],[24733,24738]],"parentId":"html:e7ef61c0:26","childIds":["html:e7ef61c0:59","html:e7ef61c0:62"],"line":382,"column":5,"closeStart":24738,"closeEnd":24748},{"id":"html:e7ef61c0:59","tag":"div","openStart":24626,"attrEnd":24644,"openEnd":24645,"textRuns":[],"parentId":"html:e7ef61c0:58","childIds":["html:e7ef61c0:60","html:e7ef61c0:61"],"line":383,"column":7,"closeStart":24695,"closeEnd":24701},{"id":"html:e7ef61c0:60","tag":"span","openStart":24645,"attrEnd":24661,"openEnd":24662,"textRuns":[],"parentId":"html:e7ef61c0:59","childIds":[],"line":383,"column":26,"closeStart":24662,"closeEnd":24669},{"id":"html:e7ef61c0:61","tag":"span","openStart":24669,"attrEnd":24687,"openEnd":24688,"textRuns":[],"parentId":"html:e7ef61c0:59","childIds":[],"line":383,"column":50,"closeStart":24688,"closeEnd":24695},{"id":"html:e7ef61c0:62","tag":"div","openStart":24708,"attrEnd":24726,"openEnd":24727,"textRuns":[],"parentId":"html:e7ef61c0:58","childIds":[],"line":384,"column":7,"closeStart":24727,"closeEnd":24733},{"id":"html:e7ef61c0:63","tag":"section","openStart":24754,"attrEnd":24777,"openEnd":24778,"textRuns":[[24778,24785],[25078,25085],[25113,25118]],"parentId":"html:e7ef61c0:26","childIds":["html:e7ef61c0:64","html:e7ef61c0:70"],"line":387,"column":5,"closeStart":25118,"closeEnd":25128},{"id":"html:e7ef61c0:64","tag":"div","openStart":24785,"attrEnd":24809,"openEnd":24810,"textRuns":[[24810,24819],[24855,24864],[24909,24918],[24962,24971],[25016,25025],[25065,25072]],"parentId":"html:e7ef61c0:63","childIds":["html:e7ef61c0:65","html:e7ef61c0:66","html:e7ef61c0:67","html:e7ef61c0:68","html:e7ef61c0:69"],"line":388,"column":7,"closeStart":25072,"closeEnd":25078},{"id":"html:e7ef61c0:65","tag":"div","openStart":24819,"attrEnd":24839,"openEnd":24840,"textRuns":[[24840,24849]],"parentId":"html:e7ef61c0:64","childIds":[],"line":389,"column":9,"closeStart":24849,"closeEnd":24855},{"id":"html:e7ef61c0:66","tag":"div","openStart":24864,"attrEnd":24901,"openEnd":24902,"textRuns":[[24902,24903]],"parentId":"html:e7ef61c0:64","childIds":[],"line":390,"column":9,"closeStart":24903,"closeEnd":24909},{"id":"html:e7ef61c0:67","tag":"div","openStart":24918,"attrEnd":24955,"openEnd":24956,"textRuns":[],"parentId":"html:e7ef61c0:64","childIds":[],"line":391,"column":9,"closeStart":24956,"closeEnd":24962},{"id":"html:e7ef61c0:68","tag":"div","openStart":24971,"attrEnd":24997,"openEnd":24998,"textRuns":[[24998,25010]],"parentId":"html:e7ef61c0:64","childIds":[],"line":392,"column":9,"closeStart":25010,"closeEnd":25016},{"id":"html:e7ef61c0:69","tag":"div","openStart":25025,"attrEnd":25058,"openEnd":25059,"textRuns":[],"parentId":"html:e7ef61c0:64","childIds":[],"line":393,"column":9,"closeStart":25059,"closeEnd":25065},{"id":"html:e7ef61c0:70","tag":"div","openStart":25085,"attrEnd":25106,"openEnd":25107,"textRuns":[],"parentId":"html:e7ef61c0:63","childIds":[],"line":395,"column":7,"closeStart":25107,"closeEnd":25113},{"id":"html:e7ef61c0:71","tag":"section","openStart":25134,"attrEnd":25156,"openEnd":25157,"textRuns":[[25157,25164],[25193,25200],[25640,25645]],"parentId":"html:e7ef61c0:26","childIds":["html:e7ef61c0:72","html:e7ef61c0:73"],"line":398,"column":5,"closeStart":25645,"closeEnd":25655},{"id":"html:e7ef61c0:72","tag":"div","openStart":25164,"attrEnd":25186,"openEnd":25187,"textRuns":[],"parentId":"html:e7ef61c0:71","childIds":[],"line":399,"column":7,"closeStart":25187,"closeEnd":25193},{"id":"html:e7ef61c0:73","tag":"div","openStart":25200,"attrEnd":25221,"openEnd":25222,"textRuns":[[25222,25231],[25289,25298],[25322,25331],[25358,25367],[25627,25634]],"parentId":"html:e7ef61c0:71","childIds":["html:e7ef61c0:74","html:e7ef61c0:75","html:e7ef61c0:76","html:e7ef61c0:77"],"line":400,"column":7,"closeStart":25634,"closeEnd":25640},{"id":"html:e7ef61c0:74","tag":"div","openStart":25231,"attrEnd":25252,"openEnd":25253,"textRuns":[[25253,25283]],"parentId":"html:e7ef61c0:73","childIds":[],"line":401,"column":9,"closeStart":25283,"closeEnd":25289},{"id":"html:e7ef61c0:75","tag":"div","openStart":25298,"attrEnd":25315,"openEnd":25316,"textRuns":[],"parentId":"html:e7ef61c0:73","childIds":[],"line":402,"column":9,"closeStart":25316,"closeEnd":25322},{"id":"html:e7ef61c0:76","tag":"div","openStart":25331,"attrEnd":25351,"openEnd":25352,"textRuns":[],"parentId":"html:e7ef61c0:73","childIds":[],"line":403,"column":9,"closeStart":25352,"closeEnd":25358},{"id":"html:e7ef61c0:77","tag":"div","openStart":25367,"attrEnd":25388,"openEnd":25389,"textRuns":[[25389,25400],[25466,25477],[25546,25557],[25612,25621]],"parentId":"html:e7ef61c0:73","childIds":["html:e7ef61c0:78","html:e7ef61c0:79","html:e7ef61c0:80"],"line":404,"column":9,"closeStart":25621,"closeEnd":25627},{"id":"html:e7ef61c0:78","tag":"button","openStart":25400,"attrEnd":25447,"openEnd":25448,"textRuns":[[25448,25457]],"parentId":"html:e7ef61c0:77","childIds":[],"line":405,"column":11,"closeStart":25457,"closeEnd":25466},{"id":"html:e7ef61c0:79","tag":"button","openStart":25477,"attrEnd":25524,"openEnd":25525,"textRuns":[[25525,25537]],"parentId":"html:e7ef61c0:77","childIds":[],"line":406,"column":11,"closeStart":25537,"closeEnd":25546},{"id":"html:e7ef61c0:80","tag":"button","openStart":25557,"attrEnd":25599,"openEnd":25600,"textRuns":[[25600,25603]],"parentId":"html:e7ef61c0:77","childIds":[],"line":407,"column":11,"closeStart":25603,"closeEnd":25612},{"id":"html:e7ef61c0:81","tag":"div","openStart":25712,"attrEnd":25751,"openEnd":25752,"textRuns":[[25752,25757],[26399,26402]],"parentId":"html:e7ef61c0:7","childIds":["html:e7ef61c0:82"],"line":414,"column":3,"closeStart":26402,"closeEnd":26408},{"id":"html:e7ef61c0:82","tag":"div","openStart":25757,"attrEnd":25779,"openEnd":25780,"textRuns":[[25780,25787],[25824,25831],[25869,25876],[25928,25935],[25983,25990],[26192,26199],[26249,26256],[26298,26305],[26326,26333],[26388,26393]],"parentId":"html:e7ef61c0:81","childIds":["html:e7ef61c0:83","html:e7ef61c0:84","html:e7ef61c0:85","html:e7ef61c0:86","html:e7ef61c0:87","html:e7ef61c0:94","html:e7ef61c0:95","html:e7ef61c0:96","html:e7ef61c0:97"],"line":415,"column":5,"closeStart":26393,"closeEnd":26399},{"id":"html:e7ef61c0:83","tag":"h2","openStart":25787,"attrEnd":25806,"openEnd":25807,"textRuns":[[25807,25819]],"parentId":"html:e7ef61c0:82","childIds":[],"line":416,"column":7,"closeStart":25819,"closeEnd":25824},{"id":"html:e7ef61c0:84","tag":"p","openStart":25831,"attrEnd":25864,"openEnd":25865,"textRuns":[],"parentId":"html:e7ef61c0:82","childIds":[],"line":417,"column":7,"closeStart":25865,"closeEnd":25869},{"id":"html:e7ef61c0:85","tag":"div","openStart":25876,"attrEnd":25912,"openEnd":25913,"textRuns":[[25913,25922]],"parentId":"html:e7ef61c0:82","childIds":[],"line":418,"column":7,"closeStart":25922,"closeEnd":25928},{"id":"html:e7ef61c0:86","tag":"div","openStart":25935,"attrEnd":25976,"openEnd":25977,"textRuns":[],"parentId":"html:e7ef61c0:82","childIds":[],"line":419,"column":7,"closeStart":25977,"closeEnd":25983},{"id":"html:e7ef61c0:87","tag":"div","openStart":25990,"attrEnd":26013,"openEnd":26014,"textRuns":[[26014,26023],[26069,26078],[26124,26133],[26179,26186]],"parentId":"html:e7ef61c0:82","childIds":["html:e7ef61c0:88","html:e7ef61c0:90","html:e7ef61c0:92"],"line":420,"column":7,"closeStart":26186,"closeEnd":26192},{"id":"html:e7ef61c0:88","tag":"div","openStart":26023,"attrEnd":26027,"openEnd":26028,"textRuns":[[26028,26040]],"parentId":"html:e7ef61c0:87","childIds":["html:e7ef61c0:89"],"line":421,"column":9,"closeStart":26063,"closeEnd":26069},{"id":"html:e7ef61c0:89","tag":"b","openStart":26040,"attrEnd":26057,"openEnd":26058,"textRuns":[[26058,26059]],"parentId":"html:e7ef61c0:88","childIds":[],"line":421,"column":18,"closeStart":26059,"closeEnd":26063},{"id":"html:e7ef61c0:90","tag":"div","openStart":26078,"attrEnd":26082,"openEnd":26083,"textRuns":[[26083,26095]],"parentId":"html:e7ef61c0:87","childIds":["html:e7ef61c0:91"],"line":422,"column":9,"closeStart":26118,"closeEnd":26124},{"id":"html:e7ef61c0:91","tag":"b","openStart":26095,"attrEnd":26112,"openEnd":26113,"textRuns":[[26113,26114]],"parentId":"html:e7ef61c0:90","childIds":[],"line":422,"column":18,"closeStart":26114,"closeEnd":26118},{"id":"html:e7ef61c0:92","tag":"div","openStart":26133,"attrEnd":26137,"openEnd":26138,"textRuns":[[26138,26150]],"parentId":"html:e7ef61c0:87","childIds":["html:e7ef61c0:93"],"line":423,"column":9,"closeStart":26173,"closeEnd":26179},{"id":"html:e7ef61c0:93","tag":"b","openStart":26150,"attrEnd":26167,"openEnd":26168,"textRuns":[[26168,26169]],"parentId":"html:e7ef61c0:92","childIds":[],"line":423,"column":18,"closeStart":26169,"closeEnd":26173},{"id":"html:e7ef61c0:94","tag":"div","openStart":26199,"attrEnd":26242,"openEnd":26243,"textRuns":[],"parentId":"html:e7ef61c0:82","childIds":[],"line":425,"column":7,"closeStart":26243,"closeEnd":26249},{"id":"html:e7ef61c0:95","tag":"div","openStart":26256,"attrEnd":26279,"openEnd":26280,"textRuns":[[26280,26292]],"parentId":"html:e7ef61c0:82","childIds":[],"line":426,"column":7,"closeStart":26292,"closeEnd":26298},{"id":"html:e7ef61c0:96","tag":"div","openStart":26305,"attrEnd":26319,"openEnd":26320,"textRuns":[],"parentId":"html:e7ef61c0:82","childIds":[],"line":427,"column":7,"closeStart":26320,"closeEnd":26326},{"id":"html:e7ef61c0:97","tag":"button","openStart":26333,"attrEnd":26369,"openEnd":26370,"textRuns":[[26370,26379]],"parentId":"html:e7ef61c0:82","childIds":[],"line":428,"column":7,"closeStart":26379,"closeEnd":26388},{"id":"html:e7ef61c0:98","tag":"div","openStart":26456,"attrEnd":26495,"openEnd":26496,"textRuns":[[26496,26501],[27964,27967]],"parentId":"html:e7ef61c0:7","childIds":["html:e7ef61c0:99"],"line":433,"column":3,"closeStart":27967,"closeEnd":27973},{"id":"html:e7ef61c0:99","tag":"div","openStart":26501,"attrEnd":26523,"openEnd":26524,"textRuns":[[26524,26531],[26549,26556],[27882,27889],[27953,27958]],"parentId":"html:e7ef61c0:98","childIds":["html:e7ef61c0:100","html:e7ef61c0:101","html:e7ef61c0:122"],"line":434,"column":5,"closeStart":27958,"closeEnd":27964},{"id":"html:e7ef61c0:100","tag":"h2","openStart":26531,"attrEnd":26534,"openEnd":26535,"textRuns":[[26535,26544]],"parentId":"html:e7ef61c0:99","childIds":[],"line":435,"column":7,"closeStart":26544,"closeEnd":26549},{"id":"html:e7ef61c0:101","tag":"ul","openStart":26556,"attrEnd":26559,"openEnd":26560,"textRuns":[[26560,26569],[26677,26686],[26773,26782],[26936,26945],[27075,27084],[27232,27241],[27347,27356],[27458,27467],[27552,27561],[27735,27744],[27870,27877]],"parentId":"html:e7ef61c0:99","childIds":["html:e7ef61c0:102","html:e7ef61c0:104","html:e7ef61c0:106","html:e7ef61c0:109","html:e7ef61c0:111","html:e7ef61c0:113","html:e7ef61c0:116","html:e7ef61c0:117","html:e7ef61c0:118","html:e7ef61c0:120"],"line":436,"column":7,"closeStart":27877,"closeEnd":27882},{"id":"html:e7ef61c0:102","tag":"li","openStart":26569,"attrEnd":26572,"openEnd":26573,"textRuns":[[26602,26672]],"parentId":"html:e7ef61c0:101","childIds":["html:e7ef61c0:103"],"line":437,"column":9,"closeStart":26672,"closeEnd":26677},{"id":"html:e7ef61c0:103","tag":"span","openStart":26573,"attrEnd":26588,"openEnd":26589,"textRuns":[[26589,26595]],"parentId":"html:e7ef61c0:102","childIds":[],"line":437,"column":13,"closeStart":26595,"closeEnd":26602},{"id":"html:e7ef61c0:104","tag":"li","openStart":26686,"attrEnd":26689,"openEnd":26690,"textRuns":[[26719,26768]],"parentId":"html:e7ef61c0:101","childIds":["html:e7ef61c0:105"],"line":438,"column":9,"closeStart":26768,"closeEnd":26773},{"id":"html:e7ef61c0:105","tag":"span","openStart":26690,"attrEnd":26705,"openEnd":26706,"textRuns":[[26706,26712]],"parentId":"html:e7ef61c0:104","childIds":[],"line":438,"column":13,"closeStart":26712,"closeEnd":26719},{"id":"html:e7ef61c0:106","tag":"li","openStart":26782,"attrEnd":26785,"openEnd":26786,"textRuns":[[26815,26828],[26844,26931]],"parentId":"html:e7ef61c0:101","childIds":["html:e7ef61c0:107","html:e7ef61c0:108"],"line":439,"column":9,"closeStart":26931,"closeEnd":26936},{"id":"html:e7ef61c0:107","tag":"span","openStart":26786,"attrEnd":26801,"openEnd":26802,"textRuns":[[26802,26808]],"parentId":"html:e7ef61c0:106","childIds":[],"line":439,"column":13,"closeStart":26808,"closeEnd":26815},{"id":"html:e7ef61c0:108","tag":"b","openStart":26828,"attrEnd":26830,"openEnd":26831,"textRuns":[[26831,26840]],"parentId":"html:e7ef61c0:106","childIds":[],"line":439,"column":43,"closeStart":26840,"closeEnd":26844},{"id":"html:e7ef61c0:109","tag":"li","openStart":26945,"attrEnd":26948,"openEnd":26949,"textRuns":[[26978,27070]],"parentId":"html:e7ef61c0:101","childIds":["html:e7ef61c0:110"],"line":440,"column":9,"closeStart":27070,"closeEnd":27075},{"id":"html:e7ef61c0:110","tag":"span","openStart":26949,"attrEnd":26964,"openEnd":26965,"textRuns":[[26965,26971]],"parentId":"html:e7ef61c0:109","childIds":[],"line":440,"column":13,"closeStart":26971,"closeEnd":26978},{"id":"html:e7ef61c0:111","tag":"li","openStart":27084,"attrEnd":27087,"openEnd":27088,"textRuns":[[27121,27227]],"parentId":"html:e7ef61c0:101","childIds":["html:e7ef61c0:112"],"line":441,"column":9,"closeStart":27227,"closeEnd":27232},{"id":"html:e7ef61c0:112","tag":"span","openStart":27088,"attrEnd":27103,"openEnd":27104,"textRuns":[[27104,27114]],"parentId":"html:e7ef61c0:111","childIds":[],"line":441,"column":13,"closeStart":27114,"closeEnd":27121},{"id":"html:e7ef61c0:113","tag":"li","openStart":27241,"attrEnd":27244,"openEnd":27245,"textRuns":[[27274,27305],[27330,27342]],"parentId":"html:e7ef61c0:101","childIds":["html:e7ef61c0:114","html:e7ef61c0:115"],"line":442,"column":9,"closeStart":27342,"closeEnd":27347},{"id":"html:e7ef61c0:114","tag":"span","openStart":27245,"attrEnd":27260,"openEnd":27261,"textRuns":[[27261,27267]],"parentId":"html:e7ef61c0:113","childIds":[],"line":442,"column":13,"closeStart":27267,"closeEnd":27274},{"id":"html:e7ef61c0:115","tag":"b","openStart":27305,"attrEnd":27307,"openEnd":27308,"textRuns":[[27308,27326]],"parentId":"html:e7ef61c0:113","childIds":[],"line":442,"column":49,"closeStart":27326,"closeEnd":27330},{"id":"html:e7ef61c0:116","tag":"li","openStart":27356,"attrEnd":27359,"openEnd":27360,"textRuns":[[27360,27453]],"parentId":"html:e7ef61c0:101","childIds":[],"line":443,"column":9,"closeStart":27453,"closeEnd":27458},{"id":"html:e7ef61c0:117","tag":"li","openStart":27467,"attrEnd":27470,"openEnd":27471,"textRuns":[[27471,27547]],"parentId":"html:e7ef61c0:101","childIds":[],"line":444,"column":9,"closeStart":27547,"closeEnd":27552},{"id":"html:e7ef61c0:118","tag":"li","openStart":27561,"attrEnd":27564,"openEnd":27565,"textRuns":[[27600,27730]],"parentId":"html:e7ef61c0:101","childIds":["html:e7ef61c0:119"],"line":445,"column":9,"closeStart":27730,"closeEnd":27735},{"id":"html:e7ef61c0:119","tag":"span","openStart":27565,"attrEnd":27580,"openEnd":27581,"textRuns":[[27581,27593]],"parentId":"html:e7ef61c0:118","childIds":[],"line":445,"column":13,"closeStart":27593,"closeEnd":27600},{"id":"html:e7ef61c0:120","tag":"li","openStart":27744,"attrEnd":27747,"openEnd":27748,"textRuns":[[27774,27865]],"parentId":"html:e7ef61c0:101","childIds":["html:e7ef61c0:121"],"line":446,"column":9,"closeStart":27865,"closeEnd":27870},{"id":"html:e7ef61c0:121","tag":"span","openStart":27748,"attrEnd":27763,"openEnd":27764,"textRuns":[[27764,27767]],"parentId":"html:e7ef61c0:120","childIds":[],"line":446,"column":13,"closeStart":27767,"closeEnd":27774},{"id":"html:e7ef61c0:122","tag":"button","openStart":27889,"attrEnd":27934,"openEnd":27935,"textRuns":[[27935,27944]],"parentId":"html:e7ef61c0:99","childIds":[],"line":448,"column":7,"closeStart":27944,"closeEnd":27953},{"id":"html:e7ef61c0:123","tag":"div","openStart":28024,"attrEnd":28064,"openEnd":28065,"textRuns":[[28065,28070],[28358,28361]],"parentId":"html:e7ef61c0:7","childIds":["html:e7ef61c0:124"],"line":453,"column":3,"closeStart":28361,"closeEnd":28367},{"id":"html:e7ef61c0:124","tag":"div","openStart":28070,"attrEnd":28093,"openEnd":28094,"textRuns":[[28094,28101],[28156,28163],[28242,28249],[28275,28282],[28347,28352]],"parentId":"html:e7ef61c0:123","childIds":["html:e7ef61c0:125","html:e7ef61c0:127","html:e7ef61c0:128","html:e7ef61c0:129"],"line":454,"column":5,"closeStart":28352,"closeEnd":28358},{"id":"html:e7ef61c0:125","tag":"h2","openStart":28101,"attrEnd":28104,"openEnd":28105,"textRuns":[[28105,28115]],"parentId":"html:e7ef61c0:124","childIds":["html:e7ef61c0:126"],"line":455,"column":7,"closeStart":28151,"closeEnd":28156},{"id":"html:e7ef61c0:126","tag":"span","openStart":28115,"attrEnd":28135,"openEnd":28136,"textRuns":[[28136,28144]],"parentId":"html:e7ef61c0:125","childIds":[],"line":455,"column":15,"closeStart":28144,"closeEnd":28151},{"id":"html:e7ef61c0:127","tag":"p","openStart":28163,"attrEnd":28183,"openEnd":28184,"textRuns":[[28184,28238]],"parentId":"html:e7ef61c0:124","childIds":[],"line":456,"column":7,"closeStart":28238,"closeEnd":28242},{"id":"html:e7ef61c0:128","tag":"div","openStart":28249,"attrEnd":28268,"openEnd":28269,"textRuns":[],"parentId":"html:e7ef61c0:124","childIds":[],"line":457,"column":7,"closeStart":28269,"closeEnd":28275},{"id":"html:e7ef61c0:129","tag":"button","openStart":28282,"attrEnd":28328,"openEnd":28329,"textRuns":[[28329,28338]],"parentId":"html:e7ef61c0:124","childIds":[],"line":458,"column":7,"closeStart":28338,"closeEnd":28347},{"id":"html:e7ef61c0:130","tag":"div","openStart":28421,"attrEnd":28460,"openEnd":28461,"textRuns":[[28461,28466],[28973,28976]],"parentId":"html:e7ef61c0:7","childIds":["html:e7ef61c0:131"],"line":463,"column":3,"closeStart":28976,"closeEnd":28982},{"id":"html:e7ef61c0:131","tag":"div","openStart":28466,"attrEnd":28488,"openEnd":28489,"textRuns":[[28489,28496],[28552,28559],[28676,28683],[28727,28734],[28778,28785],[28962,28967]],"parentId":"html:e7ef61c0:130","childIds":["html:e7ef61c0:132","html:e7ef61c0:134","html:e7ef61c0:135","html:e7ef61c0:136","html:e7ef61c0:137"],"line":464,"column":5,"closeStart":28967,"closeEnd":28973},{"id":"html:e7ef61c0:132","tag":"h2","openStart":28496,"attrEnd":28499,"openEnd":28500,"textRuns":[[28500,28513]],"parentId":"html:e7ef61c0:131","childIds":["html:e7ef61c0:133"],"line":465,"column":7,"closeStart":28547,"closeEnd":28552},{"id":"html:e7ef61c0:133","tag":"span","openStart":28513,"attrEnd":28534,"openEnd":28535,"textRuns":[[28535,28540]],"parentId":"html:e7ef61c0:132","childIds":[],"line":465,"column":16,"closeStart":28540,"closeEnd":28547},{"id":"html:e7ef61c0:134","tag":"p","openStart":28559,"attrEnd":28578,"openEnd":28579,"textRuns":[[28579,28672]],"parentId":"html:e7ef61c0:131","childIds":[],"line":466,"column":7,"closeStart":28672,"closeEnd":28676},{"id":"html:e7ef61c0:135","tag":"div","openStart":28683,"attrEnd":28720,"openEnd":28721,"textRuns":[],"parentId":"html:e7ef61c0:131","childIds":[],"line":467,"column":7,"closeStart":28721,"closeEnd":28727},{"id":"html:e7ef61c0:136","tag":"div","openStart":28734,"attrEnd":28771,"openEnd":28772,"textRuns":[],"parentId":"html:e7ef61c0:131","childIds":[],"line":468,"column":7,"closeStart":28772,"closeEnd":28778},{"id":"html:e7ef61c0:137","tag":"div","openStart":28785,"attrEnd":28805,"openEnd":28806,"textRuns":[[28806,28815],[28882,28891],[28949,28956]],"parentId":"html:e7ef61c0:131","childIds":["html:e7ef61c0:138","html:e7ef61c0:139"],"line":469,"column":7,"closeStart":28956,"closeEnd":28962},{"id":"html:e7ef61c0:138","tag":"button","openStart":28815,"attrEnd":28866,"openEnd":28867,"textRuns":[[28867,28873]],"parentId":"html:e7ef61c0:137","childIds":[],"line":470,"column":9,"closeStart":28873,"closeEnd":28882},{"id":"html:e7ef61c0:139","tag":"button","openStart":28891,"attrEnd":28930,"openEnd":28931,"textRuns":[[28931,28940]],"parentId":"html:e7ef61c0:137","childIds":[],"line":471,"column":9,"closeStart":28940,"closeEnd":28949},{"id":"html:e7ef61c0:140","tag":"div","openStart":29027,"attrEnd":29065,"openEnd":29066,"textRuns":[[29066,29071],[31234,31237]],"parentId":"html:e7ef61c0:7","childIds":["html:e7ef61c0:141"],"line":477,"column":3,"closeStart":31237,"closeEnd":31243},{"id":"html:e7ef61c0:141","tag":"div","openStart":29071,"attrEnd":29092,"openEnd":29093,"textRuns":[[29093,29100],[29142,29149],[29244,29251],[31153,31160],[31223,31228]],"parentId":"html:e7ef61c0:140","childIds":["html:e7ef61c0:142","html:e7ef61c0:144","html:e7ef61c0:145","html:e7ef61c0:185"],"line":478,"column":5,"closeStart":31228,"closeEnd":31234},{"id":"html:e7ef61c0:142","tag":"h2","openStart":29100,"attrEnd":29103,"openEnd":29104,"textRuns":[[29104,29115]],"parentId":"html:e7ef61c0:141","childIds":["html:e7ef61c0:143"],"line":479,"column":7,"closeStart":29137,"closeEnd":29142},{"id":"html:e7ef61c0:143","tag":"span","openStart":29115,"attrEnd":29120,"openEnd":29121,"textRuns":[[29121,29130]],"parentId":"html:e7ef61c0:142","childIds":[],"line":479,"column":18,"closeStart":29130,"closeEnd":29137},{"id":"html:e7ef61c0:144","tag":"p","openStart":29149,"attrEnd":29167,"openEnd":29168,"textRuns":[[29168,29240]],"parentId":"html:e7ef61c0:141","childIds":[],"line":480,"column":7,"closeStart":29240,"closeEnd":29244},{"id":"html:e7ef61c0:145","tag":"div","openStart":29251,"attrEnd":29272,"openEnd":29273,"textRuns":[[29273,29282],[29591,29600],[29890,29899],[30213,30222],[30506,30515],[30616,30625],[30729,30738],[30844,30853],[30956,30965],[31140,31147]],"parentId":"html:e7ef61c0:141","childIds":["html:e7ef61c0:146","html:e7ef61c0:152","html:e7ef61c0:158","html:e7ef61c0:164","html:e7ef61c0:170","html:e7ef61c0:173","html:e7ef61c0:176","html:e7ef61c0:179","html:e7ef61c0:182"],"line":481,"column":7,"closeStart":31147,"closeEnd":31153},{"id":"html:e7ef61c0:146","tag":"div","openStart":29282,"attrEnd":29303,"openEnd":29304,"textRuns":[[29304,29315],[29397,29408],[29483,29494],[29576,29585]],"parentId":"html:e7ef61c0:145","childIds":["html:e7ef61c0:147","html:e7ef61c0:150","html:e7ef61c0:151"],"line":482,"column":9,"closeStart":29585,"closeEnd":29591},{"id":"html:e7ef61c0:147","tag":"div","openStart":29315,"attrEnd":29336,"openEnd":29337,"textRuns":[],"parentId":"html:e7ef61c0:146","childIds":["html:e7ef61c0:148","html:e7ef61c0:149"],"line":483,"column":11,"closeStart":29391,"closeEnd":29397},{"id":"html:e7ef61c0:148","tag":"span","openStart":29337,"attrEnd":29342,"openEnd":29343,"textRuns":[[29343,29355]],"parentId":"html:e7ef61c0:147","childIds":[],"line":483,"column":33,"closeStart":29355,"closeEnd":29362},{"id":"html:e7ef61c0:149","tag":"b","openStart":29362,"attrEnd":29381,"openEnd":29382,"textRuns":[[29382,29387]],"parentId":"html:e7ef61c0:147","childIds":[],"line":483,"column":50,"closeStart":29387,"closeEnd":29391},{"id":"html:e7ef61c0:150","tag":"input","openStart":29408,"attrEnd":29482,"openEnd":29483,"textRuns":[],"parentId":"html:e7ef61c0:146","childIds":[],"line":484,"column":11,"closeEnd":29483},{"id":"html:e7ef61c0:151","tag":"div","openStart":29494,"attrEnd":29515,"openEnd":29516,"textRuns":[[29516,29570]],"parentId":"html:e7ef61c0:146","childIds":[],"line":485,"column":11,"closeStart":29570,"closeEnd":29576},{"id":"html:e7ef61c0:152","tag":"div","openStart":29600,"attrEnd":29621,"openEnd":29622,"textRuns":[[29622,29633],[29715,29726],[29797,29808],[29875,29884]],"parentId":"html:e7ef61c0:145","childIds":["html:e7ef61c0:153","html:e7ef61c0:156","html:e7ef61c0:157"],"line":487,"column":9,"closeStart":29884,"closeEnd":29890},{"id":"html:e7ef61c0:153","tag":"div","openStart":29633,"attrEnd":29654,"openEnd":29655,"textRuns":[],"parentId":"html:e7ef61c0:152","childIds":["html:e7ef61c0:154","html:e7ef61c0:155"],"line":488,"column":11,"closeStart":29709,"closeEnd":29715},{"id":"html:e7ef61c0:154","tag":"span","openStart":29655,"attrEnd":29660,"openEnd":29661,"textRuns":[[29661,29673]],"parentId":"html:e7ef61c0:153","childIds":[],"line":488,"column":33,"closeStart":29673,"closeEnd":29680},{"id":"html:e7ef61c0:155","tag":"b","openStart":29680,"attrEnd":29699,"openEnd":29700,"textRuns":[[29700,29705]],"parentId":"html:e7ef61c0:153","childIds":[],"line":488,"column":50,"closeStart":29705,"closeEnd":29709},{"id":"html:e7ef61c0:156","tag":"input","openStart":29726,"attrEnd":29796,"openEnd":29797,"textRuns":[],"parentId":"html:e7ef61c0:152","childIds":[],"line":489,"column":11,"closeEnd":29797},{"id":"html:e7ef61c0:157","tag":"div","openStart":29808,"attrEnd":29829,"openEnd":29830,"textRuns":[[29830,29869]],"parentId":"html:e7ef61c0:152","childIds":[],"line":490,"column":11,"closeStart":29869,"closeEnd":29875},{"id":"html:e7ef61c0:158","tag":"div","openStart":29899,"attrEnd":29920,"openEnd":29921,"textRuns":[[29921,29932],[30016,30027],[30099,30110],[30198,30207]],"parentId":"html:e7ef61c0:145","childIds":["html:e7ef61c0:159","html:e7ef61c0:162","html:e7ef61c0:163"],"line":492,"column":9,"closeStart":30207,"closeEnd":30213},{"id":"html:e7ef61c0:159","tag":"div","openStart":29932,"attrEnd":29953,"openEnd":29954,"textRuns":[],"parentId":"html:e7ef61c0:158","childIds":["html:e7ef61c0:160","html:e7ef61c0:161"],"line":493,"column":11,"closeStart":30010,"closeEnd":30016},{"id":"html:e7ef61c0:160","tag":"span","openStart":29954,"attrEnd":29959,"openEnd":29960,"textRuns":[[29960,29969]],"parentId":"html:e7ef61c0:159","childIds":[],"line":493,"column":33,"closeStart":29969,"closeEnd":29976},{"id":"html:e7ef61c0:161","tag":"b","openStart":29976,"attrEnd":29994,"openEnd":29995,"textRuns":[[29995,30006]],"parentId":"html:e7ef61c0:159","childIds":[],"line":493,"column":49,"closeStart":30006,"closeEnd":30010},{"id":"html:e7ef61c0:162","tag":"input","openStart":30027,"attrEnd":30098,"openEnd":30099,"textRuns":[],"parentId":"html:e7ef61c0:158","childIds":[],"line":494,"column":11,"closeEnd":30099},{"id":"html:e7ef61c0:163","tag":"div","openStart":30110,"attrEnd":30131,"openEnd":30132,"textRuns":[[30132,30192]],"parentId":"html:e7ef61c0:158","childIds":[],"line":495,"column":11,"closeStart":30192,"closeEnd":30198},{"id":"html:e7ef61c0:164","tag":"div","openStart":30222,"attrEnd":30243,"openEnd":30244,"textRuns":[[30244,30255],[30336,30347],[30416,30427],[30491,30500]],"parentId":"html:e7ef61c0:145","childIds":["html:e7ef61c0:165","html:e7ef61c0:168","html:e7ef61c0:169"],"line":497,"column":9,"closeStart":30500,"closeEnd":30506},{"id":"html:e7ef61c0:165","tag":"div","openStart":30255,"attrEnd":30276,"openEnd":30277,"textRuns":[],"parentId":"html:e7ef61c0:164","childIds":["html:e7ef61c0:166","html:e7ef61c0:167"],"line":498,"column":11,"closeStart":30330,"closeEnd":30336},{"id":"html:e7ef61c0:166","tag":"span","openStart":30277,"attrEnd":30282,"openEnd":30283,"textRuns":[[30283,30295]],"parentId":"html:e7ef61c0:165","childIds":[],"line":498,"column":33,"closeStart":30295,"closeEnd":30302},{"id":"html:e7ef61c0:167","tag":"b","openStart":30302,"attrEnd":30320,"openEnd":30321,"textRuns":[[30321,30326]],"parentId":"html:e7ef61c0:165","childIds":[],"line":498,"column":50,"closeStart":30326,"closeEnd":30330},{"id":"html:e7ef61c0:168","tag":"input","openStart":30347,"attrEnd":30415,"openEnd":30416,"textRuns":[],"parentId":"html:e7ef61c0:164","childIds":[],"line":499,"column":11,"closeEnd":30416},{"id":"html:e7ef61c0:169","tag":"div","openStart":30427,"attrEnd":30448,"openEnd":30449,"textRuns":[[30449,30485]],"parentId":"html:e7ef61c0:164","childIds":[],"line":500,"column":11,"closeStart":30485,"closeEnd":30491},{"id":"html:e7ef61c0:170","tag":"div","openStart":30515,"attrEnd":30557,"openEnd":30558,"textRuns":[],"parentId":"html:e7ef61c0:145","childIds":["html:e7ef61c0:171","html:e7ef61c0:172"],"line":502,"column":9,"closeStart":30610,"closeEnd":30616},{"id":"html:e7ef61c0:171","tag":"span","openStart":30558,"attrEnd":30563,"openEnd":30564,"textRuns":[[30564,30579]],"parentId":"html:e7ef61c0:170","childIds":[],"line":502,"column":52,"closeStart":30579,"closeEnd":30586},{"id":"html:e7ef61c0:172","tag":"span","openStart":30586,"attrEnd":30602,"openEnd":30603,"textRuns":[],"parentId":"html:e7ef61c0:170","childIds":[],"line":502,"column":70,"closeStart":30603,"closeEnd":30610},{"id":"html:e7ef61c0:173","tag":"div","openStart":30625,"attrEnd":30667,"openEnd":30668,"textRuns":[],"parentId":"html:e7ef61c0:145","childIds":["html:e7ef61c0:174","html:e7ef61c0:175"],"line":503,"column":9,"closeStart":30723,"closeEnd":30729},{"id":"html:e7ef61c0:174","tag":"span","openStart":30668,"attrEnd":30673,"openEnd":30674,"textRuns":[[30674,30692]],"parentId":"html:e7ef61c0:173","childIds":[],"line":503,"column":52,"closeStart":30692,"closeEnd":30699},{"id":"html:e7ef61c0:175","tag":"span","openStart":30699,"attrEnd":30715,"openEnd":30716,"textRuns":[],"parentId":"html:e7ef61c0:173","childIds":[],"line":503,"column":71,"closeStart":30716,"closeEnd":30723},{"id":"html:e7ef61c0:176","tag":"div","openStart":30738,"attrEnd":30782,"openEnd":30783,"textRuns":[],"parentId":"html:e7ef61c0:145","childIds":["html:e7ef61c0:177","html:e7ef61c0:178"],"line":504,"column":9,"closeStart":30838,"closeEnd":30844},{"id":"html:e7ef61c0:177","tag":"span","openStart":30783,"attrEnd":30788,"openEnd":30789,"textRuns":[[30789,30807]],"parentId":"html:e7ef61c0:176","childIds":[],"line":504,"column":54,"closeStart":30807,"closeEnd":30814},{"id":"html:e7ef61c0:178","tag":"span","openStart":30814,"attrEnd":30830,"openEnd":30831,"textRuns":[],"parentId":"html:e7ef61c0:176","childIds":[],"line":504,"column":73,"closeStart":30831,"closeEnd":30838},{"id":"html:e7ef61c0:179","tag":"div","openStart":30853,"attrEnd":30897,"openEnd":30898,"textRuns":[],"parentId":"html:e7ef61c0:145","childIds":["html:e7ef61c0:180","html:e7ef61c0:181"],"line":505,"column":9,"closeStart":30950,"closeEnd":30956},{"id":"html:e7ef61c0:180","tag":"span","openStart":30898,"attrEnd":30903,"openEnd":30904,"textRuns":[[30904,30919]],"parentId":"html:e7ef61c0:179","childIds":[],"line":505,"column":54,"closeStart":30919,"closeEnd":30926},{"id":"html:e7ef61c0:181","tag":"span","openStart":30926,"attrEnd":30942,"openEnd":30943,"textRuns":[],"parentId":"html:e7ef61c0:179","childIds":[],"line":505,"column":72,"closeStart":30943,"closeEnd":30950},{"id":"html:e7ef61c0:182","tag":"div","openStart":30965,"attrEnd":30989,"openEnd":30990,"textRuns":[[30990,31001],[31052,31063],[31125,31134]],"parentId":"html:e7ef61c0:145","childIds":["html:e7ef61c0:183","html:e7ef61c0:184"],"line":506,"column":9,"closeStart":31134,"closeEnd":31140},{"id":"html:e7ef61c0:183","tag":"button","openStart":31001,"attrEnd":31035,"openEnd":31036,"textRuns":[[31036,31043]],"parentId":"html:e7ef61c0:182","childIds":[],"line":507,"column":11,"closeStart":31043,"closeEnd":31052},{"id":"html:e7ef61c0:184","tag":"button","openStart":31063,"attrEnd":31103,"openEnd":31104,"textRuns":[[31104,31116]],"parentId":"html:e7ef61c0:182","childIds":[],"line":508,"column":11,"closeStart":31116,"closeEnd":31125},{"id":"html:e7ef61c0:185","tag":"button","openStart":31160,"attrEnd":31204,"openEnd":31205,"textRuns":[[31205,31214]],"parentId":"html:e7ef61c0:141","childIds":[],"line":511,"column":7,"closeStart":31214,"closeEnd":31223},{"id":"html:e7ef61c0:186","tag":"div","openStart":31291,"attrEnd":31311,"openEnd":31312,"textRuns":[[31312,31317],[31350,31355],[31396,31401],[31767,31770]],"parentId":"html:e7ef61c0:7","childIds":["html:e7ef61c0:187","html:e7ef61c0:188","html:e7ef61c0:189"],"line":516,"column":3,"closeStart":31770,"closeEnd":31776},{"id":"html:e7ef61c0:187","tag":"div","openStart":31317,"attrEnd":31334,"openEnd":31335,"textRuns":[[31335,31344]],"parentId":"html:e7ef61c0:186","childIds":[],"line":517,"column":5,"closeStart":31344,"closeEnd":31350},{"id":"html:e7ef61c0:188","tag":"div","openStart":31355,"attrEnd":31389,"openEnd":31390,"textRuns":[],"parentId":"html:e7ef61c0:186","childIds":[],"line":518,"column":5,"closeStart":31390,"closeEnd":31396},{"id":"html:e7ef61c0:189","tag":"div","openStart":31401,"attrEnd":31420,"openEnd":31421,"textRuns":[[31421,31428],[31489,31496],[31555,31562],[31618,31625],[31682,31689],[31756,31761]],"parentId":"html:e7ef61c0:186","childIds":["html:e7ef61c0:190","html:e7ef61c0:191","html:e7ef61c0:192","html:e7ef61c0:193","html:e7ef61c0:194"],"line":519,"column":5,"closeStart":31761,"closeEnd":31767},{"id":"html:e7ef61c0:190","tag":"button","openStart":31428,"attrEnd":31467,"openEnd":31468,"textRuns":[[31468,31480]],"parentId":"html:e7ef61c0:189","childIds":[],"line":520,"column":7,"closeStart":31480,"closeEnd":31489},{"id":"html:e7ef61c0:191","tag":"button","openStart":31496,"attrEnd":31536,"openEnd":31537,"textRuns":[[31537,31546]],"parentId":"html:e7ef61c0:189","childIds":[],"line":521,"column":7,"closeStart":31546,"closeEnd":31555},{"id":"html:e7ef61c0:192","tag":"button","openStart":31562,"attrEnd":31598,"openEnd":31599,"textRuns":[[31599,31609]],"parentId":"html:e7ef61c0:189","childIds":[],"line":522,"column":7,"closeStart":31609,"closeEnd":31618},{"id":"html:e7ef61c0:193","tag":"button","openStart":31625,"attrEnd":31660,"openEnd":31661,"textRuns":[[31661,31673]],"parentId":"html:e7ef61c0:189","childIds":[],"line":523,"column":7,"closeStart":31673,"closeEnd":31682},{"id":"html:e7ef61c0:194","tag":"button","openStart":31689,"attrEnd":31734,"openEnd":31735,"textRuns":[[31735,31747]],"parentId":"html:e7ef61c0:189","childIds":[],"line":524,"column":7,"closeStart":31747,"closeEnd":31756},{"id":"html:e7ef61c0:195","tag":"div","openStart":31780,"attrEnd":31796,"openEnd":31797,"textRuns":[],"parentId":"html:e7ef61c0:7","childIds":[],"line":528,"column":3,"closeStart":31797,"closeEnd":31803}]}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F6E3B4">
+<title>豪大大鸡排 · 一律不切</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg1:#F7E5BA; --bg2:#EFC78C;
+  --ink:#4A2C17; --ink2:#7A5233;
+  --card:#FFF7E6; --card-bd:#E8CDA0;
+  --orange:#E8703A; --orange-d:#C95323;
+  --meat:#C4762B; --meat-l:#E3A24C;
+  --red:#D6452E; --green:#6FA96F; --gold:#F5B70A;
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  background:linear-gradient(160deg,#3B2413,#241407);
+  color:var(--ink);user-select:none;-webkit-user-select:none;
+}
+button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:none}
+#game-root{
+  max-width:620px;margin:0 auto;height:100%;
+  background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 76%,#E2B877 100%);
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+}
+@media (min-width:700px){
+  body{padding:14px}
+  #game-root{height:calc(100dvh - 28px);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+}
+[hidden]{display:none!important}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;z-index:1;overflow:hidden}
+
+/* ===== 按钮 ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:linear-gradient(180deg,#F07B44,#D95F2A);color:#fff;
+  font-size:16px;font-weight:700;border-radius:999px;padding:11px 22px;
+  box-shadow:0 4px 0 var(--orange-d),0 8px 16px rgba(201,83,35,.32);
+  transition:transform .08s;
+}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+.btn.ghost{background:linear-gradient(180deg,#FBEFD4,#F2DFB6);color:var(--ink);border:2px solid #E3C892;
+  box-shadow:0 3px 0 #D9BC8A}
+.btn.small{font-size:13.5px;padding:8px 14px;box-shadow:0 3px 0 var(--orange-d)}
+.btn:disabled{opacity:.42;pointer-events:none}
+
+/* ===== 开始页 ===== */
+#view-start{align-items:center;justify-content:center;padding:24px;z-index:5;
+  background:radial-gradient(120% 90% at 50% -8%,#FFEDC2 0%,var(--bg2) 58%,#DFB173 100%)}
+.start-card{width:100%;max-width:432px;background:var(--card);border:3px solid var(--card-bd);
+  border-radius:26px;padding:22px 22px 20px;text-align:center;box-shadow:0 16px 40px rgba(122,82,51,.32)}
+.start-card h1{font-size:31px;font-weight:900;letter-spacing:1px;color:var(--orange-d);line-height:1.2}
+.start-card .tag{color:var(--ink2);font-size:13px;margin:6px 0 4px}
+.start-illu{height:auto;display:flex;align-items:center;justify-content:center;margin:6px 0 8px}
+.howto{background:#FBF0D8;border-radius:16px;padding:11px 14px;margin:10px 0 14px;text-align:left;
+  font-size:12.5px;line-height:1.85;color:var(--ink2)}
+.howto b{color:var(--orange-d)}
+.start-card .btn{width:100%}
+#btn-continue{margin-top:9px}
+
+/* ===== HUD ===== */
+#hud{display:flex;align-items:center;gap:7px;padding:10px 11px 4px;z-index:3}
+.hud-stat{display:flex;align-items:center;gap:4px;background:rgba(255,247,230,.92);
+  border:2px solid var(--card-bd);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;
+  white-space:nowrap;flex:none}
+.hud-stat.coin svg{width:16px;height:16px}
+#hud-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;
+  background:rgba(255,247,230,.92);border:2px solid var(--card-bd);border-radius:13px;padding:5px 9px}
+.daybar{height:8px;background:#E4CDA0;border-radius:99px;overflow:hidden}
+#daybar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--green),#93cc93);border-radius:99px;transition:width .2s linear}
+#daybar-fill.mid{background:var(--gold)}
+#daybar-fill.low{background:var(--red)}
+#hud-row-line{display:none}
+.hud-row{display:flex;align-items:center;gap:6px}
+.hud-row .daybar{flex:1}
+#hud-time{font-size:10.5px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;flex:none}
+#hud-goal{font-size:10.5px;font-weight:800;color:var(--ink2);text-align:center;line-height:1.15;white-space:nowrap;overflow:hidden}
+.hud-btn{width:32px;height:32px;flex:none;background:rgba(255,247,230,.92);border:2px solid var(--card-bd);
+  border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hud-btn:active{transform:scale(.92)}
+.hud-btn svg{width:18px;height:18px}
+
+/* ===== 顾客 ===== */
+#customer-zone{padding:6px 8px 0;position:relative;z-index:2}
+#prog-now{position:absolute;right:10px;top:2px;display:none;align-items:center;gap:4px;
+  background:rgba(255,247,230,.96);border:2px solid var(--card-bd);border-radius:999px;
+  padding:2px 9px;font-size:11px;font-weight:900;color:var(--ink);z-index:3;pointer-events:none}
+#prog-now.show{display:flex}
+#cust-row{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 9px;scrollbar-width:none}
+#cust-row::-webkit-scrollbar{display:none}
+.cust{flex:none;width:104px;background:var(--card);border:2px solid var(--card-bd);border-radius:15px;
+  padding:5px 5px 6px;display:flex;flex-direction:column;align-items:center;position:relative;
+  transition:transform .25s,opacity .25s;cursor:pointer}
+.cust .order{display:flex;align-items:center;gap:3px;background:#fff;border:1.5px solid #E8CDA0;
+  border-radius:9px;padding:2px 6px;margin-bottom:4px;min-height:21px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.cust .order .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.cust .order .ocut{font-size:9px;font-weight:700;color:#9A7550}
+.cust .order .ocut.cut{color:var(--red)}
+.cust .avatar{width:46px;height:46px;border-radius:50%;flex:none}
+.cust .patience{width:100%;height:6px;background:#EAD3AC;border-radius:99px;margin-top:5px;overflow:hidden}
+.cust .patience i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .15s linear}
+.cust .patience.mid i{background:var(--gold)}
+.cust .patience.low i{background:var(--red)}
+.cust.leaving{transform:translateX(130%) scale(.8);opacity:0}
+.cust.done{transform:scale(.6) translateY(26px);opacity:0}
+@keyframes custShake{20%{transform:translateX(-5px) rotate(-2deg)}60%{transform:translateX(5px) rotate(2deg)}}
+#cust-row:empty::after{content:'客人们马上就到…';align-self:center;font-size:12px;color:#B99F74;font-weight:700;padding:8px 10px}
+
+/* ===== 工作台 ===== */
+#workbench{flex:1 1 0%;min-height:0;overflow:hidden;display:flex;gap:9px;padding:6px 9px;z-index:2}
+#batter-station{flex:none;width:104px;background:var(--card);border:2px solid var(--card-bd);
+  border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:8px 4px;position:relative;cursor:pointer;overflow:hidden}
+#batter-station:active{transform:scale(.97)}
+.bs-name{position:absolute;left:9px;top:8px;font-size:10px;font-weight:800;color:#B99F74;letter-spacing:.5px}
+.bs-tag{position:absolute;top:7px;right:6px;background:var(--orange);color:#fff;font-size:12px;font-weight:900;
+  border-radius:99px;padding:2px 8px;min-width:26px;text-align:center;box-shadow:0 2px 0 var(--orange-d)}
+.bs-tray{width:94px;height:116px;display:flex;align-items:center;justify-content:center}
+.bs-tray svg{width:90px}
+.station-label{font-size:10px;color:var(--ink2);font-weight:800;text-align:center;line-height:1.3}
+.bs-cd{position:absolute;left:0;bottom:0;height:3px;background:var(--orange);width:0%;border-radius:99px}
+#pot-station{flex:1;min-width:0;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:stretch}
+.pot{position:relative;min-width:0;background:var(--card);border:2px solid var(--card-bd);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;
+  align-items:center;padding:6px 6px 7px;min-height:0}
+.pot:active{transform:scale(.985)}
+.pot .oil{position:absolute;left:0;right:0;bottom:0;height:80%;
+  background:linear-gradient(180deg,#FFC97F 0%,#E08A2E 26%,#B86A18 62%,#8F4A0C 100%);
+  box-shadow:inset 0 8px 16px rgba(255,240,200,.5)}
+.pot .oil::after{content:'';position:absolute;left:0;right:0;top:0;height:9px;
+  background:linear-gradient(180deg,rgba(255,248,225,.92),rgba(255,248,225,0))}
+.pot .steak{position:absolute;left:50%;bottom:66%;width:68%;margin-left:-34%;z-index:2;
+  filter:drop-shadow(0 6px 7px rgba(90,45,10,.4))}
+.pot .p-name{position:absolute;left:9px;top:8px;z-index:3;font-size:10px;font-weight:800;color:#B99F74;letter-spacing:.5px}
+.pot .p-temp{position:absolute;right:8px;top:7px;z-index:3;font-size:9px;font-weight:800;color:#fff;
+  background:var(--orange);border-radius:99px;padding:1px 6px;opacity:0;transition:opacity .3s}
+.pot.on .p-temp{opacity:1}
+.pot .steam{position:absolute;left:0;right:0;bottom:56%;height:44%;pointer-events:none;opacity:0;transition:opacity .35s}
+.pot.on .steam{opacity:1}
+.pot .steam i{position:absolute;bottom:0;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(7px);animation:wisp 2.6s linear infinite}
+.pot .steam i:nth-child(1){left:24%}
+.pot .steam i:nth-child(2){left:50%;animation-delay:.85s}
+.pot .steam i:nth-child(3){left:72%;animation-delay:1.7s}
+@keyframes wisp{0%{transform:translateY(0) scale(.55);opacity:.75}100%{transform:translateY(-64px) scale(1.7);opacity:0}}
+.pot .bub{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(255,235,190,.8);opacity:0}
+.pot.on .bub{opacity:1;animation:bubUp 1.3s linear infinite}
+.pot .bub:nth-of-type(3){left:28%;bottom:20%}
+.pot .bub:nth-of-type(4){left:62%;bottom:16%;animation-delay:.6s;width:4px;height:4px}
+@keyframes bubUp{0%{transform:translateY(0);opacity:.7}100%{transform:translateY(-22px);opacity:0}}
+.pot .p-tip{position:relative;z-index:2;font-size:10.5px;font-weight:800;color:var(--ink2);
+  background:rgba(255,247,230,.92);border-radius:99px;padding:1px 7px;margin-bottom:4px;white-space:nowrap}
+.pot .meter{position:relative;z-index:2;width:100%;height:7px;background:#EFDCBB;border-radius:99px;overflow:hidden}
+.pot .meter .zone{position:absolute;top:0;bottom:0;background:rgba(245,183,10,.42);border-left:1.5px solid #E9A600;border-right:1.5px solid #E9A600}
+.pot .meter .fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#E8A04C,#F7C15E);border-radius:99px}
+.pot.hot{border-color:#B7E3A9;box-shadow:0 0 0 3px rgba(111,169,111,.16) inset}
+.pot.hot .p-tip{background:var(--green);color:#fff}
+
+/* ===== 调味装袋 ===== */
+#assembly{flex:none;margin:0 9px 9px;background:var(--card);border:2px solid var(--card-bd);
+  border-radius:var(--r);padding:8px 10px 9px;display:flex;gap:9px;align-items:center;z-index:2;min-height:126px}
+#season-stage{flex:none;width:104px;height:104px;display:flex;align-items:center;justify-content:center}
+#season-stage svg{width:92px}
+#season-stage .empty{font-size:11px;color:#B99F74;font-weight:700;text-align:center;line-height:1.5}
+#season-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+#season-hint{font-size:11.5px;color:var(--ink2);font-weight:700;line-height:1.35;min-height:31px}
+#season-hint b{color:var(--orange-d)}
+#flavrow{display:flex;gap:4px;flex-wrap:wrap}
+.flav{flex:1 1 0;min-width:42px;display:flex;align-items:center;justify-content:center;gap:3px;
+  background:#fff;border:2px solid var(--card-bd);border-radius:9px;padding:5px 2px;font-size:10.5px;font-weight:800}
+.flav .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.flav.on{background:var(--orange);color:#fff;border-color:var(--orange-d)}
+.flav.on .dot{box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.flav.dis{opacity:.42;filter:grayscale(.25)}
+.flav .lk{font-size:9px;line-height:1;filter:grayscale(1)}
+.row-btns{display:flex;gap:6px}
+.row-btns .btn{flex:1;font-size:12.5px;padding:8px 6px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+#btn-cut{background:#FFF0CF;color:#8A5A1A;border:2px solid #EAC57E;box-shadow:0 3px 0 #E0C489}
+#btn-cut.on{background:#CDEBC9;color:#2F6B36;border-color:#8CC98C}
+#btn-discard{flex:0 0 44px!important;background:rgba(214,69,46,.1);color:var(--red);box-shadow:none}
+#hand-badge{display:none;align-items:center;gap:6px;background:#FFF0CF;border:2px solid #EAC57E;
+  border-radius:11px;padding:6px 9px;font-size:11.5px;font-weight:800;color:#8A5A1A;line-height:1.3}
+#hand-badge.show{display:flex;animation:handIn .26s ease-out}
+@keyframes handIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ===== 结算 ===== */
+#view-over{background:rgba(59,36,19,.66);z-index:6;align-items:center;justify-content:center;
+  padding:14px;backdrop-filter:blur(3px)}
+.over-card{width:100%;max-width:432px;max-height:100%;overflow-y:auto;background:var(--card);
+  border:3px solid var(--card-bd);border-radius:24px;padding:18px;text-align:center}
+.over-card h2{font-size:23px;font-weight:900;color:var(--orange-d)}
+.over-sub{font-size:12.5px;color:var(--ink2);margin:3px 0 10px}
+.rate-big{font-size:36px;font-weight:900;color:var(--orange);line-height:1.1;letter-spacing:2px}
+.rate-sub{font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.over-stats{display:flex;justify-content:center;gap:13px;margin:9px 0 12px;font-size:12px;font-weight:700;color:var(--ink2)}
+.over-stats b{display:block;color:var(--orange-d);font-size:16px}
+.over-verdict{font-size:13px;font-weight:800;border-radius:12px;padding:8px;margin-bottom:10px}
+.over-verdict.ok{background:rgba(111,169,111,.2);color:#3F7A3F}
+.over-verdict.fail{background:rgba(214,69,46,.14);color:var(--red)}
+.shop-title{font-size:13.5px;font-weight:900;color:var(--ink);margin:14px 0 8px;text-align:left;display:flex;align-items:center;gap:7px}
+.shop-title::after{content:'';flex:1;height:2px;background:var(--card-bd);border-radius:2px}
+.upg{display:flex;align-items:center;gap:9px;background:#FBF0D8;border:2px solid var(--card-bd);
+  border-radius:13px;padding:8px 9px;margin-bottom:7px;text-align:left}
+.upg .u-ic{flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;background:#fff;font-size:18px}
+.upg .u-info{flex:1;min-width:0}
+.upg .u-name{font-size:12.5px;font-weight:900}
+.upg .u-desc{font-size:11px;color:var(--ink2);line-height:1.3}
+.upg .u-lv{display:flex;gap:3px;margin-top:3px}
+.upg .u-lv i{width:8px;height:8px;border-radius:50%;background:#D9BC8A}
+.upg .u-lv i.on{background:var(--orange)}
+.upg .u-btn{flex:none;font-size:12.5px;font-weight:800;background:var(--gold);color:#5A3A10;
+  border-radius:999px;padding:7px 12px;box-shadow:0 3px 0 #C99508}
+.upg .u-btn.max{background:#E4CDA0;color:#8A6B40;box-shadow:none;pointer-events:none}
+.upg .u-btn.poor{background:#E4CDA0;color:#9A7B50;box-shadow:0 3px 0 #CDB58C}
+#btn-nextday{width:100%;margin-top:12px;font-size:17px}
+
+/* ===== 弹层 ===== */
+#view-help,#view-items,#view-prog,#view-mod{background:rgba(59,36,19,.66);z-index:7;align-items:center;
+  justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.help-card,.items-card,.prog-card{width:100%;max-width:432px;max-height:100%;background:var(--card);
+  border:3px solid var(--card-bd);border-radius:22px;padding:16px 16px 18px;display:flex;flex-direction:column;
+  overflow-y:auto}
+.help-card h2,.items-card h2,.prog-card h2{font-size:19px;font-weight:900;color:var(--orange-d);
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.help-card ul{list-style:none;padding:0;margin:8px 0 0;overflow-y:auto;flex:1;min-height:0}
+.help-card li{font-size:13px;line-height:1.75;color:var(--ink2);margin-bottom:7px}
+.help-card .k{display:inline-flex;align-items:center;gap:3px;background:#FBF0D8;border-radius:8px;
+  padding:0 6px;font-weight:800;color:var(--ink)}
+.help-card .btn,.items-card .btn,.prog-card .btn{margin-top:12px}
+.items-sub,.prog-sub{font-size:12px;color:var(--ink2);margin:4px 0 9px}
+#shop-gold{font-size:12.5px;color:var(--ink);background:#FBF0D8;border:2px solid var(--card-bd);
+  border-radius:999px;padding:2px 10px;font-weight:800}
+#item-list{flex:1;min-height:0;overflow-y:auto}
+.prog-line{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:5px;min-height:66px;
+  background:#FBF0D8;border:2px dashed var(--card-bd);border-radius:13px;padding:8px;margin-bottom:9px;
+  max-height:26dvh;overflow-y:auto;flex:none}
+.prog-empty{font-size:12px;color:var(--ink2);text-align:center;width:100%;line-height:1.6;padding:4px}
+.pstep{display:flex;align-items:center;gap:3px;background:#fff;border:2px solid var(--c,#E8703A);
+  border-radius:9px;padding:4px 4px;font-size:10.5px;font-weight:800;color:var(--ink);min-width:0}
+.pstep span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pstep .ps-i{width:15px;height:15px;border-radius:50%;background:var(--c);color:#fff;font-size:9px;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.pstep .ps-x{color:#B08A6A;font-size:12px;padding:0 1px}
+.parrow{font-size:11px;color:#B08A6A;font-weight:900}
+.prog-pool{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px;flex:1;min-height:0;
+  align-content:start;overflow-y:auto}
+.pblock{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:11px;padding:9px 6px;
+  background:#fff;border:2px solid var(--c,#E8703A);font-size:11.5px;font-weight:800;color:var(--ink);
+  box-shadow:0 3px 0 rgba(0,0,0,.09)}
+.pblock:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.09)}
+.pm-btns{display:flex;gap:8px;margin-top:10px;flex:none}
+.pm-btns .btn{flex:1;font-size:13.5px;padding:9px 10px}
+
+/* MOD */
+.mod-card{width:100%;max-width:432px;max-height:100%;background:#2E1B10;color:#FFEAC8;
+  border:3px solid #6B4526;border-radius:22px;padding:18px 16px;display:flex;flex-direction:column}
+.mod-card h2{font-size:18px;font-weight:900;color:#FFB25C;display:flex;justify-content:space-between;align-items:baseline}
+.mod-card h2 span{font-size:10px;font-weight:800;color:#FFD79A;background:rgba(255,178,92,.16);
+  border:1px solid rgba(255,178,92,.4);border-radius:999px;padding:2px 8px;letter-spacing:1px}
+.mod-sub{font-size:11.5px;color:#D9B88C;margin:4px 0 10px;line-height:1.6}
+.mod-body{overflow-y:auto;flex:1;min-height:0;padding-right:2px}
+.mod-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,190,120,.16);border-radius:12px;
+  padding:7px 10px;margin-bottom:6px}
+.mod-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#FFD79A}
+.mod-head b{font-variant-numeric:tabular-nums;color:#FFB25C;font-size:13px}
+.mod-item input[type=range]{width:100%;height:22px;accent-color:#E8703A;cursor:pointer}
+.mod-note{font-size:10px;color:#A98D6C;line-height:1.5;margin-top:2px}
+.mod-toggle{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;
+  color:#FFEAC8;background:rgba(255,255,255,.05);border:1px solid rgba(255,190,120,.16);border-radius:13px;
+  padding:8px 10px;margin-bottom:6px;cursor:pointer}
+.sw{width:44px;height:24px;border-radius:99px;background:#5A4028;position:relative;transition:background .18s;flex:none}
+.sw::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#FFEAC8;transition:transform .18s}
+.mod-toggle.on .sw{background:#E8703A}
+.mod-toggle.on .sw::after{transform:translateX(20px)}
+.mod-actions{display:flex;gap:8px;margin-top:8px}
+.mod-actions .btn{flex:1;font-size:13px;padding:10px 8px}
+.mod-close{width:100%;margin-top:8px}
+
+/* 暂停 */
+#pause-mask{position:absolute;inset:0;background:rgba(59,36,19,.6);z-index:8;display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px;backdrop-filter:blur(3px)}
+#pause-mask.show{display:flex}
+.pm-t{color:#fff;font-size:24px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.pm-tip{color:#FFEAC8;font-size:12px;font-weight:700;text-align:center;line-height:1.7}
+.pm-box{width:100%;max-width:330px;display:flex;flex-direction:column;gap:8px}
+.pm-box .btn.mod{background:linear-gradient(180deg,#7A5233,#5A3A1E);color:#FFD79A;box-shadow:0 4px 0 #3D2612}
+
+/* Toast / 金币 */
+#toasts{position:absolute;left:0;right:0;top:64px;display:flex;flex-direction:column;align-items:center;
+  gap:5px;z-index:9;pointer-events:none}
+.toast{background:rgba(59,36,19,.9);color:#FFF6E3;font-size:12.5px;font-weight:700;border-radius:999px;
+  padding:7px 15px;animation:toastIn .22s ease-out,toastOut .3s ease-in 1.5s forwards;max-width:84%}
+@keyframes toastIn{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes toastOut{to{transform:translateY(-8px);opacity:0}}
+.coin-float{position:absolute;z-index:10;font-size:15px;font-weight:900;color:#C99508;pointer-events:none;
+  text-shadow:0 1px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff;animation:coinUp 1s ease-out forwards}
+@keyframes coinUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-44px) scale(1.2)}}
+
+@media (max-height:730px){
+  .cust{width:96px}
+  .cust .avatar{width:40px;height:40px}
+  #assembly{min-height:112px;padding:6px 9px 7px}
+  #season-stage{width:92px;height:92px}
+  #season-stage svg{width:82px}
+  .start-illu svg{width:172px}
+}
+@media (max-width:400px){
+  #hud{gap:5px;padding:9px 8px 3px}
+  .hud-stat{padding:3px 8px;font-size:12px}
+  .hud-stat.coin svg{width:13px;height:13px}
+  .hud-btn{width:29px;height:29px}
+  .hud-btn svg{width:16px;height:16px}
+  #hud-goal{font-size:10px}
+  #hud-mid{padding:4px 7px}
+  #batter-station{width:92px}
+  #workbench{gap:7px;padding:5px 7px}
+  #assembly{margin:0 7px 7px}
+}
+@media (max-width:360px){
+  #hud{gap:5px;padding:8px 8px 3px}
+  .hud-stat{padding:3px 8px;font-size:12px}
+  .hud-btn{width:30px;height:30px}
+  #batter-station{width:92px}
+  #workbench{gap:7px;padding:5px 7px}
+  #assembly{margin:0 7px 7px}
+}
+</style>
+</head>
+<body>
+<div id="game-root">
+
+  <!-- ============ 开始 ============ -->
+  <div id="view-start" class="view">
+    <div class="start-card">
+      <h1>豪大大鸡排</h1>
+      <p class="tag">现裹现炸 · 香飘半条街 · 一律不切</p>
+      <div class="start-illu" id="start-illu"></div>
+      <div class="howto">
+        <b>1</b> 点裹粉台，攒出裹好粉的鸡排胚<br>
+        <b>2</b> 点空油锅下锅，炸到<b>金黄</b>立刻起锅（早了没熟，晚了发苦）<br>
+        <b>3</b> 起锅后<b>撒料</b>、按客人要求<b>切/不切</b>，装袋递给他<br>
+        <b>4</b> 赚金币升级设备，还能排一条自动流水线替你干活
+      </div>
+      <button class="btn" id="btn-new">开始营业</button>
+      <button class="btn ghost" id="btn-continue" style="display:none">继续营业</button>
+    </div>
+  </div>
+
+  <!-- ============ 游戏 ============ -->
+  <div id="view-game" class="view" hidden>
+    <header id="hud">
+      <div class="hud-stat coin">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#F5B70A" stroke="#C99508" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#C99508"/></svg>
+        <span id="hud-gold">0</span>
+      </div>
+      <div class="hud-stat">第<b id="hud-day">1</b>天</div>
+      <div id="hud-mid">
+        <div class="hud-row"><div class="daybar"><div id="daybar-fill"></div></div><span id="hud-time">90s</span></div>
+        <div id="hud-goal">今日目标 0</div>
+      </div>
+      <div class="hud-stat">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.3 6.8L12 17.2 6 20.6l1.3-6.8L2.2 9.1l6.9-.8z" fill="#F5B70A" stroke="#C99508" stroke-width="1"/></svg>
+        <span id="hud-star">100</span>
+      </div>
+      <button class="hud-btn" id="btn-help" aria-label="帮助">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7A5233" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 1 1 4.4 2.6c-.9.5-1.6 1-1.6 2.2"/><circle cx="12" cy="17" r="1.1" fill="#7A5233" stroke="none"/></svg>
+      </button>
+      <button class="hud-btn" id="btn-sound" aria-label="声音">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7A5233" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#7A5233" stroke="none"/><path id="snd-wave" d="M16 9a4 4 0 0 1 0 6"/></svg>
+      </button>
+      <button class="hud-btn" id="btn-pause" aria-label="暂停">
+        <svg viewBox="0 0 24 24" fill="#7A5233"><rect x="6" y="4" width="4" height="16" rx="1.4"/><rect x="14" y="4" width="4" height="16" rx="1.4"/></svg>
+      </button>
+    </header>
+
+    <section id="customer-zone">
+      <div id="prog-now"><span id="pn-ic"></span><span id="pn-name"></span></div>
+      <div id="cust-row"></div>
+    </section>
+
+    <section id="workbench">
+      <div id="batter-station">
+        <div class="bs-name">裹粉台</div>
+        <div class="bs-tag" id="batter-count">6</div>
+        <div class="bs-tray" id="batter-tray"></div>
+        <div class="station-label">点击裹粉</div>
+        <div class="bs-cd" id="batter-cd"></div>
+      </div>
+      <div id="pot-station"></div>
+    </section>
+
+    <section id="assembly">
+      <div id="season-stage"></div>
+      <div id="season-side">
+        <div id="season-hint">起锅的鸡排会放到这里</div>
+        <div id="flavrow"></div>
+        <div id="hand-badge"></div>
+        <div class="row-btns">
+          <button class="btn small" id="btn-cut" disabled>切一下</button>
+          <button class="btn small" id="btn-bag" disabled>装袋出餐</button>
+          <button class="btn small" id="btn-discard">丢</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 结算 ============ -->
+  <div id="view-over" class="view" hidden>
+    <div class="over-card">
+      <h2 id="over-title">今日打烊</h2>
+      <p class="over-sub" id="over-sub"></p>
+      <div class="rate-big" id="over-rate">★★★</div>
+      <div class="rate-sub" id="over-rate-name"></div>
+      <div class="over-stats">
+        <div>当天收入<b id="over-earn">0</b></div>
+        <div>金币结余<b id="over-gold">0</b></div>
+        <div>最佳单日<b id="over-best">0</b></div>
+      </div>
+      <div class="over-verdict" id="over-verdict"></div>
+      <div class="shop-title">升级设备</div>
+      <div id="shop"></div>
+      <button class="btn" id="btn-nextday">下一天</button>
+    </div>
+  </div>
+
+  <!-- ============ 帮助 ============ -->
+  <div id="view-help" class="view" hidden>
+    <div class="help-card">
+      <h2>怎么玩</h2>
+      <ul>
+        <li><span class="k">裹粉</span> 点左边的裹粉台，攒鸡排胚，台子角上的数字是库存</li>
+        <li><span class="k">下锅</span> 有胚的时候点空油锅就下锅，炸 6 秒</li>
+        <li><span class="k">起锅</span> 进度条进<b>金色区</b>马上去点，起出来是「完美」；超一点就「过火」，再晚直接炸糊</li>
+        <li><span class="k">撒料</span> 起锅的鸡排放在下面的调味台，点口味（原味/椒盐/麻辣/海苔/梅子）</li>
+        <li><span class="k">切/不切</span> 客人要切就得点「切一下」，等 1 秒；本店传统是一律不切，但总有客人偏要切</li>
+        <li><span class="k">出餐</span> 装袋后鸡排拿在手上，<b>点对应的客人</b>就能交付</li>
+        <li>口味、切法、火候、新鲜度都对，钱最多；顾客等太久会气走，扣好评</li>
+        <li>每天 90 秒，赚够当日目标就发奖金；打烊后可以升级设备</li>
+        <li><span class="k">自动流程</span> 暂停里打开，把「裹粉 / 下锅 / 起锅 / 撒料 / 切 / 装袋 / 上菜」排成一条流水线，它就会自己开张</li>
+        <li><span class="k">MOD</span> 暂停里的隐藏面板，可以调速度、库存、人流量，想怎么玩就怎么玩</li>
+      </ul>
+      <button class="btn ghost" id="btn-help-close">知道了</button>
+    </div>
+  </div>
+
+  <!-- ============ 道具铺 ============ -->
+  <div id="view-items" class="view" hidden>
+    <div class="items-card">
+      <h2>道具铺 <span id="shop-gold">0 金币</span></h2>
+      <p class="items-sub">买下来，自动流程里的对应动作会快很多</p>
+      <div id="item-list"></div>
+      <button class="btn ghost" id="btn-items-close">回店里</button>
+    </div>
+  </div>
+
+  <!-- ============ 自动流程 ============ -->
+  <div id="view-prog" class="view" hidden>
+    <div class="prog-card">
+      <h2>自动流程 <span id="prog-count">0 / 8</span></h2>
+      <p class="prog-sub">裹粉/下锅/起锅 是常驻积木，加上就一直自动盯着；其余从上往下循环</p>
+      <div class="prog-line" id="prog-line"></div>
+      <div class="prog-pool" id="prog-pool"></div>
+      <div class="pm-btns">
+        <button class="btn ghost small" id="btn-prog-clear">清空</button>
+        <button class="btn" id="btn-prog-close">回店里</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MOD ============ -->
+  <div id="view-mod" class="view" hidden>
+    <div class="mod-card">
+      <h2>MOD 模式 <span>DEV PANEL</span></h2>
+      <p class="mod-sub">自己调参数玩。改完立刻生效，太多会用坏手感的哦。</p>
+      <div class="mod-body">
+        <div class="mod-item">
+          <div class="mod-head"><span>操作速度</span><b id="mod-speed-v">×1.0</b></div>
+          <input type="range" id="mod-speed" min="20" max="200" value="100" step="5">
+          <div class="mod-note">影响裹粉冷却、切鸡排、自动流程的间隔</div>
+        </div>
+        <div class="mod-item">
+          <div class="mod-head"><span>一次裹粉</span><b id="mod-batch-v">1 份</b></div>
+          <input type="range" id="mod-batch" min="1" max="10" value="1" step="1">
+          <div class="mod-note">点一下裹粉台产出几份鸡排胚</div>
+        </div>
+        <div class="mod-item">
+          <div class="mod-head"><span>人流量</span><b id="mod-flow-v">5.4 秒/人</b></div>
+          <input type="range" id="mod-flow" min="4" max="100" value="54" step="1">
+          <div class="mod-note">每 X 秒来一位客人，往左人越多（0.4～10 秒）</div>
+        </div>
+        <div class="mod-item">
+          <div class="mod-head"><span>油锅数量</span><b id="mod-pots-v">2 口</b></div>
+          <input type="range" id="mod-pots" min="2" max="4" value="2" step="1">
+          <div class="mod-note">开局就多几口锅，忙得过来</div>
+        </div>
+        <div class="mod-toggle" id="mod-inf-stock"><span>无限鸡排胚</span><span class="sw"></span></div>
+        <div class="mod-toggle" id="mod-auto-pull"><span>自动完美起锅</span><span class="sw"></span></div>
+        <div class="mod-toggle" id="mod-all-flavors"><span>解锁全部口味</span><span class="sw"></span></div>
+        <div class="mod-toggle" id="mod-no-patience"><span>顾客不会走</span><span class="sw"></span></div>
+        <div class="mod-actions">
+          <button class="btn" id="mod-money">+¥1000</button>
+          <button class="btn ghost" id="mod-reset">清空存档</button>
+        </div>
+      </div>
+      <button class="btn mod-close" id="mod-close">回店里</button>
+    </div>
+  </div>
+
+  <!-- ============ 暂停 ============ -->
+  <div id="pause-mask">
+    <div class="pm-t">已暂停</div>
+    <div class="pm-tip" id="pause-tip"></div>
+    <div class="pm-box">
+      <button class="btn ghost" id="btn-prog">自动流程</button>
+      <button class="btn ghost" id="btn-items">道具铺</button>
+      <button class="btn mod" id="btn-mod">MOD 模式</button>
+      <button class="btn" id="btn-resume">继续营业</button>
+      <button class="btn small ghost" id="btn-quit">结束今天</button>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+</div>
+
+<script>
+"use strict";
+/* ==========================================================
+   豪大大鸡排 · 一律不切
+   ========================================================== */
+const CFG = {
+  dayLen: 90,
+  targetBase: 120,
+  targetStep: 55,
+  spawnBase: 5.4,
+  spawnMin: 2.6,
+  patienceRate: 3.3,
+  batterCd: 0.45,
+  batterYield: 1,
+  stockMax: 12,
+  fryTime: 6.0,
+  zoneA: 0.62, zoneB: 0.88, burnAt: 1.04,
+  priceBase: 12,
+  queueCap: 8,
+};
+const FLAVORS = [
+  {id:'original', name:'原味', color:'#E8B45E'},
+  {id:'pepper',   name:'椒盐', color:'#C9B68E'},
+  {id:'spicy',    name:'麻辣', color:'#E05B3E'},
+  {id:'seaweed',  name:'海苔', color:'#6FA96F'},
+  {id:'plum',     name:'梅子', color:'#C26A92'},
+];
+const FB = {}; FLAVORS.forEach(f=>FB[f.id]=f);
+const UNLOCK = {original:1, pepper:1, spicy:2, seaweed:4, plum:6};
+
+const UPGRADES = [
+  {id:'pot',      ic:'🍳', name:'加一口油锅', desc:'两口锅变三口，出餐快一截', cost:[240], max:1, lv:()=>S.ups.pot},
+  {id:'price',    ic:'💴', name:'招牌加价',   desc:'每单基础价 +¥2',           cost:[150,300,520], max:3, lv:()=>S.ups.price},
+  {id:'window',   ic:'🌡️', name:'控温好油',   desc:'金黄窗口更宽，更好起锅',   cost:[110,250], max:2, lv:()=>S.ups.window},
+  {id:'patience', ic:'🪑', name:'门口板凳',   desc:'顾客耐心 +15% / 级',       cost:[90,190,340], max:3, lv:()=>S.ups.patience},
+  {id:'batter',   ic:'🥣', name:'电动裹粉台', desc:'裹粉冷却 -20% / 级',       cost:[70,160,300], max:3, lv:()=>S.ups.batter},
+];
+const ITEMS = [
+  {id:'batter', ic:'🥣', name:'自动裹粉机', desc:'流程里「裹粉」更快', steps:['batter'], cost:[90,220,480]},
+  {id:'pot',    ic:'🍳', name:'智能油锅',   desc:'「下锅」「起锅」更快', steps:['fry','pull'], cost:[130,300,600]},
+  {id:'season', ic:'🌶️', name:'撒料机械手', desc:'「撒料」「切」更快', steps:['season','cut'], cost:[150,340,680]},
+  {id:'serve',  ic:'🛍️', name:'打包上菜工', desc:'「装袋」「上菜」更快', steps:['bag','serve'], cost:[170,390,760]},
+];
+const STEPS = [
+  {id:'batter', name:'裹粉',   ic:'🥣', color:'#C99A3C'},
+  {id:'fry',    name:'下锅',   ic:'🍳', color:'#E8703A'},
+  {id:'pull',   name:'起锅',   ic:'🥢', color:'#D9A03A'},
+  {id:'season', name:'撒料',   ic:'🌶️', color:'#C95323'},
+  {id:'cut',    name:'切一下', ic:'✂️', color:'#B2572F'},
+  {id:'bag',    name:'装袋',   ic:'🛍️', color:'#8A6B40'},
+  {id:'serve',  name:'上菜',   ic:'🍽️', color:'#6FA96F'},
+  {id:'wait',   name:'等一等', ic:'⏳', color:'#8C7A63'},
+];
+const STEP_IV = {
+  batter:[0.9,0.66,0.44,0.28],
+  fry:   [0.9,0.68,0.46,0.30],
+  pull:  [0.85,0.62,0.42,0.26],
+  season:[0.8,0.60,0.40,0.26],
+  cut:   [0.8,0.62,0.42,0.28],
+  bag:   [0.8,0.60,0.40,0.26],
+  serve: [0.75,0.55,0.38,0.24],
+  wait:  [0.8,0.80,0.80,0.80],
+};
+const STEP_BY_ID={}; STEPS.forEach(s=>STEP_BY_ID[s.id]=s);
+const AUTO_STEPS=['batter','fry','pull'];
+
+/* ---------- 状态 ---------- */
+const S = {
+  view:'start', gold:0, day:1, dayTime:0, muted:false,
+  target:0, star:100, best:0, todayEarn:0,
+  custs:[], custId:0, nextCust:1.2,
+  stock:6, potCount:2, pots:[],
+  fresh:null, hand:null,
+  cutting:0, cuttingMax:1,
+  ups:{pot:0, price:0, window:0, patience:0, batter:0},
+  items:{batter:0, pot:0, season:0, serve:0},
+  prog:[], progPos:0, progT:0, autoCd:{batter:0,fry:0,pull:0},
+  batterCd:0, result:null,
+  mod:{speed:1, batch:1, flow:CFG.spawnBase, pots:2, infStock:false, autoPull:false, allFlavors:false, noLeave:false},
+};
+
+const $ = id => document.getElementById(id);
+const rootEl = () => $('game-root');
+function rand(a,b){ return a + Math.random()*(b-a); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+/* ---------- 存档 ---------- */
+const SAVE_KEY='hdd_chicken_v2';
+function save(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify({
+    gold:S.gold, day:S.day, star:S.star, best:S.best, muted:S.muted,
+    ups:S.ups, items:S.items, prog:S.prog, mod:S.mod
+  })); }catch(e){}
+}
+function loadSave(){
+  try{ const d=JSON.parse(localStorage.getItem(SAVE_KEY)); return d&&typeof d.day==='number'?d:null; }catch(e){ return null; }
+}
+
+/* ---------- 音效 ---------- */
+let actx=null, master=null, bgmTimer=null, bgmIdx=0;
+function ensureAudio(){
+  if(!actx){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return false;
+    actx=new AC(); master=actx.createGain(); master.gain.value=.5; master.connect(actx.destination);
+  }
+  if(actx.state==='suspended'){ try{actx.resume();}catch(e){} }
+  return true;
+}
+function tone(freq,dur,type,vol,delay,slide){
+  if(!actx||S.muted) return;
+  const t0=actx.currentTime+(delay||0);
+  const o=actx.createOscillator(), g=actx.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(freq,t0);
+  if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),t0+dur);
+  g.gain.setValueAtTime(.0001,t0);
+  g.gain.exponentialRampToValueAtTime(vol||.22,t0+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g); g.connect(master); o.start(t0); o.stop(t0+dur+.05);
+}
+function noiseHit(dur,vol,hp){
+  if(!actx||S.muted) return;
+  const n=actx.createBufferSource();
+  const buf=actx.createBuffer(1,Math.max(1,actx.sampleRate*dur),actx.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length);
+  n.buffer=buf;
+  const f=actx.createBiquadFilter(); f.type=hp?'highpass':'bandpass'; f.frequency.value=hp||1400; f.Q.value=.8;
+  const g=actx.createGain(); g.gain.value=vol||.3;
+  n.connect(f); f.connect(g); g.connect(master); n.start(actx.currentTime);
+}
+const SFX={
+  batter(){ noiseHit(.05,.26,1200); tone(320,.05,'square',.05); },
+  drop(){ noiseHit(.24,.13,600); tone(200,.12,'sine',.07); },
+  pull(){ tone(660,.09,'triangle',.18); tone(880,.14,'triangle',.18,.09); },
+  perfect(){ tone(880,.09,'triangle',.18); tone(1108,.09,'triangle',.18,.08); tone(1318,.15,'triangle',.2,.16); },
+  season(){ tone(740,.05,'sine',.15,0,120); },
+  cut(){ noiseHit(.08,.28,900); tone(180,.05,'square',.05); },
+  bag(){ noiseHit(.12,.24,500); tone(300,.12,'sine',.15,0,-140); },
+  coin(){ tone(1046,.07,'sine',.18); tone(1568,.15,'sine',.16,.07); },
+  good(){ tone(740,.09,'triangle',.16); tone(988,.15,'triangle',.16,.08); },
+  bad(){ tone(300,.13,'sawtooth',.09); tone(240,.2,'sawtooth',.09,.12,-60); },
+  err(){ tone(200,.1,'square',.06,0,-40); },
+  buy(){ tone(988,.07,'triangle',.16); tone(1318,.11,'triangle',.16,.07); tone(1568,.15,'triangle',.16,.14); },
+  leave(){ tone(420,.15,'sawtooth',.06,0,-180); },
+};
+const BGM_NOTE=[62,64,63,67,69,67,64,62];
+const BGM_BASS=[50,45,50,45];
+function bgmStart(){
+  if(bgmTimer||!actx||S.muted) return;
+  bgmIdx=0;
+  bgmTimer=setInterval(()=>{
+    if(!actx||S.muted) return;
+    const n=BGM_NOTE[bgmIdx%BGM_NOTE.length];
+    tone(440*Math.pow(2,(n-69)/12),.26,'triangle',.035);
+    if(bgmIdx%2===0){
+      const b=BGM_BASS[Math.floor(bgmIdx/2)%BGM_BASS.length];
+      tone(440*Math.pow(2,(b-69)/12),.5,'sine',.05);
+    }
+    bgmIdx++;
+  },320);
+}
+function bgmStop(){ if(bgmTimer){ clearInterval(bgmTimer); bgmTimer=null; } }
+
+/* ---------- 提示 ---------- */
+function toast(msg,quiet){
+  if(quiet) return;
+  const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+  $('toasts').appendChild(t);
+  setTimeout(()=>t.remove(),1900);
+}
+function coinFloat(x,y,val){
+  const c=document.createElement('div'); c.className='coin-float'; c.textContent='+'+val;
+  const rr=rootEl().getBoundingClientRect();
+  c.style.left=clamp(x-rr.left,8,rr.width-64)+'px';
+  c.style.top=(y-rr.top-6)+'px';
+  rootEl().appendChild(c);
+  setTimeout(()=>c.remove(),1000);
+}
+
+/* ---------- 图形 ---------- */
+const STEAK_PATH='M25,40 C28,24 44,16 58,21 C68,11 88,16 94,30 C110,35 115,54 106,69 C103,86 86,93 69,89 C56,99 36,95 28,82 C13,76 9,56 25,40 Z';
+function steakSVG(){
+  return '<svg viewBox="0 0 120 112" preserveAspectRatio="xMidYMid meet">'
+    +'<path class="raw" d="'+STEAK_PATH+'" fill="#F6E4C3" stroke="#FBEDD2" stroke-width="3"/>'
+    +'<path class="gold" d="'+STEAK_PATH+'" fill="#D58327" opacity="0"/>'
+    +'<path class="burnt" d="'+STEAK_PATH+'" fill="#4A2410" opacity="0"/>'
+    +'<g class="spots" fill="#B06118" opacity=".33">'
+    +'<ellipse cx="44" cy="40" rx="9" ry="6"/><ellipse cx="79" cy="55" rx="10" ry="7"/>'
+    +'<ellipse cx="55" cy="75" rx="8" ry="5"/></g>'
+    +'<g class="crumbs" fill="#A8621F" opacity=".5">'
+    +'<circle cx="45" cy="44" r="2.4"/><circle cx="69" cy="36" r="2"/><circle cx="82" cy="61" r="2.5"/>'
+    +'<circle cx="52" cy="72" r="2.2"/><circle cx="35" cy="58" r="1.8"/><circle cx="66" cy="86" r="2"/>'
+    +'<circle cx="89" cy="47" r="1.6"/><circle cx="57" cy="57" r="1.5"/></g>'
+    +'</svg>';
+}
+function bagSVG(){
+  return '<svg viewBox="0 0 100 116" preserveAspectRatio="xMidYMid meet">'
+    +'<path d="M18,36 L82,36 L76,108 L24,108 Z" fill="#F0D9A8" stroke="#D9BC8A" stroke-width="2"/>'
+    +'<path d="M20,36 L80,36 L78,27 L22,27 Z" fill="#E8C98E" stroke="#D9BC8A" stroke-width="2"/>'
+    +'<path d="M24,50 L76,50" stroke="#CBA76E" stroke-width="1.4" opacity=".7"/>'
+    +'<ellipse cx="50" cy="66" rx="19" ry="15" fill="#C4762B" stroke="#8B4A2F" stroke-width="1.5"/>'
+    +'<ellipse cx="44" cy="61" rx="5" ry="3" fill="#E3A24C" opacity=".75"/>'
+    +'<text x="50" y="97" text-anchor="middle" font-size="11" font-weight="900" fill="#C95323" font-family="Noto Sans SC,sans-serif">豪大大</text>'
+    +'</svg>';
+}
+function steamSVG(){
+  return '<g opacity=".55" fill="none" stroke="#F5E3C2" stroke-width="4" stroke-linecap="round">'
+    +'<path d="M40,54 q-9,-13 0,-26 q8,-12 0,-22"/>'
+    +'<path d="M60,48 q-9,-13 0,-26 q8,-12 0,-22"/>'
+    +'<path d="M80,54 q-9,-13 0,-26 q8,-12 0,-22"/></g>';
+}
+const SKINS=['#F4CBA4','#E5AE83','#C98A5C','#95603A'];
+const HAIRS=['#3B2A1A','#5A3A22','#241810','#8B5A2B','#D9A066'];
+function moodOf(c){ return c.pat>65?'happy':(c.pat>30?'meh':'angry'); }
+function avatarHTML(c){
+  const m=moodOf(c);
+  let face;
+  if(m==='happy') face='<path d="M15.5 20.8q2.4-2.8 4.8 0M26.8 20.8q2.4-2.8 4.8 0" stroke="#4A2C17" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M19.5 28.5q4.5 4.2 9 0" stroke="#4A2C17" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  else if(m==='meh') face='<circle cx="18.4" cy="21.4" r="1.8" fill="#4A2C17"/><circle cx="29.6" cy="21.4" r="1.8" fill="#4A2C17"/><path d="M19.8 30.2h8.4" stroke="#4A2C17" stroke-width="1.9" stroke-linecap="round"/>';
+  else face='<path d="M15 17.4l5.6 2.2M33 17.4l-5.6 2.2" stroke="#4A2C17" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.4" cy="23" r="1.8" fill="#4A2C17"/><circle cx="29.6" cy="23" r="1.8" fill="#4A2C17"/><path d="M21 32q3.6-3.4 5.4 0" stroke="#4A2C17" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  const beard=c.beard?'<path d="M15 31q9 5.6 18 0q-1 7.6-9 7.6t-9-7.6z" fill="rgba(74,44,23,.7)"/>':'';
+  const hat=c.hat?'<path d="M7 20q17-15 34 0" fill="'+c.hat+'" stroke="rgba(0,0,0,.12)" stroke-width="2"/>':'';
+  return '<svg class="avatar" viewBox="0 0 48 48">'
+    +'<circle cx="24" cy="24" r="21" fill="'+c.skin+'"/>'
+    +'<path d="M5 22Q5 4 24 4Q43 4 43 22Q30 15 24 15Q18 15 5 22Z" fill="'+c.hair+'"/>'
+    +'<circle cx="24" cy="27.5" r="6" fill="rgba(255,255,255,.2)"/>'
+    +face+beard+hat+'</svg>';
+}
+
+/* ---------- 视图 ---------- */
+function show(v){
+  S.view=v;
+  const map={start:'view-start',game:'view-game',over:'view-over',help:'view-help',items:'view-items',prog:'view-prog',mod:'view-mod'};
+  Object.keys(map).forEach(k=>{ $(map[k]).hidden=(k!==v); });
+  $('pause-mask').classList.toggle('show',v==='pause');
+  if(v==='game') lastT=performance.now();
+  if(v==='game' && !S.muted) bgmStart(); else bgmStop();
+  if(v!=='game') $('prog-now').classList.remove('show');
+}
+
+/* ---------- 数值 ---------- */
+function targetOfDay(d){ return CFG.targetBase + (d-1)*CFG.targetStep; }
+function priceNow(){ return CFG.priceBase + S.ups.price*2; }
+function zoneA(){ return CFG.zoneA - S.ups.window*0.05; }
+function zoneB(){ return CFG.zoneB + S.ups.window*0.04; }
+function patienceRate(){ return S.mod.noLeave?0:(CFG.patienceRate * Math.pow(0.85,S.ups.patience)); }
+function batterCdEff(){ return CFG.batterCd * Math.pow(0.8,S.ups.batter) / S.mod.speed; }
+function cutTimeEff(){ return 1.0/S.mod.speed; }
+function unlockedFlavors(){ return S.mod.allFlavors?FLAVORS:FLAVORS.filter(f=>S.day>=UNLOCK[f.id]); }
+
+/* ==========================================================
+   顾客
+   ========================================================== */
+function spawnCust(){
+  if(S.custs.length>=CFG.queueCap) return;
+  const f=pick(unlockedFlavors());
+  const wantCut=Math.random()<0.25;
+  const c={
+    id:++S.custId, flavor:f.id, wantCut, pat:100, mood:'happy',
+    skin:pick(SKINS), hair:pick(HAIRS),
+    beard:Math.random()<0.32, hat:Math.random()<0.25?pick(['#E8703A','#6FA96F','#D6452E']):'',
+    el:null, bar:null
+  };
+  S.custs.push(c);
+  const el=document.createElement('div');
+  el.className='cust';
+  el.innerHTML='<div class="order"><span class="dot" style="background:'+f.color+'"></span><span>'+f.name+'</span>'
+    +'<span class="ocut'+(wantCut?' cut':'')+'">'+(wantCut?'✂切':'不切')+'</span></div>'
+    +avatarHTML(c)+'<div class="patience"><i style="width:100%"></i></div>';
+  $('cust-row').appendChild(el);
+  c.el=el; c.bar=el.querySelector('.patience i'); c.patEl=el.querySelector('.patience');
+  el.addEventListener('click',()=>tryServe(c));
+}
+function spawnGap(){ return clamp(S.mod.flow,0.4,10); }
+function refreshCustMood(c){
+  const m=moodOf(c);
+  if(m!==c.mood){
+    c.mood=m;
+    const av=c.el.querySelector('.avatar');
+    if(av){
+      const tmp=document.createElement('div');
+      tmp.innerHTML=avatarHTML(c);
+      av.replaceWith(tmp.firstChild);
+    }
+  }
+  c.bar.style.width=Math.max(0,c.pat)+'%';
+  c.patEl.className='patience'+(c.pat>65?'':(c.pat>30?' mid':' low'));
+}
+
+/* ==========================================================
+   裹粉 / 油锅
+   ========================================================== */
+function renderBatter(){
+  const t=$('batter-tray');
+  const n=Math.min(3,Math.max(0,S.stock));
+  let s='';
+  for(let i=0;i<n;i++){
+    const y=26+i*17;
+    s+='<g transform="translate(50,'+y+') scale(.55) translate(-60,-56)">'
+      +'<path d="'+STEAK_PATH+'" fill="'+(i===n-1?'#F3E0BE':'#E7CFA8')+'" stroke="#FDF3DF" stroke-width="3"/></g>';
+  }
+  t.innerHTML = s ? '<svg viewBox="0 0 100 100" style="width:90px;height:94px">'+s+'</svg>'
+    : '<div style="font-size:11px;color:#B99F74;font-weight:800;line-height:1.4;text-align:center">台子<br>空了</div>';
+  $('batter-count').textContent = S.mod.infStock?'∞':S.stock;
+}
+function addBatter(quiet){
+  if(S.batterCd>0) return false;
+  if(S.stock>=CFG.stockMax && !S.mod.infStock){
+    if(!quiet){ toast('鸡排胚够多了，先下锅吧'); SFX.err(); }
+    return false;
+  }
+  S.stock=Math.min(CFG.stockMax,S.stock+S.mod.batch);
+  S.batterCd=batterCdEff();
+  SFX.batter();
+  renderBatter();
+  return true;
+}
+
+function buildPots(){
+  const wrap=$('pot-station');
+  wrap.innerHTML='';
+  const n=S.potCount;
+  wrap.style.gridTemplateColumns = n<=2 ? '1fr 1fr' : (n===3?'1fr 1fr 1fr':'1fr 1fr');
+  S.pots=[];
+  for(let i=0;i<n;i++){
+    const el=document.createElement('div');
+    el.className='pot';
+    el.innerHTML='<div class="p-name">油锅 '+(i+1)+'</div><div class="p-temp">180°C</div>'
+      +'<div class="steam"><i></i><i></i><i></i></div>'
+      +'<div class="oil"></div><div class="steak" style="display:none">'+steakSVG()+'</div>'
+      +'<div class="bub"></div><div class="bub"></div>'
+      +'<div class="p-tip">空锅</div>'
+      +'<div class="meter"><span class="zone"></span><span class="fill"></span></div>';
+    el.addEventListener('click',()=>{ if(S.view==='game') potTap(i); });
+    wrap.appendChild(el);
+    const p={on:false,t:0,el:el,
+      steak:el.querySelector('.steak'),
+      gold:el.querySelector('.steak .gold'),
+      burnt:el.querySelector('.steak .burnt'),
+      fill:el.querySelector('.fill'),
+      zone:el.querySelector('.zone'),
+      tip:el.querySelector('.p-tip')};
+    S.pots.push(p);
+    updatePotZone(p);
+  }
+}
+function updatePotZone(p){
+  p.zone.style.left=(zoneA()*100)+'%';
+  p.zone.style.width=((zoneB()-zoneA())*100)+'%';
+}
+function potTap(i,quiet){
+  const p=S.pots[i];
+  if(!p) return;
+  if(!p.on){
+    if(S.stock<=0 && !S.mod.infStock){
+      if(!quiet){ toast('没有鸡排胚了，先点裹粉台'); SFX.err(); }
+      return;
+    }
+    S.stock -= S.mod.infStock?0:1;
+    p.on=true; p.t=0;
+    SFX.drop(); renderBatter();
+    return;
+  }
+  pullPot(i,quiet);
+}
+function pullPot(i,quiet){
+  const p=S.pots[i];
+  if(!p||!p.on) return;
+  const r=p.t/CFG.fryTime;
+  if(r<zoneA()){
+    if(!quiet){ toast('还没熟，再炸一会儿'); SFX.err(); }
+    return;
+  }
+  if(S.fresh){
+    if(!quiet){ toast('调味台上还留着一份，先装袋'); SFX.err(); }
+    return;
+  }
+  const q = r<=zoneB()?'perfect':'over';
+  S.fresh={flavor:null,cut:false,quality:q};
+  p.on=false; p.t=0;
+  renderBatter(); renderSeason();
+  if(q==='perfect'){ SFX.perfect(); if(!quiet) toast('完美起锅！'); }
+  else { SFX.pull(); if(!quiet) toast('有点过火了…'); }
+}
+function burnPot(p){
+  p.on=false; p.t=0;
+  S.star=Math.max(0,S.star-1);
+  toast('炸糊了，这份废了'); SFX.bad();
+}
+
+/* ==========================================================
+   调味 / 装袋 / 交付
+   ========================================================== */
+function renderSeason(){
+  const stage=$('season-stage'), hint=$('season-hint'), frav=$('flavrow'), hb=$('hand-badge');
+  const bCut=$('btn-cut'), bBag=$('btn-bag'), bDiscard=$('btn-discard');
+
+  if(S.hand){
+    stage.innerHTML=bagSVG();
+    hint.innerHTML='<b>拿在手上</b><br>点餐台上对应的客人交付';
+    frav.innerHTML='';
+    hb.classList.add('show');
+    hb.innerHTML='🛍️ '+FB[S.hand.flavor].name+' · '+(S.hand.cut?'已切':'不切');
+    bCut.style.display='none'; bBag.style.display='none';
+    bDiscard.textContent='丢掉';
+    return;
+  }
+  hb.classList.remove('show');
+  bCut.style.display=''; bBag.style.display='';
+
+  if(!S.fresh){
+    stage.innerHTML='<div class="empty">起锅的<br>鸡排放这里</div>';
+    hint.innerHTML='起锅的鸡排会放到这里';
+    frav.innerHTML='';
+    bCut.disabled=true; bBag.disabled=true;
+    bCut.className='btn small'; bCut.textContent='切一下';
+    bDiscard.textContent='丢';
+    return;
+  }
+
+  stage.innerHTML=steakSVG();
+  const g=stage.querySelector('.gold'), b=stage.querySelector('.burnt');
+  if(g) g.style.opacity='.95';
+  if(b && S.fresh.quality==='over') b.style.opacity='.45';
+
+  hint.innerHTML = S.fresh.flavor
+    ? '口味 <b>'+FB[S.fresh.flavor].name+'</b> · '+(S.fresh.cut?'<b>已切</b>':'不切')+'<br>装袋后递给客人'
+    : '点一种口味撒上去<br>再按客人要求切或不切';
+
+  frav.innerHTML='';
+  FLAVORS.forEach(f=>{
+    const locked=!S.mod.allFlavors && S.day<UNLOCK[f.id];
+    const b2=document.createElement('button');
+    b2.className='flav'+(S.fresh.flavor===f.id?' on':'')+(locked?' dis':'');
+    b2.innerHTML=locked
+      ? '<span class="lk">🔒</span>'+f.name
+      : '<span class="dot" style="background:'+f.color+'"></span>'+f.name;
+    if(locked) b2.title=f.name+' · 第 '+UNLOCK[f.id]+' 天解锁';
+    b2.addEventListener('click',()=>{
+      if(!S.fresh||S.view!=='game') return;
+      if(locked){ SFX.err(); toast(f.name+'要第 '+UNLOCK[f.id]+' 天才进货'); return; }
+      S.fresh.flavor=f.id; SFX.season(); renderSeason();
+    });
+    frav.appendChild(b2);
+  });
+
+  if(S.fresh.cut){
+    bCut.disabled=true; bCut.className='btn small on'; bCut.textContent='已切 ✂';
+  }else if(S.cutting>0){
+    bCut.disabled=true; bCut.className='btn small'; bCut.textContent='剪…'+S.cutting.toFixed(1)+'s';
+  }else{
+    bCut.disabled=false; bCut.className='btn small'; bCut.textContent='切一下';
+  }
+  bBag.disabled=!S.fresh.flavor;
+  bDiscard.textContent='丢';
+}
+function doCut(){
+  if(!S.fresh||S.fresh.cut||S.cutting>0) return;
+  S.cuttingMax=cutTimeEff();
+  S.cutting=S.cuttingMax;
+  SFX.cut();
+  renderSeason();
+}
+function doBag(){
+  if(!S.fresh) return;
+  if(!S.fresh.flavor){ SFX.err(); toast('先撒料，客人吃的是味道'); return; }
+  S.hand={flavor:S.fresh.flavor, cut:S.fresh.cut, quality:S.fresh.quality, target:S.fresh.target||0};
+  S.fresh=null; S.cutting=0;
+  SFX.bag();
+  renderSeason();
+}
+function doDiscard(){
+  if(S.hand){ S.hand=null; SFX.err(); }
+  else if(S.fresh){ S.fresh=null; S.cutting=0; SFX.err(); }
+  else { SFX.err(); }
+  renderSeason();
+}
+
+function tryServe(c,quiet){
+  ensureAudio();
+  if(S.view!=='game') return;
+  if(!S.hand){ if(!quiet){ SFX.err(); toast('先把鸡排装袋拿在手上'); } return; }
+  const h=S.hand;
+  let mult=1; const notes=[];
+  const fresh = c.pat>65?1.5:(c.pat>30?1.2:1.0);
+  mult*=fresh;
+  if(h.quality==='perfect') mult*=1.4;
+  else if(h.quality==='over'){ mult*=.9; notes.push('过火'); }
+  if(h.flavor!==c.flavor){ mult*=.55; notes.push('口味不对'); }
+  if(h.cut!==c.wantCut){ mult*=.7; notes.push(h.cut?'没说要切':'忘了切'); }
+
+  const earn=Math.max(1,Math.round(priceNow()*mult));
+  S.gold+=earn; S.todayEarn+=earn;
+  S.best=Math.max(S.best,S.todayEarn);
+  if(notes.length===0) S.star=Math.min(100,S.star+6);
+  else S.star=Math.max(0,S.star-3);
+
+  if(notes.length===0) SFX.perfect(); else if(notes.length===1) SFX.good(); else SFX.coin();
+  const r=c.el.getBoundingClientRect();
+  coinFloat(r.left+r.width/2-20,r.top,earn);
+  toast(notes.length? (notes.join('、')+'，客人少付了') : '完美一单！', quiet);
+
+  c.el.classList.add('done');
+  setTimeout(()=>{ const i=S.custs.indexOf(c); if(i>=0)S.custs.splice(i,1); c.el.remove(); },320);
+  S.hand=null;
+  renderHUD(); renderSeason();
+}
+
+/* ==========================================================
+   自动流程
+   ========================================================== */
+function itemForStep(id){ return ITEMS.find(it=>it.steps.indexOf(id)>=0); }
+function stepIv(id){
+  const it=itemForStep(id);
+  const lv=it?S.items[it.id]:0;
+  return STEP_IV[id][lv]/S.mod.speed;
+}
+function execStep(id){
+  if(id==='batter'){
+    if(S.stock<3) addBatter(true);
+  }else if(id==='fry'){
+    if(S.stock>0 || S.mod.infStock){
+      const i=S.pots.findIndex(x=>!x.on);
+      if(i>=0) potTap(i,true);
+    }
+  }else if(id==='pull'){
+    if(!S.fresh){
+      const i=S.pots.findIndex(x=>x.on && x.t/CFG.fryTime>=zoneA()+0.01 && x.t/CFG.fryTime<=zoneB());
+      if(i>=0) pullPot(i,true);
+    }
+  }else if(id==='season'){
+    if(S.fresh && !S.fresh.flavor){
+      const c=S.custs[0];
+      if(c){ S.fresh.flavor=c.flavor; S.fresh.target=c.id; renderSeason(); }
+    }
+  }else if(id==='cut'){
+    if(S.fresh && S.fresh.flavor && !S.fresh.cut){
+      const t=S.custs.find(x=>x.id===S.fresh.target);
+      if(t && t.wantCut){ S.fresh.cut=true; renderSeason(); }
+    }
+  }else if(id==='bag'){
+    if(S.fresh && S.fresh.flavor && !S.hand) doBag();
+  }else if(id==='serve'){
+    if(S.hand){
+      const h=S.hand;
+      const c=S.custs.find(x=>x.id===h.target)
+           || S.custs.find(x=>x.flavor===h.flavor && x.wantCut===h.cut)
+           || S.custs.find(x=>x.flavor===h.flavor)
+           || S.custs[0];
+      if(c) tryServe(c,true);
+    }
+  }
+}
+function autoTick(dt){
+  // 裹粉 / 下锅 / 起锅 是「常驻」积木：加上就一直盯着，不用等轮到自己
+  AUTO_STEPS.forEach(id=>{
+    if(S.prog.indexOf(id)<0) return;
+    S.autoCd[id]=(S.autoCd[id]||0)-dt;
+    if(S.autoCd[id]>0) return;
+    let acted=false;
+    if(id==='batter'){
+      if(S.stock<Math.min(3,CFG.stockMax)) acted=addBatter(true);
+    }else if(id==='fry'){
+      if((S.stock>0||S.mod.infStock) && !S.fresh && !S.hand){
+        const i=S.pots.findIndex(x=>!x.on);
+        if(i>=0){ potTap(i,true); acted=true; }
+      }
+    }else if(id==='pull'){
+      if(!S.fresh){
+        const i=S.pots.findIndex(x=>x.on && x.t/CFG.fryTime>=zoneA()+0.01 && x.t/CFG.fryTime<=zoneB());
+        if(i>=0){ pullPot(i,true); acted=true; }
+      }
+    }
+    if(acted) S.autoCd[id]=stepIv(id);
+  });
+}
+function seqSteps(){ return S.prog.filter(id=>AUTO_STEPS.indexOf(id)<0); }
+function tickProg(dt){
+  if(!S.prog.length) return;
+  autoTick(dt);
+  const seq=seqSteps();
+  if(!seq.length){
+    $('pn-ic').textContent='⚙️';
+    $('pn-name').textContent='常驻自动';
+    $('prog-now').classList.toggle('show',S.view==='game');
+    return;
+  }
+  S.progT-=dt;
+  if(S.progT>0) return;
+  const st=seq[S.progPos%seq.length];
+  S.progPos++;
+  S.progT=stepIv(st);
+  execStep(st);
+  const meta=STEP_BY_ID[st];
+  if(meta){
+    $('pn-ic').textContent=meta.ic;
+    $('pn-name').textContent=meta.name;
+  }
+  $('prog-now').classList.toggle('show',S.view==='game');
+}
+
+/* ==========================================================
+   渲染
+   ========================================================== */
+function renderHUD(){
+  $('hud-gold').textContent=S.gold;
+  $('hud-day').textContent=S.day;
+  $('hud-star').textContent=Math.round(S.star);
+  $('hud-goal').textContent='¥'+S.todayEarn+' / '+S.target;
+}
+function drawPots(){
+  S.pots.forEach(p=>{
+    if(!p.on){
+      p.steak.style.display='none';
+      p.el.classList.remove('on','hot');
+      p.tip.textContent='空锅';
+      p.fill.style.width='0%';
+      return;
+    }
+    const r=p.t/CFG.fryTime;
+    p.steak.style.display='block';
+    p.el.classList.add('on');
+    p.gold.style.opacity=clamp((r-0.05)/(zoneA()-0.05),0,1).toFixed(2);
+    p.burnt.style.opacity=(r>zoneB()?clamp((r-zoneB())/(CFG.burnAt-zoneB()),0,1):0).toFixed(2);
+    p.fill.style.width=Math.min(100,r*100)+'%';
+    if(r<zoneA()){
+      p.el.classList.remove('hot');
+      p.tip.textContent='还生 '+Math.max(0,zoneA()*CFG.fryTime-p.t).toFixed(1)+'s';
+    }else if(r<=zoneB()){
+      p.el.classList.add('hot');
+      p.tip.textContent='金黄！起锅';
+    }else{
+      p.el.classList.remove('hot');
+      p.tip.textContent='过火！快点';
+    }
+  });
+}
+
+/* ==========================================================
+   主循环
+   ========================================================== */
+let lastT=0;
+function update(dt){
+  S.dayTime+=dt;
+  if(S.dayTime>=CFG.dayLen){ endDay(); return; }
+
+  S.nextCust-=dt;
+  if(S.nextCust<=0){
+    spawnCust();
+    S.nextCust=spawnGap();
+  }
+
+  for(let i=S.custs.length-1;i>=0;i--){
+    const c=S.custs[i];
+    c.pat-=patienceRate()*dt;
+    if(c.pat<=0){
+      S.custs.splice(i,1);
+      c.el.classList.add('leaving');
+      setTimeout(()=>c.el.remove(),600);
+      S.star=Math.max(0,S.star-5);
+      SFX.leave(); toast('客人等不及，气走了');
+    }else refreshCustMood(c);
+  }
+
+  S.pots.forEach(p=>{
+    if(!p.on) return;
+    p.t+=dt;
+    if(p.t/CFG.fryTime>=CFG.burnAt){ burnPot(p); return; }
+    if(S.mod.autoPull && !S.fresh && p.t/CFG.fryTime>=zoneA()+0.02 && p.t/CFG.fryTime<=zoneB()){
+      pullPot(S.pots.indexOf(p),true);
+    }
+  });
+
+  if(S.batterCd>0){
+    S.batterCd=Math.max(0,S.batterCd-dt);
+    $('batter-cd').style.width=(100-S.batterCd/batterCdEff()*100)+'%';
+  }else $('batter-cd').style.width='0%';
+
+  if(S.cutting>0){
+    S.cutting-=dt;
+    if(S.cutting<=0){ S.cutting=0; if(S.fresh) S.fresh.cut=true; SFX.cut(); renderSeason(); }
+    else{
+      const b=$('btn-cut');
+      if(b && S.fresh && !S.fresh.cut) b.textContent='剪…'+S.cutting.toFixed(1)+'s';
+    }
+  }
+
+  tickProg(dt);
+
+  const pct=Math.min(100,S.dayTime/CFG.dayLen*100);
+  const bar=$('daybar-fill');
+  bar.style.width=pct+'%';
+  bar.className=pct>70?'low':(pct>45?'mid':'');
+  $('hud-time').textContent=Math.max(0,Math.ceil(CFG.dayLen-S.dayTime))+'s';
+  renderHUD();
+}
+
+function frame(now){
+  if(!lastT) lastT=now;
+  const dt=Math.min(.25,(now-lastT)/1000);
+  lastT=now;
+  if(S.view==='game') update(dt);
+  drawPots();
+  requestAnimationFrame(frame);
+}
+
+/* ==========================================================
+   营业 / 结算
+   ========================================================== */
+function startGame(fresh){
+  if(fresh){
+    S.gold=0; S.day=1; S.star=100; S.best=0;
+    S.ups={pot:0,price:0,window:0,patience:0,batter:0};
+    S.items={batter:0,pot:0,season:0,serve:0};
+    S.prog=[]; S.progPos=0; S.progT=0;
+  }
+  S.potCount=Math.max(2+S.ups.pot,S.mod.pots);
+  S.stock=6; S.fresh=null; S.hand=null; S.cutting=0; S.batterCd=0;
+  S.custs.forEach(c=>c.el&&c.el.remove()); S.custs=[];
+  $('cust-row').innerHTML='';
+  buildPots(); renderBatter(); renderSeason();
+  startDay();
+}
+function startDay(){
+  S.dayTime=0; S.target=targetOfDay(S.day);
+  S.todayEarn=0; S.nextCust=1.4;
+  S.progPos=0; S.progT=0;
+  S.pots.forEach(p=>{ p.on=false; p.t=0; });
+  S.custs.forEach(c=>c.el&&c.el.remove()); S.custs=[];
+  $('cust-row').innerHTML='';
+  renderHUD(); renderBatter(); renderSeason();
+  show('game');
+  ensureAudio(); bgmStart();
+  lastT=performance.now();
+}
+function endDay(){
+  if(S.view!=='game') return;
+  renderHUD();
+  const ratio=S.todayEarn/(S.target||1);
+  const stars = ratio>=1.6?3:(ratio>=1?2:1);
+  const starTxt = '★'.repeat(stars)+'☆'.repeat(3-stars);
+  const names = {1:'还得再练',2:'这条街的招牌',3:'鸡排之神'};
+  const ok = ratio>=1;
+  let bonus=0;
+  if(ok){ bonus=Math.round(S.target*0.5); S.gold+=bonus; }
+  else S.star=Math.max(0,S.star-10);
+  S.pots.forEach(p=>{ p.on=false; p.t=0; });
+  S.cutting=0;
+  save();
+  $('over-title').textContent='第 '+S.day+' 天 · 打烊';
+  $('over-sub').textContent = ok?'今天的客人很满意':'今天没赚够，明天早点开火';
+  $('over-rate').textContent=starTxt;
+  $('over-rate-name').textContent=names[stars];
+  $('over-earn').textContent='¥'+S.todayEarn;
+  $('over-gold').textContent='¥'+S.gold;
+  $('over-best').textContent='¥'+S.best;
+  const v=$('over-verdict');
+  v.className='over-verdict '+(ok?'ok':'fail');
+  v.textContent = ok? ('达标啦！奖金 +¥'+bonus+' · 口碑 '+Math.round(S.star)) : ('没达到 ¥'+S.target+'，口碑 -10');
+  buildShop();
+  $('prog-now').classList.remove('show');
+  show('over');
+  SFX.coin();
+}
+function buildShop(){
+  const box=$('shop'); box.innerHTML='';
+  UPGRADES.forEach(u=>{
+    const lv=u.lv(), maxed=lv>=u.max;
+    const cost=maxed?0:u.cost[lv];
+    const poor=!maxed && S.gold<cost;
+    const div=document.createElement('div');
+    div.className='upg';
+    let dots='';
+    for(let i=0;i<u.max;i++) dots+='<i class="'+(i<lv?'on':'')+'"></i>';
+    div.innerHTML='<div class="u-ic">'+u.ic+'</div><div class="u-info">'
+      +'<div class="u-name">'+u.name+'</div><div class="u-desc">'+u.desc+'</div>'
+      +'<div class="u-lv">'+dots+'</div></div>'
+      +(maxed?'<button class="u-btn max">满级</button>'
+             :'<button class="u-btn'+(poor?' poor':'')+'">¥'+cost+'</button>');
+    if(!maxed){
+      const btn=div.querySelector('.u-btn');
+      btn.addEventListener('click',()=>{
+        if(S.gold<cost){ SFX.err(); toast('金币不够'); return; }
+        S.gold-=cost;
+        if(u.id==='pot'){ S.ups.pot=1; S.potCount=Math.max(S.potCount,3); buildPots(); }
+        else if(u.id==='price') S.ups.price++;
+        else if(u.id==='window'){ S.ups.window++; S.pots.forEach(updatePotZone); }
+        else if(u.id==='patience') S.ups.patience++;
+        else if(u.id==='batter') S.ups.batter++;
+        SFX.buy(); save();
+        $('over-gold').textContent='¥'+S.gold;
+        buildShop(); toast('升级完成！');
+      });
+    }
+    box.appendChild(div);
+  });
+}
+function nextDay(){
+  S.day++;
+  S.cutting=0; S.fresh=null; S.hand=null;
+  if(S.pots.length!==S.potCount) buildPots();
+  startDay();
+}
+
+/* ==========================================================
+   道具铺 / 自动流程 / MOD
+   ========================================================== */
+function openItems(){
+  show('items');
+  $('shop-gold').textContent=S.gold+' 金币';
+  const list=$('item-list'); list.innerHTML='';
+  ITEMS.forEach(it=>{
+    const lv=S.items[it.id], maxed=lv>=3;
+    const cost=maxed?0:it.cost[lv];
+    const poor=!maxed&&S.gold<cost;
+    const div=document.createElement('div');
+    div.className='upg';
+    div.innerHTML='<div class="u-ic">'+it.ic+'</div><div class="u-info">'
+      +'<div class="u-name">'+it.name+' <span style="font-size:10px;color:#9A7550">Lv'+lv+'/3</span></div>'
+      +'<div class="u-desc">'+it.desc+'</div></div>'
+      +(maxed?'<button class="u-btn max">满级</button>':'<button class="u-btn'+(poor?' poor':'')+'">'+cost+'</button>');
+    if(!maxed){
+      const btn=div.querySelector('.u-btn');
+      btn.addEventListener('click',()=>{
+        if(S.gold<cost){ SFX.err(); toast('金币不够'); return; }
+        S.gold-=cost; S.items[it.id]++;
+        SFX.buy(); save(); openItems();
+        toast(it.name+' 升到 Lv'+S.items[it.id]);
+      });
+    }
+    list.appendChild(div);
+  });
+}
+function openProg(){ show('prog'); renderProg(); }
+function renderProg(){
+  const line=$('prog-line');
+  $('prog-count').textContent=S.prog.length+' / 8';
+  line.innerHTML='';
+  if(!S.prog.length){
+    line.innerHTML='<div class="prog-empty">还没有指令。<br>下面点一下积木，把它接到流水线上</div>';
+  }else{
+    S.prog.forEach((id,i)=>{
+      const st=STEP_BY_ID[id];
+      const el=document.createElement('div');
+      el.className='pstep'; el.style.setProperty('--c',st.color);
+      el.innerHTML='<span class="ps-i">'+(i+1)+'</span><span>'+st.ic+' '+st.name+'</span><span class="ps-x">✕</span>';
+      el.addEventListener('click',()=>{ S.prog.splice(i,1); save(); renderProg(); });
+      line.appendChild(el);
+    });
+  }
+  const pool=$('prog-pool'); pool.innerHTML='';
+  STEPS.forEach(st=>{
+    const b=document.createElement('div');
+    b.className='pblock'; b.style.setProperty('--c',st.color);
+    b.innerHTML='<span>'+st.ic+'</span><span>'+st.name+'</span>';
+    b.addEventListener('click',()=>{
+      if(S.prog.length>=8){ SFX.err(); toast('流水线最多 8 个积木'); return; }
+      S.prog.push(st.id); SFX.buy(); save(); renderProg();
+    });
+    pool.appendChild(b);
+  });
+}
+
+/* ---------- MOD 面板 ---------- */
+function syncModUI(){
+  $('mod-speed').value=Math.round(S.mod.speed*100);
+  $('mod-speed-v').textContent='×'+S.mod.speed.toFixed(1);
+  $('mod-batch').value=S.mod.batch;
+  $('mod-batch-v').textContent=S.mod.batch+' 份';
+  $('mod-flow').value=Math.round(S.mod.flow*10);
+  $('mod-flow-v').textContent=S.mod.flow.toFixed(1)+' 秒/人';
+  $('mod-pots').value=S.mod.pots;
+  $('mod-pots-v').textContent=S.mod.pots+' 口';
+  toggleUI('mod-inf-stock',S.mod.infStock);
+  toggleUI('mod-auto-pull',S.mod.autoPull);
+  toggleUI('mod-all-flavors',S.mod.allFlavors);
+  toggleUI('mod-no-patience',S.mod.noLeave);
+}
+function toggleUI(id,on){ $(id).classList.toggle('on',!!on); }
+function openMod(){ show('mod'); syncModUI(); }
+function applyMod(){
+  S.potCount=Math.max(2+S.ups.pot,S.mod.pots);
+  if(S.potCount!==S.pots.length) buildPots();
+  renderBatter();
+  save();
+}
+
+/* ---------- 其它 ---------- */
+function openHelp(){ show('help'); }
+function pause(){
+  show('pause');
+  $('pause-tip').textContent='第 '+S.day+' 天 · 已赚 ¥'+S.todayEarn+' / 目标 ¥'+S.target;
+}
+
+/* ==========================================================
+   启动
+   ========================================================== */
+function init(){
+  $('start-illu').innerHTML='<svg viewBox="0 0 220 152" style="width:196px;height:auto;display:block">'
+    +'<ellipse cx="110" cy="144" rx="52" ry="6" fill="rgba(122,82,51,.16)"/>'
+    +'<g transform="translate(45,-2)">'+steamSVG()+'</g>'
+    +'<g transform="translate(110,78) scale(.92) translate(-110,-78)">'+bagSVG()+'</g>'
+    +'</svg>';
+
+  $('btn-new').addEventListener('click',()=>{ ensureAudio(); startGame(true); });
+  $('btn-continue').addEventListener('click',()=>{ ensureAudio(); startGame(false); });
+  $('btn-help').addEventListener('click',openHelp);
+  $('btn-help-close').addEventListener('click',()=>show('game'));
+  $('btn-sound').addEventListener('click',()=>{
+    S.muted=!S.muted; save();
+    $('snd-wave').style.display=S.muted?'none':'';
+    if(!S.muted){ ensureAudio(); bgmStart(); } else bgmStop();
+  });
+  $('btn-pause').addEventListener('click',pause);
+  $('btn-resume').addEventListener('click',()=>show('game'));
+  $('btn-quit').addEventListener('click',()=>{ show('game'); endDay(); });
+  $('btn-prog').addEventListener('click',openProg);
+  $('btn-items').addEventListener('click',openItems);
+  $('btn-prog-close').addEventListener('click',()=>show('pause'));
+  $('btn-items-close').addEventListener('click',()=>show('pause'));
+  $('btn-prog-clear').addEventListener('click',()=>{ S.prog=[]; save(); renderProg(); });
+  $('btn-nextday').addEventListener('click',nextDay);
+
+  $('btn-mod').addEventListener('click',openMod);
+  $('mod-close').addEventListener('click',()=>show('pause'));
+
+  $('batter-station').addEventListener('click',()=>{ if(S.view==='game') addBatter(); });
+  $('btn-cut').addEventListener('click',doCut);
+  $('btn-bag').addEventListener('click',doBag);
+  $('btn-discard').addEventListener('click',doDiscard);
+
+  $('mod-speed').addEventListener('input',e=>{
+    S.mod.speed=clamp(+e.target.value/100,0.2,2);
+    syncModUI(); save(); applyMod();
+  });
+  $('mod-batch').addEventListener('input',e=>{
+    S.mod.batch=clamp(+e.target.value,1,10);
+    syncModUI(); save(); applyMod();
+  });
+  $('mod-flow').addEventListener('input',e=>{
+    S.mod.flow=clamp(+e.target.value/10,0.4,10);
+    syncModUI(); save();
+  });
+  $('mod-pots').addEventListener('input',e=>{
+    S.mod.pots=clamp(+e.target.value,2,4);
+    syncModUI(); save(); applyMod();
+  });
+  const toggles=[
+    ['mod-inf-stock','infStock'],['mod-auto-pull','autoPull'],
+    ['mod-all-flavors','allFlavors'],['mod-no-patience','noLeave']
+  ];
+  toggles.forEach(([id,key])=>{
+    $(id).addEventListener('click',()=>{
+      S.mod[key]=!S.mod[key];
+      toggleUI(id,S.mod[key]);
+      SFX.buy(); save(); applyMod();
+    });
+  });
+  $('mod-money').addEventListener('click',()=>{
+    S.gold+=1000; SFX.coin(); save(); renderHUD();
+    $('hud-gold').textContent=S.gold;
+    toast('+¥1000');
+  });
+  $('mod-reset').addEventListener('click',()=>{
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+    S.mod={speed:1,batch:1,flow:CFG.spawnBase,pots:2,infStock:false,autoPull:false,allFlavors:false,noLeave:false};
+    S.gold=0; S.day=1; S.star=100; S.best=0;
+    S.ups={pot:0,price:0,window:0,patience:0,batter:0};
+    S.items={batter:0,pot:0,season:0,serve:0};
+    S.prog=[]; save(); syncModUI(); applyMod();
+    toast('存档清空，从第 1 天重来');
+  });
+
+  const sv2=loadSave();
+  if(sv2){
+    S.gold=sv2.gold||0; S.day=sv2.day||1; S.star=sv2.star==null?100:sv2.star;
+    S.best=sv2.best||0; S.muted=!!sv2.muted;
+    if(sv2.ups) Object.assign(S.ups,sv2.ups);
+    if(sv2.items) Object.assign(S.items,sv2.items);
+    if(sv2.mod) Object.assign(S.mod,sv2.mod);
+    if(Array.isArray(sv2.prog)) S.prog=sv2.prog.filter(id=>STEP_BY_ID[id]);
+    $('btn-continue').style.display='inline-flex';
+    $('snd-wave').style.display=S.muted?'none':'';
+  }
+  S.potCount=Math.max(2+S.ups.pot,S.mod.pots);
+  buildPots(); renderBatter(); renderSeason(); renderHUD();
+  syncModUI();
+  show('start');
+  requestAnimationFrame(frame);
+}
+init();
+</script>
+</body>
+</html>
