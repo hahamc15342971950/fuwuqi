@@ -8,12 +8,9 @@ name: Deploy Cloudflare Pages
 # 故意不做成 push 自动触发：没配密钥时自动触发会一直报红。
 
 on:
+  # 只在手动触发：没配密钥时自动跑会占满运行列表，实际什么也没部署。
+  # 配好 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 后可自行加回 push 触发。
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'site/**'
-      - '.github/workflows/cloudflare-pages.yml'
 
 permissions:
   contents: read
