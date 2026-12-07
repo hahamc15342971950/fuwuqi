@@ -62,7 +62,7 @@ fuwuqi/
 │   ├── mcjs/  shawarma/  qwop/  jipai/  fei/
 │   └── _headers                Cloudflare 缓存头
 ├── server/                     NeoForge 服务端（1.21.1）
-│   ├── mods/                   74 个模组
+│   ├── mods/                   77 个模组
 │   ├── kubejs/                 创造水晶合成链
 │   ├── install-neoforge-server.sh
 │   ├── patch-sodium.py         Sodium 服务端化补丁
@@ -82,7 +82,7 @@ fuwuqi/
 
 ## Minecraft 服务端（NeoForge 1.21.1）
 
-加载器 **NeoForge 21.1.250**，MC **1.21.1**，**74 个模组** + KubeJS 脚本。
+加载器 **NeoForge 21.1.250**，MC **1.21.1**，**77 个模组** + KubeJS 脚本。
 
 ```bash
 cd server
@@ -102,11 +102,12 @@ cd ~/mc-neoforge && ./start.sh
 | `vista-5.5.6` | 保留，去掉 `ChunkMapTrackedEntityMixin` | 与 Sable 抢同一注入点，服务端 `Done` 后 1 秒 FATAL |
 | `sodium-0.8.12` | 保留，摘掉 `GraphicsBootstrapper` | 该 provider 在 mods.toml 被读取前由 ServiceLoader 执行，专用服务端无 LWJGL |
 | `create_ltab-4.1.0` | 删除 | 与 4.1.1 同 modId 重复 |
-| `aeronautics_flashback` | 删除 | 缺前置 Flashback |
-| `createrailwaysnavigator` | 删除 | 缺前置 DragonLib |
+| `createrailwaysnavigator` | 保留，已补前置 | 原来缺 DragonLib 会崩，现已补 `dragonlib-3.1.0-beta.2` |
+| `dragonlib-3.1.0-beta.2` | 新增 | Create Railways Navigator 的必需前置 |
+| `aeronautics_flashback` | 保留，服务端版 | Flashback 本体只有 Fabric 版，NeoForge 侧要靠 Sinytra Connector；服务端这份把 `flashback` 依赖降为 optional，插件加载但录屏功能休眠 |
 | `smsn-1.4.5` | 保留 | 拦住模组联网检查，国内网络下避免卡启动 |
 
-**客户端与服务端只在 Sodium 上有差别**：客户端用整合包里的原版 jar，服务端用 `patch-sodium.py` 处理过的版本（只少一步窗口预检查）。两边玩法与注册表完全一致。
+**客户端与服务端的差别**：客户端用整合包里的原版 jar；服务端有两份处理版——`sodium` 摘掉了窗口预检查服务文件，`aeronautics_flashback` 把 `flashback` 依赖降为 optional。除这两处外玩法与注册表完全一致。
 
 KubeJS 内容：9 个紫颂果 → 创造水晶，9 个 N 重 → N+1 重（N=1…8），9 个八重 → 创造马达。
 
