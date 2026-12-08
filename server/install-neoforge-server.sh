@@ -28,9 +28,49 @@ cd "$MC_DIR"
 # 1. 安装 NeoForge 服务端
 if [ ! -f "libraries/net/neoforged/neoforge/${NF_VER}/unix_args.txt" ] && [ ! -f "run.sh" ]; then
   log "下载 NeoForge 安装器 ${NF_VER}"
-  curl -fSL --retry 3 -o installer.jar "$INSTALLER_URL"
+  USE_MIRROR=0
+  if ! curl -fSL --retry 3 --max-time 180 -o installer.jar "$INSTALLER_URL"; then
+    log "官方源不可用（国内常见 503），改用 BMCLAPI 镜像"
+    USE_MIRROR=1
+    curl -fSL --retry 3 -o installer.jar \
+      "https://bmclapi2.bangbang93.com/maven/net/neoforged/neoforge/${NF_VER}/neoforge-${NF_VER}-installer.jar"
+  fi
+
+  # 镜像下载的安装器，内部 json 仍指向 maven.neoforged.net，要改写后再装
+  if [ "$USE_MIRROR" = "1" ]; then
+    command -v python3 >/dev/null || die "镜像安装需要 python3"
+    python3 - installer.jar <<'PY'
+import sys, zipfile, os
+src = sys.argv[1]; tmp = src + '.tmp'
+zin = zipfile.ZipFile(src)
+zout = zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED)
+for it in zin.infolist():
+    data = zin.read(it.filename)
+    if it.filename.endswith('.json'):
+        data = data.decode('utf-8', 'replace').replace(
+            'https://maven.neoforged.net/releases',
+            'https://bmclapi2.bangbang93.com/maven').encode('utf-8')
+    zout.writestr(it, data)
+zout.close(); os.replace(tmp, src)
+print('[NeoForge] 库地址已切到 BMCLAPI 镜像')
+PY
+  fi
+
+  # 部分透明代理/自签 CA 环境会导致下载时 PKIX 失败，存在系统 cacerts 就带上
+  TRUST=()
+  [ -f /etc/ssl/certs/java/cacerts ] && TRUST=(-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStorePassword=changeit)
+
   log "安装服务端（会下载约 200MB 依赖）"
-  java -jar installer.jar --installServer
+  java "${TRUST[@]}" -jar installer.jar --installServer
+
+  # 极少数网络下两个 apache commons 库会 404，单独补一次
+  mkdir -p libraries/org/apache/commons/commons-collections4/4.2 \
+           libraries/commons-collections/commons-collections/3.2.2
+  F1="libraries/org/apache/commons/commons-collections4/4.2/commons-collections4-4.2.jar"
+  F2="libraries/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar"
+  [ -f "$F1" ] || curl -fsSL -o "$F1" https://repo1.maven.org/maven2/org/apache/commons/commons-collections4/4.2/commons-collections4-4.2.jar 2>/dev/null || true
+  [ -f "$F2" ] || curl -fsSL -o "$F2" https://repo1.maven.org/maven2/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar 2>/dev/null || true
+
   rm -f installer.jar installer.jar.log
 fi
 
@@ -91,7 +131,7 @@ cat <<EOF
  模组：$(ls mods | wc -l) 个
  KubeJS：kubejs/server_scripts/creative_crystal_recipes.js
 ------------------------------------------------------------
- 首次启动要生成世界，76 模组大概要 2-5 分钟，看到 "Done" 才算成功。
+ 首次启动要生成世界，77 模组大概要 2-5 分钟，看到 "Done" 才算成功。
  内存不足就把 start.sh 里的 -Xmx3G 调小，但低于 2G 大概率起不来。
 ============================================================
 EOF
