@@ -1,0 +1,8 @@
+{
+  "tunnelPort": 7000,
+  "entryPort": 25665,
+  "localTarget": 25565,
+  "allowedKeys": [],
+  "statusPort": 9100,
+  "logFrames": false
+}

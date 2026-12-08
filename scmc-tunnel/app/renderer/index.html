@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCMC 隧道</title>
+<style>
+:root{
+  --bg:#07080d; --panel:rgba(18,22,34,.86); --line:rgba(120,180,255,.16);
+  --txt:#e8eefc; --dim:#8b97b5; --blue:#4d9dff; --purple:#8b5cf6;
+  --green:#37e69a; --red:#ff5d73; --amber:#ffc857;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  height:100vh;background:var(--bg);color:var(--txt);overflow:hidden;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background-image:
+    radial-gradient(800px 460px at 12% -8%,rgba(77,157,255,.15),transparent 62%),
+    radial-gradient(700px 460px at 92% 0%,rgba(139,92,246,.13),transparent 62%),
+    linear-gradient(rgba(120,180,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,180,255,.04) 1px,transparent 1px);
+  background-size:auto,auto,40px 40px,40px 40px;
+}
+.app{height:100vh;display:flex;flex-direction:column;padding:22px;gap:16px}
+.head{display:flex;align-items:center;gap:14px;flex:none}
+.logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--purple));font-size:15px;letter-spacing:-.5px}
+.head h1{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.head p{font-size:11.5px;color:var(--dim);margin-top:2px}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--dim)}
+.dot{width:7px;height:7px;border-radius:50%;background:#3a4258}
+.dot.on{background:var(--green);box-shadow:0 0 10px rgba(55,230,154,.7)}
+.dot.warn{background:var(--amber);box-shadow:0 0 10px rgba(255,200,87,.6)}
+.dot.off{background:var(--red);box-shadow:0 0 10px rgba(255,93,115,.5)}
+
+.main{flex:1;display:grid;grid-template-columns:1.05fr .95fr;gap:16px;min-height:0}
+.col{display:flex;flex-direction:column;gap:16px;min-height:0}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.card h2{font-size:11px;letter-spacing:.2em;color:var(--blue);text-transform:uppercase;margin-bottom:12px}
+.idkey{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:30px;font-weight:800;
+  letter-spacing:.16em;background:linear-gradient(100deg,#8ec5ff,#c4a8ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.idtip{font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:10px}
+.row{display:flex;gap:8px;margin-top:14px}
+.btn{flex:0 0 auto;padding:8px 14px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(77,157,255,.1);color:#cfe3ff;font-size:12.5px;cursor:pointer;transition:.16s}
+.btn:hover{background:rgba(77,157,255,.2);border-color:rgba(120,180,255,.45)}
+.btn.ghost{background:transparent;color:var(--dim)}
+.btn.ghost:hover{color:var(--txt)}
+.btn.primary{flex:1;padding:10px;font-size:13.5px;font-weight:700;border:none;
+  background:linear-gradient(100deg,var(--blue),var(--purple));color:#fff}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.danger{flex:1;padding:10px;font-size:13.5px;font-weight:700;border:1px solid rgba(255,93,115,.4);
+  background:rgba(255,93,115,.12);color:#ffb3be}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+
+label{display:block;font-size:11.5px;color:var(--dim);margin:12px 0 6px}
+input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(8,10,18,.7);color:var(--txt);font-size:13px;font-family:ui-monospace,Menlo,monospace;outline:none}
+input:focus{border-color:rgba(77,157,255,.55)}
+.two{display:grid;grid-template-columns:1fr 110px;gap:10px}
+
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat div{padding:12px;border-radius:12px;background:rgba(8,10,18,.55);border:1px solid var(--line)}
+.stat span{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.stat b{display:block;font-size:17px;margin-top:5px;font-weight:700;
+  font-family:ui-monospace,Menlo,monospace}
+.entry{margin-top:12px;padding:11px 12px;border-radius:11px;background:rgba(55,230,154,.07);
+  border:1px solid rgba(55,230,154,.22);display:flex;align-items:center;gap:10px}
+.entry .addr{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#b8f5d8;word-break:break-all}
+.entry .btn{padding:5px 10px;font-size:11px}
+
+.logs{flex:1;min-height:0;overflow:auto;font-family:ui-monospace,Menlo,monospace;
+  font-size:11.5px;color:#93a3c2;line-height:1.85}
+.logs div{white-space:pre-wrap;word-break:break-all}
+.logs .t{color:#5b6a88}
+.foot{flex:none;display:flex;justify-content:space-between;font-size:11px;color:#5d6780}
+a{color:var(--blue);text-decoration:none;cursor:pointer}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-thumb{background:rgba(120,180,255,.22);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="head">
+    <div class="logo">S</div>
+    <div>
+      <h1>SCMC 隧道</h1>
+      <p>把本机 Minecraft 25565 加密上传，由 serverSCMC 中继到公网</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill"><i class="dot" id="dot"></i><span id="stateText">未连接</span></span>
+    <span class="pill" id="verPill">v1.0.0</span>
+  </div>
+
+  <div class="main">
+    <div class="col">
+      <div class="card">
+        <h2>身份证 · 10 位</h2>
+        <div class="idkey" id="idKey">··········</div>
+        <p class="idtip">这串数字就是这台机器在 SCMC 上的身份，serverSCMC 用它认你。换电脑或重装前记下来，重新生成等于换了个新身份。</p>
+        <div class="row">
+          <button class="btn" id="copyKey">复制身份证</button>
+          <button class="btn ghost" id="regenKey">重新生成</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>连接</h2>
+        <label>serverSCMC 地址</label>
+        <div class="two">
+          <input id="host" placeholder="例如 scmc.example.com" spellcheck="false">
+          <input id="port" placeholder="7000" spellcheck="false">
+        </div>
+        <label>本机 Minecraft 端口</label>
+        <input id="localPort" placeholder="25565" spellcheck="false">
+        <div class="row">
+          <button class="btn primary" id="toggle">开始上传</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h2>运行状态</h2>
+        <div class="stat">
+          <div><span>在线玩家</span><b id="players">0</b></div>
+          <div><span>公网入口</span><b id="entryPort" style="font-size:14px">—</b></div>
+          <div><span>下行 ↑</span><b id="bytesIn" style="font-size:14px">0 B</b></div>
+          <div><span>上行 ↓</span><b id="bytesOut" style="font-size:14px">0 B</b></div>
+        </div>
+        <div class="entry">
+          <div class="addr" id="entryAddr">连上后这里给出玩家该填的地址</div>
+          <button class="btn" id="copyAddr">复制</button>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0">
+        <h2>日志</h2>
+        <div class="logs" id="logs"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>hahamc（lsy） · GPL-3.0</span>
+    <span><a id="siteLink">SCMC 站点</a> · AES-256-CTR 加密隧道</span>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let state = { status: 'idle', players: 0, bytesIn: 0, bytesOut: 0, entryPort: 0 };
+let identity = null;
+
+function fmt(n) {
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+  if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+  return (n / 1073741824).toFixed(2) + ' GB';
+}
+
+function log(line) {
+  const box = $('logs');
+  const row = document.createElement('div');
+  const t = new Date().toTimeString().slice(0, 8);
+  row.innerHTML = '<span class="t">' + t + '</span>  ' + line.replace(/</g, '&lt;');
+  box.appendChild(row);
+  box.scrollTop = box.scrollHeight;
+  while (box.children.length > 300) box.removeChild(box.firstChild);
+}
+
+function render(s) {
+  state = s;
+  const dot = $('dot'), txt = $('stateText'), toggle = $('toggle');
+  dot.className = 'dot';
+  if (s.status === 'online') { dot.classList.add('on'); txt.textContent = '已上传'; }
+  else if (s.status === 'connecting') { dot.classList.add('warn'); txt.textContent = '正在连接…'; }
+  else if (s.status === 'error') { dot.classList.add('off'); txt.textContent = s.error || '连接失败'; }
+  else { txt.textContent = '未连接'; }
+
+  $('players').textContent = s.players;
+  $('bytesIn').textContent = fmt(s.bytesIn);
+  $('bytesOut').textContent = fmt(s.bytesOut);
+  $('entryPort').textContent = s.entryPort ? ':' + s.entryPort : '—';
+
+  const host = $('host').value.trim() || '(未填地址)';
+  $('entryAddr').textContent = s.entryPort ? host.replace(/^https?:\/\//, '') + ':' + s.entryPort : '连上后这里给出玩家该填的地址';
+
+  toggle.textContent = (s.status === 'online' || s.status === 'connecting') ? '停止上传' : '开始上传';
+  toggle.disabled = false;
+}
+
+async function boot() {
+  const b = await window.scmc.boot();
+  identity = b.identity;
+  $('idKey').textContent = identity.key;
+  $('host').value = b.settings.host || '';
+  $('port').value = b.settings.port || 7000;
+  $('localPort').value = b.settings.localPort || 25565;
+  $('verPill').textContent = 'v' + b.version;
+  render(state);
+}
+
+$('copyKey').onclick = async () => { await window.scmc.copy(identity.key); log('身份证已复制'); };
+
+$('regenKey').onclick = async () => {
+  if (!confirm('重新生成会换掉当前身份，serverSCMC 需要重新认你一次。继续？')) return;
+  identity = await window.scmc.regenIdentity();
+  $('idKey').textContent = identity.key;
+  log('已生成新身份证 ' + identity.key);
+};
+
+$('toggle').onclick = async () => {
+  const s = {
+    host: $('host').value.trim(),
+    port: Number($('port').value) || 7000,
+    localPort: Number($('localPort').value) || 25565,
+  };
+  await window.scmc.saveSettings(s);
+  if (state.status === 'online' || state.status === 'connecting') {
+    await window.scmc.stop();
+    log('已停止上传');
+    render({ status: 'idle', players: 0, bytesIn: 0, bytesOut: 0, entryPort: 0 });
+    return;
+  }
+  const r = await window.scmc.start();
+  if (!r.ok) { log(r.error); alert(r.error); return; }
+  render(r.state);
+};
+
+$('copyAddr').onclick = async () => {
+  if (!state.entryPort) return;
+  const host = $('host').value.trim().replace(/^https?:\/\//, '');
+  await window.scmc.copy(host + ':' + state.entryPort);
+  log('入口地址已复制');
+};
+
+$('siteLink').onclick = () => window.scmc.openUrl('https://hahamc15342971950.github.io/fuwuqi/tunnel/');
+
+window.scmc.onState(render);
+window.scmc.onLog(log);
+
+boot();
+</script>
+</body>
+</html>
