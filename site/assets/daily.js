@@ -247,7 +247,7 @@ function boot(document, window) {
       }
     },
     cardRise() {
-      const cards = [...document.querySelectorAll('.card')];
+      const cards = [...document.querySelectorAll('.card, .item')];
       cards.forEach((c, i) => c.animate([
         { transform: 'translateY(14px)', opacity: .2 },
         { transform: 'translateY(0)', opacity: 1 },
