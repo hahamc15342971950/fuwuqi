@@ -79,7 +79,10 @@ body{
 .mark-sub em{font-style:normal;color:var(--blue)}
 
 /* ===== 底部入口胶囊 ===== */
+.syswrap{display:flex;flex-direction:column;gap:clamp(8px,1vw,12px);align-items:stretch}
 .sys{display:flex;justify-content:flex-end;gap:clamp(8px,1vw,14px);flex-wrap:wrap}
+.rowlabel{align-self:flex-end;font-size:9.5px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase;
+  opacity:.75;margin-top:2px}
 .item{
   width:clamp(158px,15vw,214px);display:flex;align-items:center;gap:12px;
   padding:13px 14px;border-radius:15px;text-decoration:none;color:inherit;cursor:pointer;
@@ -111,27 +114,6 @@ footer a{color:#6f7d9c;text-decoration:none}
 footer a:hover{color:var(--blue)}
 .eggline{cursor:pointer;border-bottom:1px dashed rgba(140,160,200,.3);color:#6f7d9c}
 .eggline:hover{color:var(--blue)}
-
-/* ===== 弹层：小游戏列表 ===== */
-.modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:20px;
-  background:rgba(3,5,10,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.modal.open{display:grid}
-.sheet{width:min(720px,100%);border-radius:20px;padding:22px;
-  background:var(--panel);border:1px solid var(--line);
-  box-shadow:0 30px 80px rgba(0,0,0,.6);
-  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
-.sheet h3{font-size:15px;margin-bottom:4px}
-.sheet p.tip{font-size:11.5px;color:var(--dim);margin-bottom:16px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.games a{display:block;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--txt);
-  background:rgba(255,255,255,.03);border:1px solid var(--line);transition:.2s}
-.games a:hover{border-color:var(--hover);transform:translateY(-2px)}
-.games a span{display:block;font-size:9.5px;letter-spacing:.18em;color:var(--blue);
-  text-transform:uppercase;margin-bottom:5px}
-.games a b{font-size:14px;font-weight:600}
-.sheet .close{margin-top:16px;display:block;width:100%;padding:11px;border-radius:11px;cursor:pointer;
-  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--dim);font-size:12px}
-.sheet .close:hover{color:var(--txt)}
 
 /* ===== 特效层（彩蛋用） ===== */
 .fx{position:fixed;inset:0;pointer-events:none;z-index:98;overflow:hidden}
@@ -188,86 +170,115 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
     <div class="mark-sub">One Server · Haha<em>mc</em></div>
   </div>
 
-  <nav class="sys">
-    <a class="item" href="https://github.com/hahamc15342971950/fuwuqi#readme" target="_blank" rel="noopener">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-          <path d="M12 2.6 21 7.3v9.4L12 21.4 3 16.7V7.3z"/><path d="M3 7.3 12 12l9-4.7M12 12v9.4"/>
-        </svg>
-      </span>
-      <span class="wen">
-        <span class="cn">模组服</span>
-        <span class="en">MC · NeoForge</span>
-      </span>
-      <i class="pin"></i>
-    </a>
+  <nav class="syswrap">
+    <div class="sys grid">
+      <a class="item" href="https://github.com/hahamc15342971950/fuwuqi#readme" target="_blank" rel="noopener">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M12 2.6 21 7.3v9.4L12 21.4 3 16.7V7.3z"/><path d="M3 7.3 12 12l9-4.7M12 12v9.4"/>
+          </svg>
+        </span>
+        <span class="wen"><span class="cn">模组服</span><span class="en">MC · NeoForge</span></span>
+        <i class="pin"></i>
+      </a>
 
-    <a class="item" href="scratch/" id="c-scr">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-          <circle cx="12" cy="12" r="9"/><path d="M8 14c1.4 1.6 6.6 1.6 8-2M9 9.5h.01M15 9.5h.01"/>
-        </svg>
-      </span>
-      <span class="wen">
-        <span class="cn">创作台</span>
-        <span class="en">Scratch Studio</span>
-      </span>
-      <i class="pin"></i>
-    </a>
+      <a class="item" href="scratch/" id="c-scr">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/><path d="M8 14c1.4 1.6 6.6 1.6 8-2M9 9.5h.01M15 9.5h.01"/>
+          </svg>
+        </span>
+        <span class="wen"><span class="cn">创作台</span><span class="en">Scratch Studio</span></span>
+        <i class="pin"></i>
+      </a>
 
-    <button class="item" id="pill-games" type="button">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-          <rect x="2.5" y="7" width="19" height="10.5" rx="5.2"/>
-          <path d="M7.6 10.6v3.2M6 12.2h3.2M15.6 11.6h.01M17.8 13.6h.01" stroke-linecap="round"/>
-        </svg>
-      </span>
-      <span class="wen">
-        <span class="cn">小游戏</span>
-        <span class="en">Web Games</span>
-      </span>
-      <i class="pin"></i>
-    </button>
+      <a class="item" href="https://www.kdocs.cn/l/cb4SlgmrpR4Y" id="c-ganghuo" target="_blank" rel="noopener">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M6 3.2h8.4L19 7.8v13H6z"/><path d="M14.4 3.2v4.6H19M9 12.4h7M9 16h5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="wen"><span class="cn">钢火</span><span class="en">Document · WPS</span></span>
+        <i class="pin"></i>
+      </a>
 
-    <a class="item" href="https://www.kdocs.cn/l/cb4SlgmrpR4Y" id="c-ganghuo" target="_blank" rel="noopener">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-          <path d="M6 3.2h8.4L19 7.8v13H6z"/><path d="M14.4 3.2v4.6H19M9 12.4h7M9 16h5" stroke-linecap="round"/>
-        </svg>
-      </span>
-      <span class="wen">
-        <span class="cn">钢火</span>
-        <span class="en">Document · WPS</span>
-      </span>
-      <i class="pin"></i>
-    </a>
+      <a class="item" href="https://github.com/hahamc15342971950/fuwuqi" target="_blank" rel="noopener">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6.5" cy="6" r="2.6"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="12" r="2.6"/>
+            <path d="M6.5 8.6v6.8M9 6.9c4 .2 5.9 1.9 6.1 4.5"/>
+          </svg>
+        </span>
+        <span class="wen"><span class="cn">代码托管</span><span class="en">Git · GitHub</span></span>
+        <i class="pin"></i>
+      </a>
+    </div>
 
-    <a class="item" href="https://github.com/hahamc15342971950/fuwuqi" target="_blank" rel="noopener">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="6.5" cy="6" r="2.6"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="12" r="2.6"/>
-          <path d="M6.5 8.6v6.8M9 6.9c4 .2 5.9 1.9 6.1 4.5"/>
-        </svg>
-      </span>
-      <span class="wen">
-        <span class="cn">代码托管</span>
-        <span class="en">Git · GitHub</span>
-      </span>
-      <i class="pin"></i>
-    </a>
+    <div class="rowlabel">小游戏 · 点开就玩</div>
 
-    <a class="item" href="hub.html" id="c-legacy" title="回到上一版卡片式主页">
-      <span class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 9.5 12 4l8 5.5"/><path d="M6 11v8h12v-8"/><path d="M10 19v-4.5h4V19"/>
-        </svg>
-      </span>
-      <span class="wen">
-        <span class="cn">回到旧版</span>
-        <span class="en">Legacy · Cards</span>
-      </span>
-      <i class="pin"></i>
-    </a>
+    <div class="sys grid">
+      <a class="item" href="mcjs/" id="c-mcjs">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M4 6.5 12 3l8 3.5v11L12 21l-8-3.5z"/><path d="M4 6.5 12 10l8-3.5M12 10v11"/>
+          </svg>
+        </span>
+        <span class="wen"><span class="cn">MCJS</span><span class="en">Minecraft Web</span></span>
+        <i class="pin"></i>
+      </a>
+
+      <a class="item" href="qwop/" id="c-qwop">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="5" r="2.2"/><path d="M12 7.4v7M12 14.4 8 20M12 14.4 16 20M12 10 8 12M12 10l4 2"/>
+          </svg>
+        </span>
+        <span class="wen"><span class="cn">QWOP</span><span class="en">Walk Arcade</span></span>
+        <i class="pin"></i>
+      </a>
+
+      <a class="item" href="jipai/" id="c-jipai">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3.5c2.6 0 4.5 1.9 4.5 4.4S17.6 12 15 12"/>
+            <path d="M6.5 12h8.5a4.5 4.5 0 0 1 0 9H11a4.5 4.5 0 0 1-4.5-4.5z"/>
+          </svg>
+        </span>
+        <span class="wen"><span class="cn">豪大大鸡排</span><span class="en">Fried Chicken</span></span>
+        <i class="pin"></i>
+      </a>
+
+      <a class="item" href="fei/" id="c-fei">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V5"/><path d="M6.5 10.5 12 5l5.5 5.5"/><path d="M5 20h14"/>
+          </svg>
+        </span>
+        <span class="wen"><span class="cn">中国人能飞</span><span class="en">Sky Hopper</span></span>
+        <i class="pin"></i>
+      </a>
+
+      <a class="item" href="shawarma/" id="c-shawarma">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 9.5c2.4-2.6 5-3.9 7.5-3.9s5.1 1.3 7.5 3.9"/>
+            <path d="M4.5 9.5c0 5 3.4 10 7.5 10s7.5-5 7.5-10"/><path d="M8 12.5h8"/>
+          </svg>
+        </span>
+        <span class="wen"><span class="cn">沙威玛小店</span><span class="en">Shawarma Shop</span></span>
+        <i class="pin"></i>
+      </a>
+
+      <a class="item" href="hub.html" id="c-legacy" title="回到上一版卡片式主页">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.5 12 4l8 5.5"/><path d="M6 11v8h12v-8"/><path d="M10 19v-4.5h4V19"/>
+          </svg>
+        </span>
+        <span class="wen"><span class="cn">回到旧版</span><span class="en">Legacy · Cards</span></span>
+        <i class="pin"></i>
+      </a>
+    </div>
   </nav>
 
   <footer>
@@ -280,40 +291,10 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
   </footer>
 </main>
 
-<div class="modal" id="games" role="dialog" aria-modal="true" aria-label="网页小游戏">
-  <div class="sheet">
-    <h3>网页小游戏</h3>
-    <p class="tip">全都跑在浏览器里，点开即玩，不用装任何东西。</p>
-    <div class="games">
-      <a href="mcjs/"><span>Minecraft Web</span><b>MCJS 离线版</b></a>
-      <a href="qwop/"><span>Arcade</span><b>QWOP 走路</b></a>
-      <a href="jipai/"><span>经营</span><b>豪大大鸡排</b></a>
-      <a href="fei/"><span>街机</span><b>中国人能飞</b></a>
-      <a href="shawarma/"><span>经营</span><b>沙威玛小店</b></a>
-    </div>
-    <button class="close" type="button" id="games-close">收起</button>
-  </div>
-</div>
-
 <script>
 (function () {
   var CONFIG = { statusUrl: 'status.json' };
   var hasFetch = typeof fetch === 'function';
-
-  // 小游戏弹层
-  var modal = document.getElementById('games');
-  document.getElementById('pill-games').addEventListener('click', function () {
-    modal.classList.add('open');
-  });
-  document.getElementById('games-close').addEventListener('click', function () {
-    modal.classList.remove('open');
-  });
-  modal.addEventListener('click', function (e) {
-    if (e.target === modal) modal.classList.remove('open');
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') modal.classList.remove('open');
-  });
 
   // Scratch 入口可用性
   if (hasFetch) fetch('scratch/index.html', { method: 'HEAD' })
