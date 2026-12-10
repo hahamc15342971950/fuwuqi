@@ -81,10 +81,16 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
 .walker{position:fixed;top:9%;left:-70px;z-index:98;pointer-events:none;opacity:.9}
 .eggline{cursor:pointer;border-bottom:1px dashed rgba(140,160,200,.35)}
 .eggline:hover{color:var(--blue)}
+.backnew{position:fixed;right:16px;top:16px;z-index:60;padding:8px 14px;border-radius:999px;
+  font-size:12px;text-decoration:none;color:var(--txt);background:var(--panel);
+  border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:.2s}
+.backnew:hover{border-color:var(--hover);transform:translateY(-2px)}
 </style>
 <script src="assets/daily.js" defer></script>
 </head>
 <body>
+<a class="backnew" href="./">新版入口 →</a>
 <div class="wrap">
   <a class="eyebrow" id="eyebrow" href="./" style="text-decoration:none;display:inline-block">← 回到入口 · SCMC</a>
   <h1>一台机器，<span>全部跑起来</span></h1>
@@ -228,6 +234,7 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
 <script>
 (function () {
   // ====== 改这里 ======
+  var hasFetch = typeof fetch === 'function';
   var CONFIG = {
     mcHost: '',            // 填你的 MC 地址，例如 "scmc.playit.gg:25565"；留空则显示"未配置"
     statusUrl: 'status.json' // 可选：把自建服务器的 /api/status 结果定时写成 status.json 放进仓库
@@ -238,7 +245,7 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
     CONFIG.mcHost || '未配置';
 
   // Scratch 是否可用：请求一下入口页
-  fetch('scratch/index.html', { method: 'HEAD' })
+  if (hasFetch) fetch('scratch/index.html', { method: 'HEAD' })
     .then(function (r) {
       var ok = r.ok;
       document.getElementById('d-scr').className = 'dot ' + (ok ? 'on' : 'off');
@@ -251,7 +258,7 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
     });
 
   // MC 状态：读可选的 status.json，没有就保持"—"
-  fetch(CONFIG.statusUrl, { cache: 'no-store' })
+  if (hasFetch) fetch(CONFIG.statusUrl, { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       var mc = d && d.mc;

@@ -26,6 +26,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # 新版加了入口、旧版忘了跟，就直接失败，不让它上线
+      - name: 新旧两版入口一致性
+        run: node site/tools/check-links.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
