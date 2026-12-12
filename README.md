@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | `/` | 主页 | 服务状态卡片 + 全部入口 |
 | `/scratch/` | Scratch 创作台 | 自托管 TurboWarp，支持 3D / Box2D 扩展 |
+| [整合包](https://github.com/hahamc15342971950/fuwuqi/releases/tag/modpack-1.21.1) | 1.21.1 NeoForge 客户端整合包 | 79 个模组，自带 HMCL 3.17.3，与服务端同一套；`208 MB`，从 Release 直链下载 |
 | `/mcjs/` | MCJS 离线版 | 浏览器里跑 Minecraft，R2 WASM-GC 单文件构建。**版权归 Enchantment-Niko，由 MCJS-R2 离线下载器生成，官网 https://mcjs-r2.pages.dev/**，本仓库只做转发托管，未改动其内容 |
 | `/shawarma/` | 沙威玛小店 | 经营类网页小游戏 |
 | `/qwop/` | QWOP 走路 | Q/W 大腿、O/P 小腿 |
