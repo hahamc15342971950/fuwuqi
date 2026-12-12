@@ -117,6 +117,40 @@ footer a:hover{color:var(--blue)}
 .eggline{cursor:pointer;border-bottom:1px dashed rgba(140,160,200,.3);color:#6f7d9c}
 .eggline:hover{color:var(--blue)}
 
+/* ===== 账号 ===== */
+.acctbtn{cursor:pointer;font:inherit;color:var(--dim);transition:.2s}
+.acctbtn:hover{border-color:var(--hover);color:var(--txt)}
+.acct{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:18px;
+  background:rgba(3,5,10,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.acct.open{display:grid}
+.acctbox{width:min(440px,100%);max-height:90vh;overflow:auto;border-radius:20px;padding:20px;
+  background:var(--panel);border:1px solid var(--line);color:var(--txt);
+  box-shadow:0 30px 80px rgba(0,0,0,.62);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.accthead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.accthead h3{font-size:15px}
+.accthead button{background:none;border:0;color:var(--dim);font-size:19px;cursor:pointer;line-height:1}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px;border-radius:10px;cursor:pointer;font-size:12.5px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--dim)}
+.tabs button.on{color:var(--txt);border-color:var(--hover);background:rgba(255,255,255,.07)}
+.acctbox input,.acctbox textarea{width:100%;margin-top:9px;padding:11px 12px;border-radius:11px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--txt);
+  font:inherit;font-size:13px;outline:none}
+.acctbox input:focus,.acctbox textarea:focus{border-color:var(--hover)}
+.acctbox textarea{resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.5}
+.primary{width:100%;margin-top:12px;padding:11px;border-radius:11px;cursor:pointer;font:inherit;
+  font-size:13px;color:#08111f;background:linear-gradient(100deg,var(--blue),var(--purple));border:0}
+.primary.ghost{background:rgba(255,255,255,.04);color:var(--dim);border:1px solid var(--line)}
+.hint{margin-top:10px;font-size:11px;line-height:1.6;color:var(--dim)}
+.who{font-size:12.5px;color:var(--dim);margin-bottom:14px}
+.who b{color:var(--txt)}
+.codes label{font-size:11px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.row{display:flex;gap:8px;margin-top:9px}
+.row button{flex:1;padding:9px;border-radius:10px;cursor:pointer;font:inherit;font-size:12px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--txt)}
+.row button:hover{border-color:var(--hover)}
+
 /* ===== 特效层（彩蛋用） ===== */
 .fx{position:fixed;inset:0;pointer-events:none;z-index:98;overflow:hidden}
 .fx i{position:absolute;display:block;border-radius:2px}
@@ -149,6 +183,7 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
   .bglayer::before,.beam{animation:none}
 }
 </style>
+<script src="assets/account.js"></script>
 <script src="assets/daily.js" defer></script>
 </head>
 <body>
@@ -162,6 +197,9 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
   <div class="top">
     <div class="eyebrow" id="eyebrow">SCMC · One Server</div>
     <div class="badges">
+      <button class="chip acctbtn" id="acct-btn" type="button">
+        <i class="dot" id="acct-dot"></i><span id="acct-label">登录</span>
+      </button>
       <span class="chip">今日主题 <b id="t-theme">—</b></span>
       <span class="chip"><i class="dot" id="d-mc"></i><span id="t-mc">MC 检测中</span></span>
     </div>
@@ -294,6 +332,41 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
   </footer>
 </main>
 
+<div class="acct" id="acct" role="dialog" aria-modal="true" aria-label="账号">
+  <div class="acctbox">
+    <div class="accthead">
+      <h3 id="acct-title">登录 / 注册</h3>
+      <button type="button" id="acct-x" aria-label="关闭">×</button>
+    </div>
+
+    <div id="acct-guest">
+      <div class="tabs">
+        <button type="button" data-tab="login" class="on">登录</button>
+        <button type="button" data-tab="reg">注册</button>
+      </div>
+      <input id="acct-name" placeholder="账号名，2-16 位" autocomplete="username">
+      <input id="acct-pass" type="password" placeholder="密码，至少 6 位" autocomplete="current-password">
+      <button class="primary" type="button" id="acct-go">登录</button>
+      <p class="hint" id="acct-hint">账号、密码和存档都只存在这台设备的浏览器里，不上传任何服务器；同一个账号下，所有小游戏共用一套存档。</p>
+    </div>
+
+    <div id="acct-user" hidden>
+      <p class="who">当前账号 <b id="acct-who">—</b>　存档 <span id="acct-usage">0 项</span></p>
+      <div class="codes">
+        <label>存档码 · 同号同步</label>
+        <textarea id="acct-code" rows="4" placeholder="点「生成存档码」会出现在这里；换设备后把码粘进来再点「导入」"></textarea>
+        <input id="acct-pass2" type="password" placeholder="再输一次密码，导出/导入都要用">
+        <div class="row">
+          <button type="button" id="acct-export">生成存档码</button>
+          <button type="button" id="acct-import">导入这份码</button>
+        </div>
+        <p class="hint" id="acct-msg">换台设备：注册/登录同一个账号，把存档码搬过去，进度就接上了。</p>
+      </div>
+      <button class="primary ghost" type="button" id="acct-out">退出登录</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   var CONFIG = { statusUrl: 'status.json' };
@@ -322,6 +395,108 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
     .catch(function () {
       document.getElementById('t-mc').textContent = 'MC 状态未接入';
     });
+})();
+
+// —— 账号面板 ——
+(function () {
+  var A = window.SCMC && window.SCMC.account;
+  var modal = document.getElementById('acct');
+  var btn = document.getElementById('acct-btn');
+  var labelEl = document.getElementById('acct-label');
+  var dot = document.getElementById('acct-dot');
+  var pass = document.getElementById('acct-pass');
+  var nameIn = document.getElementById('acct-name');
+  var goBtn = document.getElementById('acct-go');
+  var hint = document.getElementById('acct-hint');
+  var tab = 'login';
+
+  if (!A) return;
+
+  function open() { modal.classList.add('open'); refresh(); }
+  function close() { modal.classList.remove('open'); }
+  btn.addEventListener('click', open);
+  document.getElementById('acct-x').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tab = b.dataset.tab;
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      goBtn.textContent = tab === 'reg' ? '注册并登录' : '登录';
+      pass.setAttribute('autocomplete', tab === 'reg' ? 'new-password' : 'current-password');
+      hint.textContent = tab === 'reg'
+        ? '新账号会和这台设备上已有的游客存档分开，互不影响。'
+        : '账号、密码和存档都只存在这台设备的浏览器里，不上传任何服务器。';
+    });
+  });
+
+  function fail(e) {
+    var msg = (e && e.message) || '出错了';
+    if (msg === 'Failed to fetch' || /fetch/i.test(msg) || /subtle/.test(msg)) msg = '这个页面不是 https，加密接口用不了';
+    hint.textContent = msg;
+    hint.style.color = '#ff8fa3';
+  }
+
+  goBtn.addEventListener('click', function () {
+    var n = (nameIn.value || '').trim(), p = pass.value || '';
+    hint.style.color = '';
+    hint.textContent = '处理中…';
+    (tab === 'reg' ? A.register(n, p) : A.login(n, p))
+      .then(function () { location.reload(); })
+      .catch(fail);
+  });
+
+  function refresh() {
+    var u = A.user;
+    document.getElementById('acct-guest').hidden = !!u;
+    document.getElementById('acct-user').hidden = !u;
+    document.getElementById('acct-title').textContent = u ? '账号 · ' + u : '登录 / 注册';
+    labelEl.textContent = u || '登录';
+    dot.className = 'dot ' + (u ? 'on' : '');
+    if (u) {
+      var use = A.usage();
+      document.getElementById('acct-who').textContent = u;
+      document.getElementById('acct-usage').textContent = use.keys + ' 项 · ' + (use.bytes / 1024).toFixed(1) + ' KB';
+    }
+  }
+
+  document.getElementById('acct-out').addEventListener('click', function () {
+    A.logout();
+    location.reload();
+  });
+
+  document.getElementById('acct-export').addEventListener('click', function () {
+    var p = document.getElementById('acct-pass2').value || '';
+    var msg = document.getElementById('acct-msg');
+    msg.style.color = '';
+    msg.textContent = '正在加密…';
+    A.exportCode(p).then(function (code) {
+      document.getElementById('acct-code').value = code;
+      msg.textContent = '存档码已生成，复制到另一台设备，登录同一个账号后粘进去点「导入」。';
+    }).catch(function (e) {
+      msg.style.color = '#ff8fa3';
+      msg.textContent = (e && e.message) || '生成失败';
+    });
+  });
+
+  document.getElementById('acct-import').addEventListener('click', function () {
+    var p = document.getElementById('acct-pass2').value || '';
+    var code = document.getElementById('acct-code').value || '';
+    var msg = document.getElementById('acct-msg');
+    msg.style.color = '';
+    msg.textContent = '正在导入…';
+    A.importCode(p, code).then(function (n) {
+      msg.textContent = '已导入 ' + n + ' 项存档，正在刷新…';
+      setTimeout(function () { location.reload(); }, 700);
+    }).catch(function (e) {
+      msg.style.color = '#ff8fa3';
+      msg.textContent = (e && e.message) || '导入失败';
+    });
+  });
+
+  refresh();
+  if (location.hash === '#account') open();
 })();
 </script>
 </body>

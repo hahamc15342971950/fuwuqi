@@ -87,6 +87,7 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
   transition:.2s}
 .backnew:hover{border-color:var(--hover);transform:translateY(-2px)}
 </style>
+<script src="assets/account.js"></script>
 <script src="assets/daily.js" defer></script>
 </head>
 <body>
@@ -97,6 +98,7 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
   <p class="sub">Git、NeoForge 服务端、Scratch 创作台和一堆网页小游戏。网页托管在 GitHub Pages，push 就自动发布；需要常驻的部分放在自己的机器上。</p>
 
   <div class="bar">
+    <a class="pill" href="./#account" id="acct-chip"><i class="dot" id="acct-dot"></i><span id="acct-label">未登录</span></a>
     <span class="pill"><i class="dot on"></i>Pages 在线</span>
     <span class="pill"><i class="dot" id="d-scr"></i><span id="t-scr">Scratch</span></span>
     <span class="pill"><i class="dot" id="d-mc"></i><span id="t-mc">MC 检测中</span></span>
@@ -269,6 +271,14 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
       document.getElementById('d-scr').className = 'dot off';
       document.getElementById('t-scr').textContent = 'Scratch 未部署';
     });
+
+  // 账号状态
+  var acc = window.SCMC && window.SCMC.account;
+  if (acc && acc.user) {
+    document.getElementById('acct-label').textContent = acc.user;
+    document.getElementById('acct-dot').className = 'dot on';
+    document.getElementById('acct-chip').setAttribute('href', './#account');
+  }
 
   // MC 状态：读可选的 status.json，没有就保持"—"
   if (hasFetch) fetch(CONFIG.statusUrl, { cache: 'no-store' })
