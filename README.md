@@ -171,9 +171,19 @@ sudo bash scripts/setup-p2p.sh
 
 **80 端口被占用**：本机 nginx 绑的是 8088，不与系统自带 nginx 抢 80。
 
-## 账号与存档
+## 账号与存档（GitHub 当后端）
 
-- 站点首页右上角「登录」：注册 / 登录，账号只存在浏览器本地，不上传任何服务器
-- 登录后整站 localStorage 自动切到该账号的命名空间（`scmc.acct.data.<账号>.`），各小游戏互不串档，换账号进度独立
-- 「存档码」：把当前账号的存档用密码派生密钥加密成一段文本（PBKDF2-SHA256 12 万次 + AES-256-GCM），在另一台设备登录同一账号后粘回去即可恢复
-- 限制：GitHub Pages 只有静态文件，没有服务端，所以是"同一账号 + 存档码搬运"，不是实时云同步；要做实时同步得起一个后端，见 `scmc-tunnel/`
+账号不是存在浏览器里，而是存在一个独立的数据仓库：[hahamc15342971950/scmc-data](https://github.com/hahamc15342971950/scmc-data)
+
+- 一个账号一个文件：`users/<账号>.json`，里面是盐、密码哈希（PBKDF2-SHA256，12 万次）和全部存档键值
+- 每次同步就是一次 commit，文件历史就是版本历史，改坏了可以回滚
+- 读：`api.github.com` → 仓库 Pages（`hahamc15342971950.github.io/scmc-data`）→ `raw.githubusercontent.com` → jsDelivr，四个通道依次回退，国内网络总有一个能过
+- 写：GitHub Contents API，需要一个细粒度 Token（只授权 scmc-data 这个仓库的 Contents 读写），Token 只存在本机浏览器
+- 登录后整站 localStorage 自动切到该账号命名空间（`scmc.acct.data.<账号>.`），各小游戏共用一套存档，换账号互不串档
+- 改存档 4 秒后自动 commit 一次；换设备登录同一账号即拉到最新进度
+
+### 用法
+
+1. 打开 [新建细粒度 Token](https://github.com/settings/personal-access-tokens/new)，只选 `scmc-data` 仓库，权限 `Contents: Read and write`，生成后复制
+2. 站点右上角「登录」→ 注册：账号名 + 密码 + Token，会创建 `users/<账号>.json`
+3. 另一台设备：只填账号 + 密码即可登录（只读，能拉到最新存档）；要往回写再填 Token

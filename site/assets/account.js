@@ -1,13 +1,24 @@
 'use strict';
-/* SCMC 账号与存档
- * 1) 注册 / 登录（PBKDF2-SHA256 派生，密码不落盘）
- * 2) 登录后改写 localStorage：所有键自动落到该账号的命名空间，各小游戏互不串档
- * 3) 存档码：把当前账号的存档加密导出成一段文本，换设备登录后粘回去即可"同号同步"
- * 依赖 WebCrypto（https 或 localhost 下可用）
+/* SCMC 账号 + GitHub 存档（"虚拟 Git"）
+ *
+ * 存储层就是 GitHub 仓库 hahamc15342971950/scmc-data：
+ *   users/<账号>.json  —— 一个账号一个文件，每次同步就是一次 commit，历史即版本
+ *
+ * 读：raw.githubusercontent.com / GitHub Contents API，公开只读，不需要 Token
+ * 写：GitHub Contents API + 细粒度 Token（只给这个仓库 Contents 读写），Token 只存在本机浏览器
+ *
+ * 登录后改写 localStorage：整站所有键自动落到该账号命名空间，各小游戏共用一套存档、互不串档。
  */
 (function (w) {
-  var KEY_USERS = 'scmc.acct.users';
+  var REPO = 'hahamc15342971950/scmc-data';
+  var BRANCH = 'main';
+  var PAGES = 'https://hahamc15342971950.github.io/scmc-data/users/';
+  var RAW = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/users/';
+  var API = 'https://api.github.com/repos/' + REPO + '/contents/users/';
+
   var KEY_SESSION = 'scmc.acct.session';
+  var KEY_TOKEN = 'scmc.acct.token';
+  var KEY_META = 'scmc.acct.meta';
   var DATA = 'scmc.acct.data.';
   var ITER = 120000;
 
@@ -23,11 +34,9 @@
   function lsDel(k) { try { raw.del.call(w.localStorage, k); } catch (e) {} }
 
   var current = lsGet(KEY_SESSION) || null;
-
-  function users() {
-    try { return JSON.parse(lsGet(KEY_USERS) || '{}'); } catch (e) { return {}; }
-  }
-  function saveUsers(u) { lsSet(KEY_USERS, JSON.stringify(u)); }
+  var token = lsGet(KEY_TOKEN) || '';
+  var meta = {};
+  try { meta = JSON.parse(lsGet(KEY_META) || '{}'); } catch (e) { meta = {}; }
 
   function prefix() { return current ? DATA + current + '.' : ''; }
   function mapKey(k) {
@@ -36,16 +45,20 @@
     return prefix() + k;
   }
 
-  // —— 命名空间：登录后整站共用一套按账号隔离的存储 ——
+  // —— 命名空间 ——
   Storage.prototype.getItem = function (k) {
     return raw.get.call(this, this === w.localStorage ? mapKey(k) : k);
   };
   Storage.prototype.setItem = function (k, v) {
-    if (this === w.localStorage) return raw.set.call(this, mapKey(k), v);
-    return raw.set.call(this, k, v);
+    if (this !== w.localStorage) return raw.set.call(this, k, v);
+    var r = raw.set.call(this, mapKey(k), v);
+    if (current && k.indexOf('scmc.acct.') !== 0) schedulePush();
+    return r;
   };
   Storage.prototype.removeItem = function (k) {
-    return raw.del.call(this, this === w.localStorage ? mapKey(k) : k);
+    var r = raw.del.call(this, this === w.localStorage ? mapKey(k) : k);
+    if (current && k.indexOf('scmc.acct.') !== 0) schedulePush();
+    return r;
   };
   Storage.prototype.clear = function () {
     if (this !== w.localStorage) return raw.clr.call(this);
@@ -56,9 +69,10 @@
       else if (key.indexOf(p) === 0) kill.push(key);
     }
     kill.forEach(function (x) { raw.del.call(w.localStorage, x); });
+    if (current) schedulePush();
   };
 
-  // —— 密码学 ——
+  // —— 加密 ——
   function subtle() { return w.crypto && w.crypto.subtle; }
   function rand(n) { var a = new Uint8Array(n); w.crypto.getRandomValues(a); return a; }
   function b64(buf) {
@@ -74,15 +88,6 @@
   function hex(buf) {
     return [].map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
   }
-  function derive(pass, salt, iter, usage) {
-    var enc = new TextEncoder();
-    return subtle().importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits', 'deriveKey'])
-      .then(function (base) {
-        return subtle().deriveKey(
-          { name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' },
-          base, { name: 'AES-GCM', length: 256 }, false, usage || ['encrypt', 'decrypt']);
-      });
-  }
   function hashPass(pass, salt, iter) {
     var enc = new TextEncoder();
     return subtle().importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits'])
@@ -92,113 +97,218 @@
       .then(hex);
   }
 
-  // —— 对外接口 ——
-  var listeners = [];
-  function emit() { listeners.forEach(function (f) { try { f(current); } catch (e) {} }); }
-
-  function checkName(name) {
-    if (!name || name.length < 2 || name.length > 16) throw new Error('账号名 2-16 位');
-    if (!/^[\w\u4e00-\u9fa5.-]+$/.test(name)) throw new Error('账号名只能用中英文、数字、下划线');
-    return name;
+  // —— 请求 ——
+  function req(url, opt) {
+    return w.fetch(url, opt || {}).then(function (r) {
+      if (r.status === 404) return null;
+      if (!r.ok) {
+        return r.text().then(function (t) {
+          var msg = 'HTTP ' + r.status;
+          try { msg = JSON.parse(t).message || msg; } catch (e) {}
+          if (r.status === 401) msg = 'Token 无效或过期';
+          if (r.status === 403) msg = 'Token 权限不够（要给 scmc-data 这个仓库 Contents 读写）';
+          throw new Error(msg);
+        });
+      }
+      return r;
+    });
   }
-  function checkPass(p) {
-    if (!p || p.length < 6) throw new Error('密码至少 6 位');
-    return p;
+  function remoteUrl(name) { return RAW + encodeURIComponent(name) + '.json?t=' + Date.now(); }
+
+  // 读文件：api.github.com → raw → jsDelivr，哪个通算哪个（国内网络三个总有一个能过）
+  function pullDoc(name, attempt) {
+    attempt = attempt || 0;
+    var urls = [
+      API + encodeURIComponent(name) + '.json?ref=' + BRANCH + '&t=' + Date.now(),
+      PAGES + encodeURIComponent(name) + '.json?t=' + Date.now(),
+      RAW + encodeURIComponent(name) + '.json?t=' + Date.now(),
+      'https://cdn.jsdelivr.net/gh/' + REPO + '@' + BRANCH + '/users/' + encodeURIComponent(name) + '.json',
+    ];
+    if (attempt >= urls.length) return Promise.resolve(null);
+    var isApi = attempt === 0;
+    return req(urls[attempt], {
+      cache: 'no-store',
+      headers: isApi ? authHeaders() : {},
+    }).then(function (r) {
+      if (!r) return pullDoc(name, attempt + 1);
+      return r.json().then(function (j) {
+        if (isApi) {
+          // Contents API 给的是 base64
+          if (j && j.content) {
+            return JSON.parse(new TextDecoder().decode(unb64(j.content.replace(/\n/g, ''))));
+          }
+          return null;
+        }
+        return j;
+      });
+    }).catch(function () {
+      return pullDoc(name, attempt + 1);
+    });
+  }
+
+  function authHeaders() {
+    var h = { Accept: 'application/vnd.github+json' };
+    if (token) h.Authorization = 'Bearer ' + token;
+    return h;
+  }
+
+  function apiGet(name) {
+    return req(API + encodeURIComponent(name) + '.json?ref=' + BRANCH + '&t=' + Date.now(), {
+      headers: authHeaders(),
+    }).then(function (r) { return r ? r.json() : null; });
+  }
+
+  function putDoc(doc, sha) {
+    if (!token) return Promise.reject(new Error('只读模式：要写入得先填 GitHub Token'));
+    var body = {
+      message: 'save: ' + doc.user + ' · ' + new Date().toISOString(),
+      content: b64(new TextEncoder().encode(JSON.stringify(doc, null, 2))),
+      branch: BRANCH,
+    };
+    if (sha) body.sha = sha;
+    return req(API + encodeURIComponent(doc.user) + '.json', {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
+      body: JSON.stringify(body),
+    }).then(function (r) { return r.json(); });
+  }
+
+  // —— 本地数据 ⇄ 文档 ——
+  function collect() {
+    var p = prefix(), data = {};
+    for (var i = 0; i < w.localStorage.length; i++) {
+      var k = raw.key.call(w.localStorage, i);
+      if (k && k.indexOf(p) === 0) {
+        data[k.slice(p.length)] = raw.get.call(w.localStorage, k);
+      }
+    }
+    return data;
+  }
+  function apply(data) {
+    var p = prefix();
+    Object.keys(data || {}).forEach(function (k) {
+      raw.set.call(w.localStorage, p + k, data[k]);
+    });
+  }
+
+  // —— 自动推送：写入后 4 秒合并成一次 commit ——
+  var pushTimer = null, pushing = false, lastPush = 0, listeners = [];
+  function emit(state, extra) {
+    listeners.forEach(function (f) { try { f(state, extra); } catch (e) {} });
+  }
+  function schedulePush() {
+    if (!current || !token) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () { api.push().catch(function () {}); }, 4000);
   }
 
   var api = {
+    repo: REPO,
     get user() { return current; },
+    get token() { return token; },
+    get hasToken() { return !!token; },
     get ready() { return !!subtle(); },
-    onChange: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (x) { return x !== fn; }); }; },
-    list: function () { return Object.keys(users()); },
-
-    register: function (name, pass) {
-      try {
-        if (!subtle()) return Promise.reject(new Error('当前环境不支持加密，请用 https 或 localhost 打开'));
-        checkName(name); checkPass(pass);
-        var all = users();
-        if (all[name]) return Promise.reject(new Error('这个账号已经有人用了'));
-        var salt = rand(16);
-        return hashPass(pass, salt, ITER).then(function (h) {
-          all[name] = { salt: b64(salt), hash: h, iter: ITER, at: Date.now() };
-          saveUsers(all);
-          current = name;
-          lsSet(KEY_SESSION, name);
-          emit();
-          return name;
-        });
-      } catch (e) { return Promise.reject(e); }
+    onChange: function (fn) {
+      listeners.push(fn);
+      return function () { listeners = listeners.filter(function (x) { return x !== fn; }); };
     },
 
-    login: function (name, pass) {
-      if (!subtle()) return Promise.reject(new Error('当前环境不支持加密，请用 https 或 localhost 打开'));
-      var all = users(), u = all[name];
-      if (!u) return Promise.reject(new Error('没有这个账号'));
-      return hashPass(pass, unb64(u.salt), u.iter || ITER).then(function (h) {
-        if (h !== u.hash) throw new Error('密码不对');
-        current = name;
-        lsSet(KEY_SESSION, name);
-        emit();
-        return name;
+    setToken: function (t) {
+      token = (t || '').trim();
+      if (token) lsSet(KEY_TOKEN, token); else lsDel(KEY_TOKEN);
+      emit('token');
+    },
+
+    register: function (name, pass, t) {
+      if (!subtle()) return Promise.reject(new Error('当前环境不支持加密，请用 https 打开'));
+      if (!/^[\w\u4e00-\u9fa5.-]{2,16}$/.test(name || '')) return Promise.reject(new Error('账号名 2-16 位，中英文数字下划线'));
+      if (!pass || pass.length < 6) return Promise.reject(new Error('密码至少 6 位'));
+      if (t) api.setToken(t);
+      if (!token) return Promise.reject(new Error('注册要写入 GitHub，得先填 Token'));
+      return pullDoc(name).then(function (ex) {
+        if (ex) throw new Error('这个账号名已经被占了');
+        var salt = rand(16);
+        return hashPass(pass, salt, ITER).then(function (h) {
+          var doc = {
+            v: 1, user: name, salt: b64(salt), hash: h, iter: ITER,
+            createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), data: {},
+          };
+          return putDoc(doc).then(function (res) {
+            meta = { salt: doc.salt, hash: doc.hash, iter: ITER };
+            lsSet(KEY_META, JSON.stringify(meta));
+            current = name; lsSet(KEY_SESSION, name);
+            emit('login', name);
+            return name;
+          });
+        });
+      });
+    },
+
+    login: function (name, pass, t) {
+      if (!subtle()) return Promise.reject(new Error('当前环境不支持加密，请用 https 打开'));
+      if (t) api.setToken(t);
+      return pullDoc(name).then(function (doc) {
+        if (!doc) throw new Error('GitHub 上没有这个账号，先注册');
+        return hashPass(pass, unb64(doc.salt), doc.iter || ITER).then(function (h) {
+          if (h !== doc.hash) throw new Error('密码不对');
+          meta = { salt: doc.salt, hash: doc.hash, iter: doc.iter || ITER };
+          lsSet(KEY_META, JSON.stringify(meta));
+          current = name; lsSet(KEY_SESSION, name);
+          apply(doc.data);
+          emit('login', name);
+          return { user: name, keys: Object.keys(doc.data || {}).length };
+        });
       });
     },
 
     logout: function () {
-      current = null;
-      lsDel(KEY_SESSION);
-      emit();
+      current = null; lsDel(KEY_SESSION);
+      emit('logout');
     },
 
-    // 把当前账号的存档加密成一段可以抄走的文本（盐和迭代次数一起带上，别的设备才能解开）
-    exportCode: function (pass) {
+    // 把本地这份推到 GitHub（一次 commit）
+    push: function () {
       if (!current) return Promise.reject(new Error('先登录'));
-      try { checkPass(pass); } catch (e) { return Promise.reject(e); }
-      var salt = rand(16), iv = rand(12), iter = ITER;
-      var p = prefix(), data = {};
-      for (var i = 0; i < w.localStorage.length; i++) {
-        var k = raw.key.call(w.localStorage, i);
-        if (k && k.indexOf(p) === 0) data[k.slice(p.length)] = raw.get.call(w.localStorage, k);
-      }
-      var payload = JSON.stringify({ v: 1, user: current, at: Date.now(), data: data });
-      return derive(pass, salt, iter, ['encrypt']).then(function (key) {
-        return subtle().encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(payload));
-      }).then(function (ct) {
-        var head = new Uint8Array(5);
-        head[0] = 1;
-        head[1] = (iter >>> 24) & 255; head[2] = (iter >>> 16) & 255;
-        head[3] = (iter >>> 8) & 255; head[4] = iter & 255;
-        var out = new Uint8Array(5 + 16 + 12 + ct.byteLength);
-        out.set(head, 0); out.set(salt, 5); out.set(iv, 21); out.set(new Uint8Array(ct), 33);
-        return 'SCMC1.' + b64(out);
-      });
-    },
-
-    // 在另一台设备上：登录同一个账号，粘上存档码 + 输密码，存档就接回来了
-    importCode: function (pass, code) {
-      if (!current) return Promise.reject(new Error('先登录要用这份存档的账号'));
-      if (!code || code.indexOf('SCMC1.') !== 0) return Promise.reject(new Error('存档码格式不对'));
-      var buf;
-      try { buf = unb64(code.slice(6).trim()); } catch (e) { return Promise.reject(new Error('存档码读不出来，可能复制少了')); }
-      if (buf.length < 40) return Promise.reject(new Error('存档码不完整'));
-      var iter = (buf[1] << 24) | (buf[2] << 16) | (buf[3] << 8) | buf[4];
-      var salt = buf.slice(5, 21), iv = buf.slice(21, 33), ct = buf.slice(33);
-      return derive(pass, salt, iter, ['decrypt']).then(function (key) {
-        return subtle().decrypt({ name: 'AES-GCM', iv: iv }, key, ct);
-      }).catch(function () {
-        throw new Error('密码不对，或者存档码被改动过');
-      }).then(function (pt) {
-        var obj = JSON.parse(new TextDecoder().decode(pt));
-        if (obj.user !== current) throw new Error('这份存档属于「' + obj.user + '」，先登录那个账号再导入');
-        var p = prefix(), n = 0;
-        Object.keys(obj.data || {}).forEach(function (k) {
-          raw.set.call(w.localStorage, p + k, obj.data[k]);
-          n++;
+      if (!token) return Promise.reject(new Error('只读模式：要写入得先填 GitHub Token'));
+      if (pushing) return Promise.reject(new Error('上一次还没推完'));
+      pushing = true;
+      emit('push-start');
+      return apiGet(current).then(function (cur) {
+        var doc;
+        if (cur && cur.content) {
+          doc = JSON.parse(new TextDecoder().decode(unb64(cur.content.replace(/\n/g, ''))));
+        } else {
+          doc = {
+            v: 1, user: current, salt: meta.salt, hash: meta.hash, iter: meta.iter || ITER,
+            createdAt: new Date().toISOString(), data: {},
+          };
+        }
+        doc.user = current;
+        doc.data = collect();
+        doc.updatedAt = new Date().toISOString();
+        return putDoc(doc, cur && cur.sha).then(function (res) {
+          lastPush = Date.now();
+          var n = Object.keys(doc.data).length;
+          emit('push-done', { keys: n, at: lastPush });
+          return { keys: n, sha: res && res.content && res.content.sha };
         });
-        return n;
+      }).finally(function () {
+        pushing = false;
       });
     },
 
-    // 当前账号占用了多少存档空间
+    // 从 GitHub 拉最新的，覆盖本地这个账号的存档
+    pull: function () {
+      if (!current) return Promise.reject(new Error('先登录'));
+      return pullDoc(current).then(function (doc) {
+        if (!doc) throw new Error('远端没有这个账号的文件');
+        apply(doc.data);
+        var n = Object.keys(doc.data || {}).length;
+        emit('pull-done', { keys: n, at: doc.updatedAt });
+        return { keys: n, at: doc.updatedAt };
+      });
+    },
+
     usage: function () {
       var p = prefix(), bytes = 0, keys = 0;
       for (var i = 0; i < w.localStorage.length; i++) {
@@ -210,6 +320,8 @@
       }
       return { keys: keys, bytes: bytes };
     },
+
+    lastPush: function () { return lastPush; },
   };
 
   w.SCMC = w.SCMC || {};
