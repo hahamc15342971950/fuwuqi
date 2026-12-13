@@ -63,7 +63,7 @@ fuwuqi/
 │   ├── mcjs/  shawarma/  qwop/  jipai/  fei/
 │   └── _headers                Cloudflare 缓存头
 ├── server/                     NeoForge 服务端（1.21.1）
-│   ├── mods/                   77 个模组
+│   ├── mods/                   74 个模组
 │   ├── kubejs/                 创造水晶合成链
 │   ├── install-neoforge-server.sh
 │   ├── patch-sodium.py         Sodium 服务端化补丁
@@ -83,7 +83,7 @@ fuwuqi/
 
 ## Minecraft 服务端（NeoForge 1.21.1）
 
-加载器 **NeoForge 21.1.250**，MC **1.21.1**，**77 个模组** + KubeJS 脚本。
+加载器 **NeoForge 21.1.250**，MC **1.21.1**，**74 个模组** + KubeJS 脚本。
 
 ```bash
 cd server
