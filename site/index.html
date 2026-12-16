@@ -362,6 +362,12 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
       <p class="hint"><a id="acct-file" href="#" target="_blank" rel="noopener">在 GitHub 上看这个账号的文件 →</a></p>
       <button class="primary ghost" type="button" id="acct-out">退出登录</button>
     </div>
+
+    <div id="acct-worker" style="margin-top:12px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px">
+      <p class="hint" style="margin:0 0 6px">写入通道（Worker 中转，选填）：<span id="acct-wstate">未配置</span></p>
+      <input id="f-worker" placeholder="https://xxx.workers.dev" autocomplete="off" style="width:100%;margin-bottom:6px">
+      <button type="button" id="acct-wsave" style="padding:7px 14px;border-radius:8px">保存 Worker 地址</button>
+    </div>
   </div>
 </div>
 
@@ -420,7 +426,7 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
       document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
       goBtn.textContent = tabState === 'reg' ? '注册并上传到 GitHub' : '登录';
       hint.innerHTML = tabState === 'reg'
-        ? '注册会在 <b>scmc-data</b> 仓库里新建 <code>users/账号.json</code>，所以要填有 Contents 读写权限的 Token。'
+        ? '注册会在 <b>scmc-data</b> 仓库里新建 <code>users/账号.json</code>：配好 Worker 中转可以直接注册；否则要填有 Contents 读写权限的 Token。'
         : '换设备登录：账号 + 密码即可拉存档；要往 GitHub 写才需要 Token。';
     });
   });
@@ -457,7 +463,8 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
     var use = A.usage();
     document.getElementById('acct-who').textContent = u;
     document.getElementById('acct-usage').textContent = use.keys + ' 项 · ' + (use.bytes / 1024).toFixed(1) + ' KB';
-    document.getElementById('acct-mode').textContent = A.hasToken ? '可读写' : '只读（没填 Token）';
+    document.getElementById('acct-mode').textContent = A.hasToken ? '可读写（Token）'
+      : (A.hasWrite ? '可读写（Worker 中转）' : '只读（没填 Token / 没配 Worker）');
     document.getElementById('acct-file').href =
       'https://github.com/' + A.repo.replace(/\.git$/, '') + '/blob/main/users/' + encodeURIComponent(u) + '.json';
   }
@@ -483,6 +490,29 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
     location.reload();
   });
 
+  // Worker 中转地址
+  var wInput = document.getElementById('f-worker');
+  var wState = document.getElementById('acct-wstate');
+  function refreshWorker() {
+    if (!wInput) return;
+    wInput.value = A.worker || '';
+    if (wState) wState.textContent = A.worker ? '已配置（写入走 Worker，无需在浏览器填 Token）' : '未配置';
+    if (A.worker) wInput.removeAttribute('placeholder');
+    else wInput.setAttribute('placeholder', 'https://xxx.workers.dev');
+  }
+  var wSaveBtn = document.getElementById('acct-wsave');
+  if (wSaveBtn) wSaveBtn.addEventListener('click', function () {
+    var u = (wInput.value || '').trim();
+    if (u && !/^https:\/\//.test(u)) { hint.style.color = '#ff8fa3'; hint.textContent = 'Worker 地址要以 https:// 开头'; return; }
+    A.setWorker(u);
+    refreshWorker();
+    hint.style.color = '';
+    hint.textContent = u ? 'Worker 地址已保存：' + u : '已清除 Worker 地址';
+    refresh();
+  });
+  A.onChange(function (st) { if (st === 'worker') refreshWorker(); });
+
+  refreshWorker();
   refresh();
   if (location.hash === '#account') open();
 })();

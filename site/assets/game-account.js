@@ -111,7 +111,7 @@
     if (u) {
       var us = A.usage ? A.usage() : { keys: 0, bytes: 0 };
       d.getElementById('gaWho').textContent = '已登录：' + u + '　存档 ' + us.keys + ' 项 · ' + us.bytes + ' 字节' +
-        (A.hasToken ? '　（可上传）' : '　（只读）');
+        (A.hasWrite ? '　（可上传）' : '　（只读，主站配 Worker 后可写）');
     }
   }
 

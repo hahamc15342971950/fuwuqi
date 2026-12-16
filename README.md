@@ -187,3 +187,8 @@ sudo bash scripts/setup-p2p.sh
 1. 打开 [新建细粒度 Token](https://github.com/settings/personal-access-tokens/new)，只选 `scmc-data` 仓库，权限 `Contents: Read and write`，生成后复制
 2. 站点右上角「登录」→ 注册：账号名 + 密码 + Token，会创建 `users/<账号>.json`
 3. 另一台设备：只填账号 + 密码即可登录（只读，能拉到最新存档）；要往回写再填 Token
+
+## 账号存档写入中转（Cloudflare Worker）
+
+浏览器里没有可写的 GitHub Token 时，可以用 Cloudflare Worker 接管写入：`worker/scmc-worker.js` 是单文件 Worker，Token 放在 Worker 环境变量 `GH_TOKEN`，站点在账号面板「写入通道」里填 Worker 地址即可。
+部署步骤与自检见 [`worker/README.md`](worker/README.md)。

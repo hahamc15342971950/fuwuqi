@@ -19,6 +19,7 @@
   var KEY_SESSION = 'scmc.acct.session';
   var KEY_TOKEN = 'scmc.acct.token';
   var KEY_META = 'scmc.acct.meta';
+  var KEY_WORKER = 'scmc.acct.worker';
   var DATA = 'scmc.acct.data.';
   var ITER = 120000;
 
@@ -146,6 +147,8 @@
     });
   }
 
+  function workerBase() { return String(lsGet(KEY_WORKER) || '').replace(/\/+$/, ''); }
+
   function authHeaders() {
     var h = { Accept: 'application/vnd.github+json' };
     if (token) h.Authorization = 'Bearer ' + token;
@@ -159,7 +162,16 @@
   }
 
   function putDoc(doc, sha) {
-    if (!token) return Promise.reject(new Error('只读模式：要写入得先填 GitHub Token'));
+    var wb = workerBase();
+    if (wb) {
+      // 写入交给 Cloudflare Worker 中转：Token 在 Worker 环境变量里，不从浏览器发出
+      return req(wb + '/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user: doc.user, doc: doc }),
+      }).then(function (r) { return r.json(); });
+    }
+    if (!token) return Promise.reject(new Error('只读模式：要写入得先填 GitHub Token，或在账号面板填 Worker 地址'));
     var body = {
       message: 'save: ' + doc.user + ' · ' + new Date().toISOString(),
       content: b64(new TextEncoder().encode(JSON.stringify(doc, null, 2))),
@@ -197,7 +209,7 @@
     listeners.forEach(function (f) { try { f(state, extra); } catch (e) {} });
   }
   function schedulePush() {
-    if (!current || !token) return;
+    if (!current || !(token || workerBase())) return;
     clearTimeout(pushTimer);
     pushTimer = setTimeout(function () { api.push().catch(function () {}); }, 4000);
   }
@@ -207,6 +219,14 @@
     get user() { return current; },
     get token() { return token; },
     get hasToken() { return !!token; },
+    get hasWrite() { return !!(token || workerBase()); },
+    get worker() { return workerBase(); },
+    setWorker: function (u) {
+      u = String(u || '').trim().replace(/\/+$/, '');
+      if (u) lsSet(KEY_WORKER, u); else lsDel(KEY_WORKER);
+      emit('worker');
+      return u;
+    },
     get ready() { return !!subtle(); },
     onChange: function (fn) {
       listeners.push(fn);
@@ -224,7 +244,7 @@
       if (!/^[\w\u4e00-\u9fa5.-]{2,16}$/.test(name || '')) return Promise.reject(new Error('账号名 2-16 位，中英文数字下划线'));
       if (!pass || pass.length < 6) return Promise.reject(new Error('密码至少 6 位'));
       if (t) api.setToken(t);
-      if (!token) return Promise.reject(new Error('注册要写入 GitHub，得先填 Token'));
+      if (!token && !workerBase()) return Promise.reject(new Error('注册要写入 GitHub：填 Token 或先配好 Worker 地址'));
       return pullDoc(name).then(function (ex) {
         if (ex) throw new Error('这个账号名已经被占了');
         var salt = rand(16);
@@ -269,7 +289,7 @@
     // 把本地这份推到 GitHub（一次 commit）
     push: function () {
       if (!current) return Promise.reject(new Error('先登录'));
-      if (!token) return Promise.reject(new Error('只读模式：要写入得先填 GitHub Token'));
+      if (!token && !workerBase()) return Promise.reject(new Error('只读模式：要写入得先填 GitHub Token，或在账号面板填 Worker 地址'));
       if (pushing) return Promise.reject(new Error('上一次还没推完'));
       pushing = true;
       emit('push-start');
