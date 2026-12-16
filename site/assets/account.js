@@ -324,6 +324,13 @@
     lastPush: function () { return lastPush; },
   };
 
+  // 打开任意页面时若已登录，自动从 GitHub 拉一次最新存档（同号同步）
+  if (current) {
+    setTimeout(function () {
+      api.pull().catch(function () {});
+    }, 0);
+  }
+
   w.SCMC = w.SCMC || {};
   w.SCMC.account = api;
 })(window);

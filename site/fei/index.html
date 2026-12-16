@@ -98,6 +98,7 @@
   <div class="title">中国人能飞</div>
   <div class="sub">黄皮肤才对 · 讲中文才飞</div>
   <div class="tips">点击屏幕 / 按空格 拍翅膀<br>穿过中式牌坊，飞得越远越牛</div>
+  <div class="tips">最佳记录：<b id="bestHintVal">0</b></div>
   <button class="btn" id="startBtn">起飞</button>
   <div style="height: 26vh;"></div>
 </div>
@@ -135,6 +136,22 @@ hero.src = HERO_URL;
 let W = 0, H = 0, s = 1, DPR = 1;
 let state = 'ready';
 let score = 0, best = Number(localStorage.getItem('cnfly_best') || 0);
+const bestHintValEl = document.getElementById('bestHintVal');
+function refreshBest() {
+  const v = Number(localStorage.getItem('cnfly_best') || 0);
+  if (Number.isFinite(v) && v > best) best = v;
+  bestScoreEl.textContent = best;
+  if (bestHintValEl) bestHintValEl.textContent = best;
+}
+refreshBest();
+try {
+  if (window.SCMC && window.SCMC.account) {
+    window.SCMC.account.onChange(function (ev) {
+      if (ev === 'login' || ev === 'pull-done') refreshBest();
+    });
+  }
+} catch (e) {}
+window.addEventListener('storage', refreshBest);
 let time = 0, scrollT = 0, shake = 0;
 let soundOn = true;
 
@@ -238,6 +255,7 @@ function gameOver() {
   if (score > best) { best = score; localStorage.setItem('cnfly_best', best); }
   finalScoreEl.textContent = score;
   bestScoreEl.textContent = best;
+  if (bestHintValEl) bestHintValEl.textContent = best;
   overScreen.classList.remove('hide');
 }
 
@@ -651,5 +669,6 @@ resetWorld();
 requestAnimationFrame(loop);
 })();
 </script>
+<script src="../assets/game-account.js"></script>
 </body>
 </html>

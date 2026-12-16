@@ -64,7 +64,20 @@ const TRACK_METERS = 100;
 const PX_PER_M = 7.2;
 
 const keys = {Q:false,W:false,O:false,P:false,R:false};
-let PB = 0, fallen = false, won = false;
+let PB = Number(localStorage.getItem('qwop_pb') || 0) || 0, fallen = false, won = false;
+let pbSaveT = 0;
+function savePB(){ try { localStorage.setItem('qwop_pb', String(PB)); } catch(e) {} }
+try {
+  if (window.SCMC && window.SCMC.account) {
+    window.SCMC.account.onChange(function(ev){
+      if (ev === 'login' || ev === 'pull-done') {
+        const v = Number(localStorage.getItem('qwop_pb') || 0) || 0;
+        if (v > PB) PB = v;
+        if (pbEl) pbEl.textContent = PB.toFixed(2);
+      }
+    });
+  }
+} catch(e) {}
 
 document.addEventListener("keydown", e=>{
   const k = e.key.toUpperCase();
@@ -254,7 +267,7 @@ function gameLoop(){
   if(!fallen && !won){
     // 失败：头或胸触地
     if(pts[0].y>262 || pts[1].y>264){
-      fallen=true;
+      fallen=true; savePB();
       ovTitle.textContent="摔倒了！";
       ovText.textContent="本次成绩 "+m.toFixed(2)+" 米，按 R 重来";
       overlay.classList.remove("win");
@@ -262,7 +275,7 @@ function gameLoop(){
     }
     // 胜利：跑到 100 米
     else if(m>=TRACK_METERS){
-      won=true;
+      won=true; savePB();
       ovTitle.textContent="到达终点！";
       ovText.textContent="你跑完了 100 米！按 R 再来一局";
       overlay.classList.add("win");
@@ -271,7 +284,7 @@ function gameLoop(){
   }
 
   meterEl.textContent=m.toFixed(2);
-  if(m>PB) PB=m;
+  if(m>PB){ PB=m; const now=Date.now(); if(now-pbSaveT>1500){ pbSaveT=now; savePB(); } }
   pbEl.textContent=PB.toFixed(2);
 
   drawRunner();
@@ -279,5 +292,6 @@ function gameLoop(){
 }
 gameLoop();
 </script>
+<script src="../assets/game-account.js"></script>
 </body>
 </html>

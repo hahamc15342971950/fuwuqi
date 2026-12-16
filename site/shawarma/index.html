@@ -269,6 +269,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
     <div class="start-card">
       <h1>沙威玛小店</h1>
       <p class="tag">烤肉滋滋 · 卷饼飘香</p>
+      <p class="tag" id="shawarma-best-tag">最佳单日 <b id="shawarma-best">0</b></p>
       <div class="start-illu" id="start-illu"></div>
       <div class="howto">
         <b>1</b> 点击烤肉柱上的刀，切下肉片<br>
@@ -511,7 +512,7 @@ const D = {};
 function setTxt(el,v){ if(el.textContent!==String(v)) el.textContent=v; }
 /* ================= 存储 ================= */
 const SAVE_KEY = 'shawarma_save_v1';
-function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify({gold:S.gold,day:S.day,ups:S.ups,muted:S.muted,bestRate:S.bestRate,coolMul:S.coolMul,batch:S.batch,flow:S.flow,items:S.items,prog:S.prog})); }catch(e){} }
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify({gold:S.gold,day:S.day,ups:S.ups,muted:S.muted,bestDay:S.bestDay||0,bestRate:S.bestRate||0,coolMul:S.coolMul,batch:S.batch,flow:S.flow,items:S.items,prog:S.prog})); }catch(e){} }
 function load(){ try{ const d = JSON.parse(localStorage.getItem(SAVE_KEY)); return d; }catch(e){ return null; } }
 function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 /* ================= 工具 ================= */
@@ -685,6 +686,7 @@ function tryServe(c,quiet){
   S.gold+=earn; S.todayEarn+=earn;
   S.star=Math.min(100,S.star+(r.k==='perfect'?8:(r.k==='good'?5:2)));
   S.bestDay=Math.max(S.bestDay,S.todayEarn);
+  save(); refreshBestTag();
   SFX[r.k==='perfect'?'perfect':(r.k==='good'?'good':'coin')]();
   const rect=c.el.getBoundingClientRect();
   coinFloat(rect.left+rect.width/2-18, rect.top, '+'+earn);
@@ -1051,7 +1053,7 @@ function continueGame(){
   if(!d||!d.day){ return; }
   S.gold=d.gold||0; S.day=d.day||1;
   S.ups=Object.assign({sharp:0,frypot:0,shelf:0,sign:0}, d.ups||{});
-  S.star=100; S.bestDay=d.bestDay||0; S.muted=!!d.muted; S.coolMul=d.coolMul||1; S.batch=d.batch||1; S.flow=d.flow||CFG.custSpawnBase; S.frac={};
+  S.star=100; S.bestDay=d.bestDay||d.bestRate||0; S.muted=!!d.muted; S.coolMul=d.coolMul||1; S.batch=d.batch||1; S.flow=d.flow||CFG.custSpawnBase; S.frac={};
   S.items=Object.assign({autoCut:0,autoFry:0,autoPrep:0,autoWrap:0,autoServe:0}, d.items||{});
   S.prog=Array.isArray(d.prog)?d.prog.slice(0,8):[]; S.progPos=0; S.progT=0;
   setSoundIcon(S.muted);
@@ -1239,13 +1241,41 @@ function init(){
   $('btn-new').addEventListener('click',()=>{ ensureAudio(); newGame(); });
   const d=load();
   if(d&&d.day){ $('btn-continue').classList.add('show'); $('btn-continue').textContent='继续营业（第 '+d.day+' 天）'; }
+  if(d){ S.bestDay=Math.max(S.bestDay||0, d.bestDay||d.bestRate||0); }
+  refreshBestTag();
+  try {
+    if(window.SCMC && window.SCMC.account){
+      window.SCMC.account.onChange(function(ev){
+        if(ev==='login' || ev==='pull-done') syncFromAccount();
+      });
+    }
+  } catch(e) {}
   $('btn-continue').addEventListener('click',()=>{ ensureAudio(); continueGame(); });
   setSoundIcon(S.muted);
   initIngRow();
   renderHUD(); renderStock(); renderWrap(); renderProgNow();
   requestAnimationFrame(t=>{ lastT=t; loop(t); });
 }
+function refreshBestTag(){
+  const el=$('shawarma-best'); if(el) el.textContent=S.bestDay||0;
+}
+function syncFromAccount(){
+  const d=load(); if(!d) return;
+  S.bestDay=Math.max(S.bestDay||0, d.bestDay||d.bestRate||0);
+  if(S.view==='start' && d.day){
+    S.gold=d.gold||0; S.day=d.day||1;
+    S.ups=Object.assign({sharp:0,frypot:0,shelf:0,sign:0}, d.ups||{});
+    S.muted=!!d.muted; S.coolMul=d.coolMul||1; S.batch=d.batch||1; S.flow=d.flow||CFG.custSpawnBase;
+    S.items=Object.assign({autoCut:0,autoFry:0,autoPrep:0,autoWrap:0,autoServe:0}, d.items||{});
+    S.prog=Array.isArray(d.prog)?d.prog.slice(0,8):[];
+    $('btn-continue').classList.add('show');
+    $('btn-continue').textContent='继续营业（第 '+d.day+' 天）';
+    setSoundIcon(S.muted);
+  }
+  refreshBestTag();
+}
 init();
 </script>
+<script src="../assets/game-account.js"></script>
 </body>
 </html>
