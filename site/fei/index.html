@@ -108,7 +108,7 @@
     <h2>坠 机 了</h2>
     <div class="scores">
       <div class="item"><span class="k">本次里程</span><span class="v" id="finalScore">0</span></div>
-      <div class="item"><span class="k">最佳</span><span class="v" id="bestScore">9999</span></div>
+      <div class="item"><span class="k">最佳</span><span class="v" id="bestScore">0</span></div>
     </div>
     <button class="btn" id="retryBtn">再 飞 一 次</button>
   </div>
@@ -134,7 +134,7 @@ hero.src = HERO_URL;
 
 let W = 0, H = 0, s = 1, DPR = 1;
 let state = 'ready';
-let score = 0, best = Math.max(9999, Number(localStorage.getItem('cnfly_best') || 0)); // 最佳分保底 9999
+let score = 0, best = Number(localStorage.getItem('cnfly_best') || 0);
 let time = 0, scrollT = 0, shake = 0;
 let soundOn = true;
 
