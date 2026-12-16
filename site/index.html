@@ -507,7 +507,7 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
     A.setWorker(u);
     refreshWorker();
     hint.style.color = '';
-    hint.textContent = u ? 'Worker 地址已保存：' + u : '已清除 Worker 地址';
+    hint.textContent = u ? 'Worker 地址已保存：' + u : '已恢复默认 Worker 地址';
     refresh();
   });
   A.onChange(function (st) { if (st === 'worker') refreshWorker(); });

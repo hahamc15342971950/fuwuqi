@@ -20,6 +20,7 @@
   var KEY_TOKEN = 'scmc.acct.token';
   var KEY_META = 'scmc.acct.meta';
   var KEY_WORKER = 'scmc.acct.worker';
+  var DEFAULT_WORKER = 'https://scmc-data.83166954.workers.dev';
   var DATA = 'scmc.acct.data.';
   var ITER = 120000;
 
@@ -147,7 +148,7 @@
     });
   }
 
-  function workerBase() { return String(lsGet(KEY_WORKER) || '').replace(/\/+$/, ''); }
+  function workerBase() { return String(lsGet(KEY_WORKER) || DEFAULT_WORKER || '').replace(/\/+$/, ''); }
 
   function authHeaders() {
     var h = { Accept: 'application/vnd.github+json' };
