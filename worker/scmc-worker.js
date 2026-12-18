@@ -65,6 +65,31 @@ export default {
     if (url.pathname === '/health' || url.pathname === '/') {
       return json({ ok: true, repo, hasToken: !!token });
     }
+    // 开屏公告：读仓库根目录 announce.json，站点每 60 秒拉一次
+    if (url.pathname === '/announce' && request.method === 'GET') {
+      if (!token) return json({ ok: false, error: 'Worker 没配置 GH_TOKEN 环境变量' }, 500);
+      const ar = await fetch('https://api.github.com/repos/' + repo + '/contents/announce.json?ref=' + encodeURIComponent(branch), {
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/vnd.github+json',
+          'User-Agent': 'scmc-worker',
+          'Cache-Control': 'no-cache',
+        },
+      });
+      if (ar.status === 404) return json({ ok: true, active: false, code: '' });
+      if (!ar.ok) return json({ ok: false, error: 'GitHub ' + ar.status }, 502);
+      let aj = null, ad = null;
+      try { aj = await ar.json(); ad = JSON.parse(b64ToUtf8(aj.content)); } catch (e) { ad = null; }
+      if (!ad || typeof ad !== 'object') return json({ ok: false, error: 'announce.json 解析失败' }, 502);
+      const out = Object.assign({ ok: true, sha: aj.sha }, ad);
+      return new Response(JSON.stringify(out), {
+        status: 200,
+        headers: Object.assign({
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-store',
+        }, cors),
+      });
+    }
     if (url.pathname !== '/save' || request.method !== 'POST') {
       return json({ ok: false, error: 'not found' }, 404);
     }

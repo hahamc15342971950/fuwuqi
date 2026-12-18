@@ -1,20 +1,27 @@
 'use strict';
-/* SCMC 开屏公告：每次打开站点（新会话）先弹一次公告，可点击复制兑换码
- * 修改公告内容只需改下面的 ANNOUNCEMENT 里的字段。 */
+/* SCMC 开屏公告：公告内容从 Cloudflare Worker 的 GET /announce 读取（Worker 再去读 scmc-data 仓库的 announce.json），
+ * 打开页面拉一次，之后每 60 秒拉一次；内容变了自动更新/重新弹出，active=false 则不显示。
+ * Worker 地址取 localStorage 的 scmc.acct.worker（主站账号面板里可改），默认用线上的 scmc-data Worker。
+ * 要改公告内容：改 scmc-data 仓库根目录的 announce.json，不用改这个文件。 */
 (function (w, d) {
-  var ANNOUNCEMENT = {
+  var DEFAULT_WORKER = 'https://scmc-data.83166954.workers.dev';
+  var POLL_MS = 60 * 1000;
+  // Worker 拉不到时的兜底（内容与线上 announce.json 一致）
+  var FALLBACK = {
+    active: true,
     title: '开屏公告',
     lead: '礼物兑换码',
     code: 'U/R2JE-WN8G-BB2Z-8YX3',
     tip: '点击兑换码即可复制',
     button: '知道了'
   };
-  if (!ANNOUNCEMENT.code) return;
-  if (d.getElementById('anmMask')) return;
 
-  // 同一标签页只弹一次；关掉标签页重开再弹
-  var SEEN = 'scmc.announce.seen.' + ANNOUNCEMENT.code;
-  try { if (w.sessionStorage && w.sessionStorage.getItem(SEEN)) return; } catch (e) {}
+  function workerBase() {
+    var v = '';
+    try { v = w.localStorage.getItem('scmc.acct.worker') || ''; } catch (e) {}
+    return String(v || DEFAULT_WORKER).replace(/\/+$/, '');
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 
   var CSS = [
     '#anmMask{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;',
@@ -38,44 +45,102 @@
     'color:#fff;background:linear-gradient(135deg,#5b7cff,#8a5bff);letter-spacing:.1em}',
   ].join('');
 
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  var cssInjected = false, cur = null, curSig = '';
+  function injectCss() {
+    if (cssInjected || d.getElementById('anmStyle')) return;
+    var st = d.createElement('style'); st.id = 'anmStyle'; st.textContent = CSS; d.head.appendChild(st);
+    cssInjected = true;
+  }
 
-  var st = d.createElement('style'); st.id = 'anmStyle'; st.textContent = CSS; d.head.appendChild(st);
+  function seenKey(code) { return 'scmc.announce.seen.' + code; }
+  function isSeen(code) { try { return !!w.sessionStorage.getItem(seenKey(code)); } catch (e) { return false; } }
+  function markSeen(code) { try { w.sessionStorage.setItem(seenKey(code), '1'); } catch (e) {} }
 
-  var mask = d.createElement('div'); mask.id = 'anmMask'; mask.setAttribute('role', 'dialog'); mask.setAttribute('aria-modal', 'true');
-  mask.innerHTML =
-    '<div id="anmBox">' +
-      '<span class="anm-kicker">SCMC · NOTICE</span>' +
-      '<h3>' + esc(ANNOUNCEMENT.title) + '</h3>' +
-      '<p class="anm-lead">' + esc(ANNOUNCEMENT.lead) + '</p>' +
-      '<code id="anmCode" title="点击复制">' + esc(ANNOUNCEMENT.code) + '</code>' +
-      '<div id="anmTip">' + esc(ANNOUNCEMENT.tip) + '</div>' +
-      '<button type="button" id="anmOk">' + esc(ANNOUNCEMENT.button) + '</button>' +
-    '</div>';
-  d.body.appendChild(mask);
-
-  var tip = d.getElementById('anmTip');
-  function done() {
-    try { w.sessionStorage.setItem(SEEN, '1'); } catch (e) {}
-    mask.remove();
+  function removeMask() {
+    var m = d.getElementById('anmMask');
+    if (m) m.remove();
     d.removeEventListener('keydown', onKey);
   }
-  function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter') done(); }
-  d.addEventListener('keydown', onKey);
-  d.getElementById('anmOk').addEventListener('click', done);
-  mask.addEventListener('click', function (e) { if (e.target === mask) done(); });
 
-  function copied() { tip.textContent = '已复制 ✓'; tip.className = 'ok'; setTimeout(function () { tip.textContent = ANNOUNCEMENT.tip; tip.className = ''; }, 1600); }
-  d.getElementById('anmCode').addEventListener('click', function () {
-    var code = ANNOUNCEMENT.code;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(copied, function () { fallbackCopy(code); });
-    } else fallbackCopy(code);
-  });
-  function fallbackCopy(code) {
-    try {
-      var ta = d.createElement('textarea'); ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      d.body.appendChild(ta); ta.select(); d.execCommand('copy'); ta.remove(); copied();
-    } catch (e) { tip.textContent = '请手动复制：' + code; }
+  function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter') dismiss(); }
+  function dismiss() {
+    if (cur && cur.code) markSeen(cur.code);
+    removeMask();
   }
+
+  function show(a) {
+    injectCss();
+    var mask = d.getElementById('anmMask');
+    if (!mask) {
+      mask = d.createElement('div'); mask.id = 'anmMask';
+      mask.setAttribute('role', 'dialog'); mask.setAttribute('aria-modal', 'true');
+      mask.innerHTML =
+        '<div id="anmBox">' +
+          '<span class="anm-kicker">SCMC · NOTICE</span>' +
+          '<h3 id="anmTitle"></h3>' +
+          '<p class="anm-lead" id="anmLead"></p>' +
+          '<code id="anmCode" title="点击复制"></code>' +
+          '<div id="anmTip"></div>' +
+          '<button type="button" id="anmOk"></button>' +
+        '</div>';
+      d.body.appendChild(mask);
+      mask.addEventListener('click', function (e) { if (e.target === mask) dismiss(); });
+      d.getElementById('anmOk').addEventListener('click', dismiss);
+      d.getElementById('anmCode').addEventListener('click', function () {
+        var code = (cur && cur.code) || '';
+        if (!code) return;
+        var tip = d.getElementById('anmTip');
+        function copied() { if (!tip) return; tip.textContent = '已复制 ✓'; tip.className = 'ok'; setTimeout(function () { if (tip) { tip.textContent = (cur && cur.tip) || ''; tip.className = ''; } }, 1600); }
+        function fallback() {
+          try {
+            var ta = d.createElement('textarea'); ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            d.body.appendChild(ta); ta.select(); d.execCommand('copy'); ta.remove(); copied();
+          } catch (err) { if (tip) tip.textContent = '请手动复制：' + code; }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(copied, fallback);
+        else fallback();
+      });
+      d.addEventListener('keydown', onKey);
+    }
+    d.getElementById('anmTitle').textContent = a.title || '开屏公告';
+    d.getElementById('anmLead').textContent = a.lead || '';
+    d.getElementById('anmCode').textContent = a.code || '';
+    d.getElementById('anmTip').textContent = a.tip || '';
+    d.getElementById('anmTip').className = '';
+    d.getElementById('anmOk').textContent = a.button || '知道了';
+  }
+
+  function sigOf(a) {
+    return JSON.stringify([a.active !== false, a.title || '', a.lead || '', a.code || '', a.tip || '', a.button || '']);
+  }
+
+  function apply(a) {
+    if (!a || typeof a !== 'object') return;
+    var sig = sigOf(a);
+    var changed = sig !== curSig;
+    cur = a; curSig = sig;
+    if (a.active === false || !a.code) { removeMask(); return; }
+    if (!changed && d.getElementById('anmMask')) return;   // 没变且已经弹着，不重绘
+    if (isSeen(a.code)) return;                            // 这个码在这次会话里已关掉，不再弹
+    show(a);
+  }
+
+  var inFlight = false;
+  function poll() {
+    if (inFlight || typeof w.fetch !== 'function') return;
+    inFlight = true;
+    var url = workerBase() + '/announce?t=' + Date.now();
+    w.fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || j.ok === false) throw new Error((j && j.error) || 'bad announce');
+      apply(j);
+    }).catch(function () {
+      if (!cur) apply(FALLBACK);     // 第一次拉不到就用兜底内容，之后继续每 60 秒重试
+    }).finally(function () { inFlight = false; });
+  }
+
+  function start() { poll(); setInterval(poll, POLL_MS); }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })(window, document);

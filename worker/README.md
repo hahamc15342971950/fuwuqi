@@ -37,3 +37,9 @@
 - Worker 在覆盖已有账号文件前会校验 `salt` 与 `hash` 是否与原文件一致，不一致返回 403，避免任意覆盖别人的存档。
 - 只接受来自白名单 Origin（站点域名 / 本机 8088）的请求；`OPTIONS` 预检自动放行。
 - 接口只有 `GET /health` 与 `POST /save`，没有读取接口（读取继续走公开页面）。
+
+## 开屏公告接口
+
+- `GET /announce`：读取 scmc-data 仓库根目录 `announce.json` 并返回（带 CORS，`Cache-Control: no-store`）。
+- 站点 `assets/announce.js` 打开时拉一次、之后每 60 秒拉一次；`active: false` 则不显示。
+- 改公告只改 scmc-data 的 `announce.json`，commit 后最多 1 分钟生效。
