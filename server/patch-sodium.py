@@ -13,8 +13,9 @@ for it in z.infolist():
     data = z.read(it.filename)
     if it.filename == 'META-INF/neoforge.mods.toml':
         t = data.decode('utf-8')
-        if '[[mods]]\nmodId = "sodium"' in t and '\nside = "CLIENT"' not in t:
-            t = t.replace('[[mods]]\nmodId = "sodium"', '[[mods]]\nmodId = "sodium"\nside = "CLIENT"', 1)
+        head = '[[mods]]\nmodId = "sodium"'
+        if head in t and not t.startswith(head + '\nside = "CLIENT"') and (head + '\nside = "CLIENT"') not in t:
+            t = t.replace(head, head + '\nside = "CLIENT"', 1)
         data = t.encode('utf-8')
     o.writestr(it, data)
 o.close()

@@ -11,7 +11,7 @@ set -euo pipefail
 
 MC_DIR="${MC_DIR:-$HOME/mc-neoforge}"
 MC_VER="1.21.1"
-NF_VER="21.1.250"
+NF_VER="21.1.262"
 INSTALLER_URL="https://maven.neoforged.net/releases/net/neoforged/neoforge/${NF_VER}/neoforge-${NF_VER}-installer.jar"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -119,7 +119,7 @@ exec java -Xms1G -Xmx3G \
   -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M \
   -XX:G1ReservePercent=20 -XX:InitiatingHeapOccupancyPercent=15 \
   -Dfile.encoding=UTF-8 \
-  @libraries/net/neoforged/neoforge/21.1.250/unix_args.txt nogui
+  @libraries/net/neoforged/neoforge/21.1.262/unix_args.txt nogui
 EOF
 chmod +x start.sh
 
