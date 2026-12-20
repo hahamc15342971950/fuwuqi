@@ -7,10 +7,12 @@
 <title>中国人能飞</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" />
 <style>
+@font-face{font-family:"LcdD";src:url("../assets/LcdD.ttf") format("truetype");font-display:swap}
+
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #0d2b3e; }
   body {
-    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-family:"LcdD","Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     user-select: none; touch-action: none;
   }
   #game { position: fixed; inset: 0; display: block; }
@@ -25,7 +27,7 @@
   .overlay.hide { display: none; }
 
   .title {
-    font-family: "Noto Serif SC", "PingFang SC", serif;
+    font-family:"LcdD","Noto Serif SC", "PingFang SC", serif;
     font-weight: 900; font-size: clamp(40px, 12vw, 96px); letter-spacing: 0.05em;
     line-height: 1.12;
     background: linear-gradient(180deg, #fff9d8 0%, #ffdc72 42%, #e79f22 100%);
@@ -54,11 +56,11 @@
     box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(180,30,25,0.18);
     border: 2px solid #c8322a;
   }
-  .panel h2 { font-family: "Noto Serif SC", serif; font-size: 26px; color: #a51d17; letter-spacing: 0.08em; }
+  .panel h2 { font-family:"LcdD","Noto Serif SC", serif; font-size: 26px; color: #a51d17; letter-spacing: 0.08em; }
   .scores { display: flex; justify-content: center; gap: 36px; margin: 16px 0 20px; }
   .scores .item { display: flex; flex-direction: column; gap: 2px; }
   .scores .k { font-size: 12px; color: #9a6a3a; letter-spacing: 0.2em; }
-  .scores .v { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 34px; color: #b81d16; line-height: 1.1; }
+  .scores .v { font-family:"LcdD","Noto Serif SC", serif; font-weight: 900; font-size: 34px; color: #b81d16; line-height: 1.1; }
   .panel .btn { width: 100%; padding: 13px 0; font-size: 17px; }
 
   #soundBtn {
@@ -581,7 +583,7 @@ function drawHUD() {
   if (state === 'play' && score === 0 && time < 6) {
     ctx.globalAlpha = Math.max(0, 1 - score * 0.6) * (time < 4 ? 1 : Math.max(0, (6 - time) / 2));
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = `700 ${15 * s}px "Noto Sans SC", "PingFang SC", sans-serif`;
+    ctx.font = `700 ${15 * s}px "LcdD","Noto Sans SC", "PingFang SC", sans-serif`;
     ctx.fillStyle = '#FFF1C8';
     ctx.fillText('点击屏幕拍翅膀', W / 2, H * 0.14);
     ctx.globalAlpha = 1;
@@ -594,16 +596,16 @@ function drawHUD() {
   roundRect(px, py, pw, ph, 14 * s); ctx.stroke();
 
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `900 ${34 * s}px "Noto Serif SC", "PingFang SC", serif`;
+  ctx.font = `900 ${34 * s}px "LcdD","Noto Serif SC", "PingFang SC", serif`;
   ctx.fillStyle = '#FFE9A8';
   ctx.fillText(String(score), px + pw / 2, py + ph * 0.42);
 
-  ctx.font = `500 ${11 * s}px "Noto Sans SC", "PingFang SC", sans-serif`;
+  ctx.font = `500 ${11 * s}px "LcdD","Noto Sans SC", "PingFang SC", sans-serif`;
   ctx.fillStyle = 'rgba(255,240,205,0.8)';
   ctx.fillText('里 程', px + pw / 2, py + ph * 0.82);
 
   ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  ctx.font = `500 ${12 * s}px "Noto Sans SC", sans-serif`;
+  ctx.font = `500 ${12 * s}px "LcdD","Noto Sans SC", sans-serif`;
   ctx.fillStyle = 'rgba(255,240,205,0.9)';
   ctx.fillText(`最佳 ${best}`, px + 4 * s, py + ph + 8 * s);
 
@@ -612,7 +614,7 @@ function drawHUD() {
     const a = t < 0.15 ? t / 0.15 : (t > 0.75 ? (1 - t) / 0.25 : 1);
     ctx.globalAlpha = Math.max(0, a);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = `900 ${28 * s}px "Noto Serif SC", "PingFang SC", serif`;
+    ctx.font = `900 ${28 * s}px "LcdD","Noto Serif SC", "PingFang SC", serif`;
     const ty = H * 0.24 - t * 14 * s;
     ctx.fillStyle = 'rgba(80,8,6,0.6)';
     ctx.fillText(msToast.text, W / 2 + 2 * s, ty + 3 * s);

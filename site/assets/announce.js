@@ -26,7 +26,7 @@
   var CSS = [
     '#anmMask{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;',
     'background:rgba(4,6,14,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);',
-    'font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;animation:anmIn .25s ease both}',
+    'font-family:"LcdD",-apple-system,"PingFang SC","Noto Sans SC",sans-serif;animation:anmIn .25s ease both}',
     '@keyframes anmIn{from{opacity:0}to{opacity:1}}',
     '#anmBox{width:min(420px,92vw);box-sizing:border-box;padding:26px 22px 20px;border-radius:20px;text-align:center;',
     'color:#eef2ff;background:linear-gradient(160deg,#151a33,#0d1024);border:1px solid rgba(140,160,255,.38);',
@@ -36,7 +36,7 @@
     '#anmBox h3{margin:0 0 14px;font-size:20px;font-weight:800;letter-spacing:.06em;color:#fff}',
     '#anmBox .anm-lead{font-size:13px;color:#9aa4c8;margin:0 0 10px}',
     '#anmCode{display:block;width:100%;box-sizing:border-box;padding:14px 10px;border-radius:12px;border:1px dashed rgba(140,160,255,.55);',
-    'background:#0b0f1e;color:#c9d4ff;font:700 18px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;',
+    'background:#0b0f1e;color:#c9d4ff;font:700 18px/1.3 "LcdD",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;',
     'word-break:break-all;cursor:pointer;user-select:all}',
     '#anmCode:active{transform:scale(.99)}',
     '#anmTip{font-size:12px;color:#7c86a8;margin:8px 0 16px;min-height:16px}',

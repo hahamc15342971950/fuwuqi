@@ -10,7 +10,7 @@
 
   var CSS = [
     '#gaChip{position:fixed;left:12px;top:12px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;',
-    'font:500 12px/1 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;letter-spacing:.03em;cursor:pointer;user-select:none;',
+    'font:500 12px/1 "LcdD",-apple-system,"PingFang SC","Noto Sans SC",sans-serif;letter-spacing:.03em;cursor:pointer;user-select:none;',
     'color:#eef2ff;background:rgba(16,18,32,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);',
     'box-shadow:0 4px 16px rgba(0,0,0,.35);max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '#gaChip i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);flex:none}',
@@ -19,7 +19,7 @@
     '#gaMask.open{display:flex}',
     '#gaPanel{width:min(360px,94vw);max-height:88vh;overflow:auto;box-sizing:border-box;border-radius:16px;padding:18px 18px 16px;',
     'background:#12162a;color:#e9edff;border:1px solid rgba(140,160,255,.35);box-shadow:0 18px 60px rgba(0,0,0,.55);',
-    'font:14px/1.5 -apple-system,"PingFang SC","Noto Sans SC",sans-serif}',
+    'font:14px/1.5 "LcdD",-apple-system,"PingFang SC","Noto Sans SC",sans-serif}',
     '#gaPanel h3{margin:0 0 4px;font-size:16px;font-weight:700;letter-spacing:.02em;color:#fff}',
     '#gaPanel p.ga-sub{margin:0 0 12px;font-size:12px;color:#9aa4c8}',
     '#gaPanel label{display:block;font-size:12px;color:#9aa4c8;margin:10px 0 4px}',
@@ -37,7 +37,7 @@
     '#gaClose{float:right;border:0;background:none;color:#9aa4c8;font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}',
     '#gaLink{display:block;margin-top:12px;font-size:12px;color:#8ea2ff;text-decoration:none;text-align:center}',
     '#gaToast{position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:100001;padding:8px 16px;border-radius:999px;',
-    'background:rgba(16,18,32,.92);color:#eef2ff;border:1px solid rgba(140,160,255,.4);font:13px -apple-system,"PingFang SC",sans-serif;',
+    'background:rgba(16,18,32,.92);color:#eef2ff;border:1px solid rgba(140,160,255,.4);font:13px "LcdD",-apple-system,"PingFang SC",sans-serif;',
     'opacity:0;transition:opacity .25s;pointer-events:none}',
     '#gaToast.show{opacity:1}',
   ].join('');
