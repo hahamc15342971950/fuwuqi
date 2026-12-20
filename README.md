@@ -63,7 +63,7 @@ fuwuqi/
 │   ├── mcjs/  shawarma/  qwop/  jipai/  fei/
 │   └── _headers                Cloudflare 缓存头
 ├── server/                     NeoForge 服务端（1.21.1）
-│   ├── mods/                   76 个模组
+│   ├── mods/                   77 个模组
 │   ├── kubejs/                 创造水晶合成链
 │   ├── install-neoforge-server.sh
 │   ├── patch-sodium.py         Sodium 服务端化补丁
@@ -83,7 +83,7 @@ fuwuqi/
 
 ## Minecraft 服务端（NeoForge 1.21.1）
 
-加载器 **NeoForge 21.1.250**，MC **1.21.1**，**76 个模组** + KubeJS 脚本。
+加载器 **NeoForge 21.1.250**，MC **1.21.1**，**77 个模组** + KubeJS 脚本。
 
 ```bash
 cd server
@@ -109,7 +109,7 @@ cd ~/mc-neoforge && ./start.sh
 | `immersive_aircraft-1.7.0` | 新增 | 整合包新增，服务端同步 |
 | `aeronautics_flashback` / `smsn` | 删除 | 按要求客户端与服务端都不保留 |
 
-**客户端与服务端的差别**：客户端整合包 77 个模组（含 `iris`、`sodium-extra`、`simurail` 三个纯客户端模组）；服务端 76 个，少了这三个、多了 `immersive_portals` 及其 Sable bridge。服务端有两份处理版——`sodium` 摘掉了窗口预检查服务文件，`vista` 去掉了与 Sable 冲突的 mixin；其余玩法与注册表一致。
+**客户端与服务端的差别**：客户端整合包 77 个模组，其中 `iris`、`sodium-extra` 两个纯客户端模组没装到服务端；服务端 77 个模组（含 `simurail` 等内容模组），另多了 `immersive_portals` 及其 Sable bridge。服务端有两份处理版——`sodium` 摘掉了窗口预检查服务文件，`vista` 去掉了与 Sable 冲突的 mixin；其余玩法与注册表一致。
 
 KubeJS 内容：9 个紫颂果 → 创造水晶，9 个 N 重 → N+1 重（N=1…8），9 个八重 → 创造马达。
 

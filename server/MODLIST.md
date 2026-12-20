@@ -6,7 +6,7 @@
 
 ```
 server/
-├── mods/                      76 个模组（已按服务端情况整理）
+├── mods/                      77 个模组（已按服务端情况整理）
 ├── kubejs/                    创造水晶合成链
 └── install-neoforge-server.sh 一键部署
 ```
@@ -22,6 +22,7 @@ server/
 | `dragonlib-3.1.0-beta.2` | **新增** | Create Railways Navigator 的必需前置；自带 `forgeconfigapiport` |
 | `dragonforged-0.2.0` | **新增** | 整合包更新到 0.2.0，重复的 `dragonforged-0.1.0` 已移除 |
 | `immersive_aircraft-1.7.0` | **新增** | 整合包新增，服务端同步 |
+| `simurail-0.1.6` | **新增** | 内容模组，补进服务端与客户端保持一致 |
 | `aeronautics_flashback` / `smsn` | 删除 | 按要求客户端与服务端都不保留，整合包里对应的 `.disabled` 也已清掉 |
 | `cc-tweaked-*1.122.0.jar.disabled` | 未包含 | 本身就是禁用状态，保留 1.120.2 |
 
@@ -47,4 +48,4 @@ server/
 
 ## 客户端要装吗
 
-要。玩家的客户端直接下载 Release 里的 `1.21.1-NeoForge.zip`（77 个模组 + 同一份 `kubejs`）即可；服务端 76 个模组，比客户端少 `iris`、`sodium-extra`、`simurail` 三个纯客户端模组，多 `immersive_portals` 和它的 Sable bridge，其余一致。
+要。玩家的客户端直接下载 Release 里的 `1.21.1-NeoForge.zip`（77 个模组 + 同一份 `kubejs`）即可；服务端 77 个模组，内容模组与客户端一致，只比客户端少 `iris`、`sodium-extra` 两个纯客户端模组，多 `immersive_portals` 和它的 Sable bridge。
