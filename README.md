@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | `/` | 主页 | 服务状态卡片 + 全部入口 |
 | `/scratch/` | Scratch 创作台 | 自托管 TurboWarp，支持 3D / Box2D 扩展 |
-| [整合包](https://github.com/hahamc15342971950/fuwuqi/releases/tag/modpack-1.21.1) | 1.21.1 NeoForge 客户端整合包 | 79 个模组，自带 HMCL 3.17.3，与服务端同一套；`208 MB`，从 Release 直链下载 |
+| [整合包](https://github.com/hahamc15342971950/fuwuqi/releases/tag/modpack-1.21.1) | 1.21.1 NeoForge 客户端整合包 | 77 个模组，自带 HMCL 3.17.3，与服务端同一套；`210 MB`，从 Release 直链下载 |
 | `/mcjs/` | MCJS 离线版 | 浏览器里跑 Minecraft，R2 WASM-GC 单文件构建。**版权归 Enchantment-Niko，由 MCJS-R2 离线下载器生成，官网 https://mcjs-r2.pages.dev/**，本仓库只做转发托管，未改动其内容 |
 | `/shawarma/` | 沙威玛小店 | 经营类网页小游戏 |
 | `/qwop/` | QWOP 走路 | Q/W 大腿、O/P 小腿 |
@@ -63,7 +63,7 @@ fuwuqi/
 │   ├── mcjs/  shawarma/  qwop/  jipai/  fei/
 │   └── _headers                Cloudflare 缓存头
 ├── server/                     NeoForge 服务端（1.21.1）
-│   ├── mods/                   74 个模组
+│   ├── mods/                   76 个模组
 │   ├── kubejs/                 创造水晶合成链
 │   ├── install-neoforge-server.sh
 │   ├── patch-sodium.py         Sodium 服务端化补丁
@@ -83,7 +83,7 @@ fuwuqi/
 
 ## Minecraft 服务端（NeoForge 1.21.1）
 
-加载器 **NeoForge 21.1.250**，MC **1.21.1**，**74 个模组** + KubeJS 脚本。
+加载器 **NeoForge 21.1.250**，MC **1.21.1**，**76 个模组** + KubeJS 脚本。
 
 ```bash
 cd server
@@ -105,10 +105,11 @@ cd ~/mc-neoforge && ./start.sh
 | `create_ltab-4.1.0` | 删除 | 与 4.1.1 同 modId 重复 |
 | `createrailwaysnavigator` | 保留，已补前置 | 原来缺 DragonLib 会崩，现已补 `dragonlib-3.1.0-beta.2` |
 | `dragonlib-3.1.0-beta.2` | 新增 | Create Railways Navigator 的必需前置 |
-| `aeronautics_flashback` | 保留，服务端版 | Flashback 本体只有 Fabric 版，NeoForge 侧要靠 Sinytra Connector；服务端这份把 `flashback` 依赖降为 optional，插件加载但录屏功能休眠 |
-| `smsn-1.4.5` | 保留 | 拦住模组联网检查，国内网络下避免卡启动 |
+| `dragonforged-0.2.0` | 新增 | 整合包更新到 0.2.0，重复的 0.1.0 已移除 |
+| `immersive_aircraft-1.7.0` | 新增 | 整合包新增，服务端同步 |
+| `aeronautics_flashback` / `smsn` | 删除 | 按要求客户端与服务端都不保留 |
 
-**客户端与服务端的差别**：客户端用整合包里的原版 jar；服务端有两份处理版——`sodium` 摘掉了窗口预检查服务文件，`aeronautics_flashback` 把 `flashback` 依赖降为 optional。除这两处外玩法与注册表完全一致。
+**客户端与服务端的差别**：客户端整合包 77 个模组（含 `iris`、`sodium-extra`、`simurail` 三个纯客户端模组）；服务端 76 个，少了这三个、多了 `immersive_portals` 及其 Sable bridge。服务端有两份处理版——`sodium` 摘掉了窗口预检查服务文件，`vista` 去掉了与 Sable 冲突的 mixin；其余玩法与注册表一致。
 
 KubeJS 内容：9 个紫颂果 → 创造水晶，9 个 N 重 → N+1 重（N=1…8），9 个八重 → 创造马达。
 

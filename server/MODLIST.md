@@ -6,7 +6,7 @@
 
 ```
 server/
-├── mods/                      77 个模组（已按服务端情况整理）
+├── mods/                      76 个模组（已按服务端情况整理）
 ├── kubejs/                    创造水晶合成链
 └── install-neoforge-server.sh 一键部署
 ```
@@ -20,7 +20,9 @@ server/
 | `vista-1.21.1-5.5.6` | 打补丁保留 | 与 Sable 的 `TrackedEntityMixin` 抢同一个注入点，服务端 `Done` 后 1 秒 FATAL 关服。只移除它自己的 `ChunkMapTrackedEntityMixin` 一条，方块与其余功能照常 |
 | `createrailwaysnavigator-0.10.1-beta` | **保留**（已补前置） | 原来缺 DragonLib 会直接崩，现已补 `dragonlib-3.1.0-beta.2`，服务端正常加载并注册 S2C 网络包 |
 | `dragonlib-3.1.0-beta.2` | **新增** | Create Railways Navigator 的必需前置；自带 `forgeconfigapiport` |
-| `aeronautics_flashback-1.0.2` | **保留**（服务端版） | Flashback 本体只有 Fabric 版，NeoForge 侧要靠 Sinytra Connector，服务端不装。这份把 `flashback` 依赖降为 optional，插件加载但录屏功能休眠；客户端用原版 jar 照常工作 |
+| `dragonforged-0.2.0` | **新增** | 整合包更新到 0.2.0，重复的 `dragonforged-0.1.0` 已移除 |
+| `immersive_aircraft-1.7.0` | **新增** | 整合包新增，服务端同步 |
+| `aeronautics_flashback` / `smsn` | 删除 | 按要求客户端与服务端都不保留，整合包里对应的 `.disabled` 也已清掉 |
 | `cc-tweaked-*1.122.0.jar.disabled` | 未包含 | 本身就是禁用状态，保留 1.120.2 |
 
 其余依赖（flywheel、ponder、simulated、aeronautics、sablecompanion、create_factory_abstractions）都已在对应模组的 `META-INF/jarjar/` 里内置，无需单独放。
@@ -29,7 +31,7 @@ server/
 
 **Sodium 也在服里。** 它没了会连带 Create、Create Submarine、Sable 的渲染接口声明落空，所以不是"能删就删"的东西。服务端只需要摘掉它的窗口预检查这一步，`mods/` 里这份就是处理过的；客户端继续用整合包里的原版 jar 即可，两边互不影响。
 
-`smsn`（Save My Shit Network）也在服务端保留，它拦住模组的联网检查，避免国内网络下启动卡住或被网络问题拖崩。
+`smsn` 与 `aeronautics_flashback` 已按要求从客户端和服务端移除。
 
 ## KubeJS 内容
 
@@ -45,4 +47,4 @@ server/
 
 ## 客户端要装吗
 
-要。玩家的客户端也得有这 73 个模组和同一份 `kubejs`，否则会因注册表不一致被踢。最省事的做法是直接把你原来的 `1.21.1-NeoForge` 整合包发给朋友，服务端只改这三处（见上表）。
+要。玩家的客户端直接下载 Release 里的 `1.21.1-NeoForge.zip`（77 个模组 + 同一份 `kubejs`）即可；服务端 76 个模组，比客户端少 `iris`、`sodium-extra`、`simurail` 三个纯客户端模组，多 `immersive_portals` 和它的 Sable bridge，其余一致。
