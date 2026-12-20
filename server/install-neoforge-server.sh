@@ -74,7 +74,7 @@ PY
   rm -f installer.jar installer.jar.log
 fi
 
-# 2. 放入模组与 KubeJS
+# 2. 放入模组
 log "复制模组（$(ls "$SCRIPT_DIR/mods" | wc -l) 个）"
 mkdir -p mods
 cp -f "$SCRIPT_DIR/mods/"*.jar mods/ 2>/dev/null || true
@@ -83,10 +83,6 @@ cp -f "$SCRIPT_DIR/mods/"*.jar mods/ 2>/dev/null || true
 #   python3 "$SCRIPT_DIR/patch-sodium.py" mods/sodium-neoforge-*.jar mods/sodium-server.jar && \
 #   mv -f mods/sodium-server.jar mods/sodium-neoforge-服务端.jar
 # 说明见 MODLIST.md：只删窗口预检查，其余原样。
-
-log "复制 KubeJS 脚本"
-rm -rf kubejs
-cp -r "$SCRIPT_DIR/kubejs" kubejs
 
 # 3. 首次运行必需文件
 [ -f eula.txt ] || cat > eula.txt <<'EOF'
@@ -129,9 +125,8 @@ cat <<EOF
  NeoForge 服务端就绪：$MC_DIR
  启动：cd "$MC_DIR" && ./start.sh
  模组：$(ls mods | wc -l) 个
- KubeJS：kubejs/server_scripts/creative_crystal_recipes.js
 ------------------------------------------------------------
- 首次启动要生成世界，77 模组大概要 2-5 分钟，看到 "Done" 才算成功。
+ 首次启动要生成世界，84 模组大概要 2-5 分钟，看到 "Done" 才算成功。
  内存不足就把 start.sh 里的 -Xmx3G 调小，但低于 2G 大概率起不来。
 ============================================================
 EOF

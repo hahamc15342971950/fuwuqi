@@ -2,7 +2,7 @@
 
 一台机器跑齐四件事：**Git 代码托管**、**Minecraft NeoForge 服务端**、**Scratch 创作台**、**个人主页**，外加一个网页小游戏合集和一个实时状态接口。
 
-网页部分托管在 GitHub Pages，push 即自动发布，零成本；需要常驻的 Minecraft 和私有 Git 放在自己的机器上。署名 **hahamc（lsy）**。
+网页部分托管在 GitHub Pages，push 即自动发布，零成本；需要常驻的 Minecraft 和私有 Git 放在自己的机器上。本项目页面、脚本与文档由**豆包（AI）**编写，署名 **hahamc（lsy）**。
 
 ## 现在有什么
 
@@ -63,8 +63,7 @@ fuwuqi/
 │   ├── mcjs/  shawarma/  qwop/  jipai/  fei/
 │   └── _headers                Cloudflare 缓存头
 ├── server/                     NeoForge 服务端（1.21.1）
-│   ├── mods/                   86 个模组
-│   ├── kubejs/                 创造水晶合成链
+│   ├── mods/                   84 个模组
 │   ├── install-neoforge-server.sh
 │   ├── patch-sodium.py         Sodium 服务端化补丁
 │   └── MODLIST.md              模组处理记录
@@ -83,7 +82,7 @@ fuwuqi/
 
 ## Minecraft 服务端（NeoForge 1.21.1）
 
-加载器 **NeoForge 21.1.262**，MC **1.21.1**，**86 个模组** + KubeJS 脚本。
+加载器 **NeoForge 21.1.262**，MC **1.21.1**，**84 个模组**（不装 KubeJS，创造水晶相关内容由 Dragonforged 模组实现）。
 
 ```bash
 cd server
@@ -91,7 +90,7 @@ bash install-neoforge-server.sh        # 默认装到 ~/mc-neoforge
 cd ~/mc-neoforge && ./start.sh
 ```
 
-脚本会下载 NeoForge 安装器、装服务端依赖、放入模组和 `kubejs`、生成 `eula.txt` 与 `server.properties`。
+脚本会下载 NeoForge 安装器、装服务端依赖、放入模组、生成 `eula.txt` 与 `server.properties`。
 
 ### 模组处理
 
@@ -105,15 +104,16 @@ cd ~/mc-neoforge && ./start.sh
 | `create_ltab-4.1.0` | 删除 | 与 4.1.1 同 modId 重复 |
 | `createrailwaysnavigator` | 保留，已补前置 | 原来缺 DragonLib 会崩，现已补 `dragonlib-3.1.0-beta.2` |
 | `dragonlib-3.1.0-beta.2` | 新增 | Create Railways Navigator 的必需前置 |
-| `dragonforged-0.2.0` | 新增 | 整合包更新到 0.2.0，重复的 0.1.0 已移除 |
+| `dragonforged-0.3.1` | 更新 | 由 0.2.0 升级到 0.3.1，创造水晶内容改由该模组实现 |
 | `immersive_aircraft-1.7.0` | 新增 | 整合包新增，服务端同步 |
 | `aeronautics_flashback` / `smsn` | 删除 | 按要求客户端与服务端都不保留 |
 | `VanillaBackport` / `Platform` / `WebDisplays` / `MCEF` / `Create Auto Track` / `TinyCreate`·`Tiny Gates`·`Tiny Pipes`·`Tiny Redstone` | 新增 | 整合包本次更新加入的内容模组，服务端同步 |
 | `irisveil` / `xaerominimap` / `xaeroworldmap` | 仅客户端 | 纯客户端表现类模组，未装到服务端 |
+| `kubejs-neoforge` / `kubejs-create` | 仅客户端 | 服务端不用 KubeJS，创造水晶相关内容已由 `dragonforged` 模组实现 |
 
-**客户端与服务端的差别**：客户端整合包 89 个模组，其中 `iris`、`sodium-extra`、`irisveil`、`xaerominimap`、`xaeroworldmap` 五个纯客户端模组没装到服务端；服务端 86 个模组（含 `simurail` 等内容模组），另多了 `immersive_portals` 及其 Sable bridge。服务端有两份处理版——`sodium` 摘掉了窗口预检查服务文件，`vista` 去掉了与 Sable 冲突的 mixin；其余玩法与注册表一致。
+**客户端与服务端的差别**：客户端整合包 89 个模组，其中 `iris`、`sodium-extra`、`irisveil`、`xaerominimap`、`xaeroworldmap` 五个纯客户端模组和 `kubejs-neoforge`、`kubejs-create` 两个 KubeJS 模组没装到服务端；服务端 84 个模组，另多了 `immersive_portals` 及其 Sable bridge。服务端有两份处理版——`sodium` 摘掉了窗口预检查服务文件，`vista` 去掉了与 Sable 冲突的 mixin；其余玩法与注册表一致。
 
-KubeJS 内容：9 个紫颂果 → 创造水晶，9 个 N 重 → N+1 重（N=1…8），9 个八重 → 创造马达。
+创造水晶相关内容（创造水晶与 1～8 重、合成链）已由 `dragonforged` 模组实现，服务端不再使用 KubeJS 脚本。
 
 ## 自建部署与运维
 
