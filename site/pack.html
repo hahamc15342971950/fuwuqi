@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SCMC · 整合包下载</title>
-<meta name="description" content="SCMC 1.21.1 NeoForge 整合包下载：稳定版与测试版分开提供，按需选择。">
+<meta name="description" content="SCMC 1.21.1 NeoForge 整合包下载：当前稳定版，旧版测试版留作回滚。">
 <style>
 @font-face{font-family:"LcdD";src:url("assets/LcdD.ttf") format("truetype");font-display:swap}
 :root{
@@ -105,11 +105,11 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
 <div class="wrap">
   <a class="eyebrow" href="./">← 回到入口 · SCMC</a>
   <h1>下载 <span>整合包</span></h1>
-  <p class="sub">1.21.1 NeoForge 客户端整合包，稳定版与测试版分开提供。稳定版经过更长时间验证，推荐日常游玩；测试版包含最新模组，可能不稳定。</p>
+  <p class="sub">1.21.1 NeoForge 客户端整合包。当前推荐稳定版；上一版测试版已移到旧版区，仅留作回滚。</p>
 
   <div class="bar">
     <span class="pill"><i class="dot on"></i>稳定版已发布</span>
-    <span class="pill"><i class="dot" style="background:var(--amber)"></i>测试版可尝鲜</span>
+    <span class="pill"><i class="dot" style="background:var(--amber)"></i>旧版测试版可回滚</span>
     <span class="pill">今日主题 <b id="t-theme">—</b></span>
   </div>
 
@@ -119,42 +119,30 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
     <a class="card stable" id="pack-stable" href="https://github.com/hahamc15342971950/fuwuqi/releases/download/modpack-stable/1.21.1-NeoForge-stable.zip" target="_blank" rel="noopener">
       <span class="tag">Stable · 稳定版</span>
       <h2>稳定版下载 <span class="badge">推荐</span></h2>
-      <p>久经验证的版本，适合日常游玩和开服使用。自带 HMCL 3.17.3，解压即用；内容模组与服务端保持一致。</p>
+      <p>最新验证通过的稳定版本，包含 VanillaBackport、Xaero 地图、Create: Dragonforged 等完整内容，适合日常游玩和开服使用。自带 HMCL 3.17.3，解压即用。</p>
       <div class="meta">
         <span>版本 <b>稳定版</b></span>
-        <span>模组 <b>77 个</b></span>
-        <span>体积 <b>210 MB</b></span>
+        <span>模组 <b>89 个</b></span>
+        <span>体积 <b>351 MB</b></span>
         <span>内含 <b>Dragonforged 0.3.1</b></span>
       </div>
       <span class="go">下载稳定版 →</span>
     </a>
 
-    <!-- 测试版：最新测试通道，下载地址固定 modpack-beta -->
-    <a class="card beta" id="pack-beta" href="https://github.com/hahamc15342971950/fuwuqi/releases/download/modpack-beta/1.21.1-NeoForge-beta.zip" target="_blank" rel="noopener">
-      <span class="tag">Beta · 测试版</span>
-      <h2>测试版下载 <span class="badge">最新内容</span></h2>
-      <p>尝鲜通道：在稳定版基础上加入 VanillaBackport、WebDisplays + MCEF、Tiny 系列、Xaero 地图等新模组，可能不稳定。</p>
-      <div class="meta">
-        <span>版本 <b>测试版</b></span>
-        <span>模组 <b>89 个</b></span>
-        <span>体积 <b>353 MB</b></span>
-        <span>内含 <b>Dragonforged 0.3.1</b></span>
-      </div>
-      <span class="go">下载测试版 →</span>
-    </a>
   </div>
 
-  <!-- 旧版区：当测试版之后直接发布新稳定版时，把被取代的测试版入口挪到这里，标签改成「旧版」并去掉 hidden -->
-  <div id="pack-old-wrap" hidden>
+  <!-- 旧版区：测试版之后直接发布稳定版，被取代的测试版挪到这里并改叫「旧版」 -->
+  <div id="pack-old-wrap">
     <div class="sec">旧版</div>
     <div class="grid">
-      <a class="card old" id="pack-old" href="#">
+      <a class="card old" id="pack-old" href="https://github.com/hahamc15342971950/fuwuqi/releases/download/modpack-beta/1.21.1-NeoForge-beta.zip" target="_blank" rel="noopener">
         <span class="tag">Old · 旧版</span>
         <h2>旧版测试版下载</h2>
-        <p>已被新的稳定版取代的测试版，仅留作回滚使用。</p>
+        <p>已被新稳定版取代的上一版测试版（89 个模组），仅留作回滚使用，日常游玩请下载上面的稳定版。</p>
         <div class="meta">
-          <span>模组 <b>—</b></span>
-          <span>体积 <b>—</b></span>
+          <span>模组 <b>89 个</b></span>
+          <span>体积 <b>353 MB</b></span>
+          <span>内含 <b>Dragonforged 0.3.1</b></span>
         </div>
         <span class="go">下载旧版 →</span>
       </a>
@@ -162,7 +150,7 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
   </div>
 
   <div class="note">
-    <b>该选哪个？</b> 只想稳定玩、和朋友联机，下载<strong>稳定版</strong>；想体验最新模组、能接受小问题，下载<strong>测试版</strong>。两个版本都自带 HMCL 3.17.3，解压后直接用 HMCL 打开即可。<br>
+    <b>该选哪个？</b> 日常游玩、和朋友联机请下载<strong>稳定版</strong>（89 个模组，351 MB）；旧版测试版只用于回滚。两个包都自带 HMCL 3.17.3，解压后直接用 HMCL 打开即可。<br>
     <b>更新规则：</b>以后每次整合包更新都会标明「测试版」或「稳定版」。如果测试版之后直接发布了稳定版，被取代的测试版会移到上面的<b>旧版</b>区域继续提供下载。
   </div>
 

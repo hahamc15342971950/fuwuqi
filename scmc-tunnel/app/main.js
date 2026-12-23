@@ -32,8 +32,8 @@ function getIdentity() {
 function getSettings() {
   const s = readJson(settingsFile(), {});
   return {
-    host: s.host || '',
-    port: Number(s.port) || 7000,
+    host: s.host || 'scmc-data.83166954.workers.dev',
+    port: (s.port && Number(s.port) !== 7000) ? Number(s.port) : 443,
     localPort: Number(s.localPort) || 25565,
   };
 }
@@ -84,7 +84,7 @@ app.whenReady().then(() => {
   ipcMain.handle('settings:save', (_e, s) => {
     writeJson(settingsFile(), {
       host: String(s.host || '').trim(),
-      port: Number(s.port) || 7000,
+      port: Number(s.port) || 443,
       localPort: Number(s.localPort) || 25565,
     });
     return getSettings();
@@ -99,7 +99,7 @@ app.whenReady().then(() => {
   ipcMain.handle('tunnel:start', () => {
     if (!tunnel) buildTunnel();
     const s = getSettings();
-    if (!s.host) return { ok: false, error: '还没填 serverSCMC 地址' };
+    if (!s.host) return { ok: false, error: '还没填 Worker 地址' };
     if (tunnel.state.status === 'online' || tunnel.state.status === 'connecting') {
       return { ok: true, state: tunnel.snapshot() };
     }

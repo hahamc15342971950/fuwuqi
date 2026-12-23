@@ -1,0 +1,16 @@
+{
+  "name": "scmc-tunnel-bridge",
+  "version": "1.1.0",
+  "private": true,
+  "description": "SCMC 隧道玩家侧 TCP 25665 → Cloudflare Worker WebSocket 入口桥",
+  "main": "bridge.js",
+  "scripts": {
+    "start": "node bridge.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

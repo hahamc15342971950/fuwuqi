@@ -1,8 +1,8 @@
 {
   "name": "scmc-tunnel",
   "productName": "SCMC 隧道",
-  "version": "1.0.0",
-  "description": "把本机 Minecraft 25565 通过 SCMC 中继到公网",
+  "version": "1.1.0",
+  "description": "把本机 Minecraft 25565 通过 Cloudflare Worker 中继到公网",
   "main": "main.js",
   "author": "hahamc（lsy）",
   "license": "GPL-3.0",
@@ -15,14 +15,40 @@
     "appId": "cn.scmc.tunnel",
     "productName": "SCMC隧道",
     "artifactName": "SCMCTunnel-${version}-${os}-${arch}.${ext}",
-    "files": ["main.js", "preload.js", "lib/**", "renderer/**"],
-    "directories": { "output": "dist" },
-    "linux": { "target": ["AppImage", "deb"], "category": "Network", "icon": "build/icon.png" },
-    "win": { "target": ["portable", "nsis"], "icon": "build/icon.ico" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "renderer/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network",
+      "icon": "build/icon.png"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   },
   "devDependencies": {
     "electron": "^33.0.0",
     "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
   }
 }

@@ -90,7 +90,7 @@ a{color:var(--blue);text-decoration:none;cursor:pointer}
     <div class="logo">S</div>
     <div>
       <h1>SCMC 隧道</h1>
-      <p>把本机 Minecraft 25565 加密上传，由 serverSCMC 中继到公网</p>
+      <p>把本机 Minecraft 25565 经 Cloudflare Worker 中继到公网</p>
     </div>
     <div class="spacer"></div>
     <span class="pill"><i class="dot" id="dot"></i><span id="stateText">未连接</span></span>
@@ -102,7 +102,7 @@ a{color:var(--blue);text-decoration:none;cursor:pointer}
       <div class="card">
         <h2>身份证 · 10 位</h2>
         <div class="idkey" id="idKey">··········</div>
-        <p class="idtip">这串数字就是这台机器在 SCMC 上的身份，serverSCMC 用它认你。换电脑或重装前记下来，重新生成等于换了个新身份。</p>
+        <p class="idtip">这串数字就是这台机器在 SCMC 上的身份，Worker 中继用它认你。换电脑或重装前记下来，重新生成等于换了个新身份。</p>
         <div class="row">
           <button class="btn" id="copyKey">复制身份证</button>
           <button class="btn ghost" id="regenKey">重新生成</button>
@@ -111,10 +111,10 @@ a{color:var(--blue);text-decoration:none;cursor:pointer}
 
       <div class="card">
         <h2>连接</h2>
-        <label>serverSCMC 地址</label>
+        <label>SCMC Worker 地址</label>
         <div class="two">
-          <input id="host" placeholder="例如 scmc.example.com" spellcheck="false">
-          <input id="port" placeholder="7000" spellcheck="false">
+          <input id="host" placeholder="scmc-data.83166954.workers.dev" spellcheck="false">
+          <input id="port" placeholder="443" spellcheck="false">
         </div>
         <label>本机 Minecraft 端口</label>
         <input id="localPort" placeholder="25565" spellcheck="false">
@@ -148,7 +148,7 @@ a{color:var(--blue);text-decoration:none;cursor:pointer}
 
   <div class="foot">
     <span>hahamc（lsy） · GPL-3.0</span>
-    <span><a id="siteLink">SCMC 站点</a> · AES-256-CTR 加密隧道</span>
+    <span><a id="siteLink">SCMC 站点</a> · WSS 加密隧道 · Cloudflare Worker</span>
   </div>
 </div>
 
@@ -189,7 +189,7 @@ function render(s) {
   $('entryPort').textContent = s.entryPort ? ':' + s.entryPort : '—';
 
   const host = $('host').value.trim() || '(未填地址)';
-  $('entryAddr').textContent = s.entryPort ? host.replace(/^https?:\/\//, '') + ':' + s.entryPort : '连上后这里给出玩家该填的地址';
+  $('entryAddr').textContent = s.entryAddr || (s.entryPort ? host.replace(/^[a-z]+:\/\//i, '') + ':' + s.entryPort : '连上后这里给出玩家该填的地址');
 
   toggle.textContent = (s.status === 'online' || s.status === 'connecting') ? '停止上传' : '开始上传';
   toggle.disabled = false;
@@ -200,7 +200,7 @@ async function boot() {
   identity = b.identity;
   $('idKey').textContent = identity.key;
   $('host').value = b.settings.host || '';
-  $('port').value = b.settings.port || 7000;
+  $('port').value = b.settings.port || 443;
   $('localPort').value = b.settings.localPort || 25565;
   $('verPill').textContent = 'v' + b.version;
   render(state);
@@ -209,7 +209,7 @@ async function boot() {
 $('copyKey').onclick = async () => { await window.scmc.copy(identity.key); log('身份证已复制'); };
 
 $('regenKey').onclick = async () => {
-  if (!confirm('重新生成会换掉当前身份，serverSCMC 需要重新认你一次。继续？')) return;
+  if (!confirm('重新生成会换掉当前身份，Worker 中继和入口需要重新认你一次。继续？')) return;
   identity = await window.scmc.regenIdentity();
   $('idKey').textContent = identity.key;
   log('已生成新身份证 ' + identity.key);
@@ -218,7 +218,7 @@ $('regenKey').onclick = async () => {
 $('toggle').onclick = async () => {
   const s = {
     host: $('host').value.trim(),
-    port: Number($('port').value) || 7000,
+    port: Number($('port').value) || 443,
     localPort: Number($('localPort').value) || 25565,
   };
   await window.scmc.saveSettings(s);
@@ -234,9 +234,9 @@ $('toggle').onclick = async () => {
 };
 
 $('copyAddr').onclick = async () => {
-  if (!state.entryPort) return;
-  const host = $('host').value.trim().replace(/^https?:\/\//, '');
-  await window.scmc.copy(host + ':' + state.entryPort);
+  if (!state.entryPort && !state.entryAddr) return;
+  const host = $('host').value.trim().replace(/^[a-z]+:\/\//i, '');
+  await window.scmc.copy(state.entryAddr || (host + ':' + state.entryPort));
   log('入口地址已复制');
 };
 

@@ -1,0 +1,7 @@
+{
+  "worker": "wss://scmc-data.83166954.workers.dev",
+  "token": "",
+  "listenHost": "0.0.0.0",
+  "entryPort": 25665,
+  "publicAddress": "你的公网IP或域名:25665"
+}

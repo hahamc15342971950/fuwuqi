@@ -1,0 +1,12 @@
+name = "scmc-data"
+main = "scmc-worker.js"
+compatibility_date = "2026-12-01"
+
+# SCMC 隧道 WebSocket 中继（全局单实例 TunnelRoom）
+[[durable_objects.bindings]]
+name = "TUNNEL"
+class_name = "TunnelRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TunnelRoom"]
