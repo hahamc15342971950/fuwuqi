@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCMC · 整合包下载</title>
+<meta name="description" content="SCMC 1.21.1 NeoForge 整合包下载：稳定版与测试版分开提供，按需选择。">
+<style>
+@font-face{font-family:"LcdD";src:url("assets/LcdD.ttf") format("truetype");font-display:swap}
+:root{
+  --bg:#07080d; --panel:rgba(18,22,34,.82); --line:rgba(120,180,255,.16);
+  --txt:#e8eefc; --dim:#8b97b5; --blue:#4d9dff; --purple:#8b5cf6; --green:#37e69a;
+  --amber:#ffb454; --glow1:rgba(77,157,255,.16); --glow2:rgba(139,92,246,.14);
+  --grid:rgba(120,180,255,.045); --gridSize:44px;
+  --hover:rgba(120,180,255,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;background:var(--bg);color:var(--txt);
+  font-family:"LcdD","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background-image:
+    radial-gradient(900px 500px at 15% -10%,var(--glow1),transparent 60%),
+    radial-gradient(700px 500px at 90% 0%,var(--glow2),transparent 60%),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:auto,auto,var(--gridSize) var(--gridSize),var(--gridSize) var(--gridSize);
+  padding:48px 18px 64px;
+  transition:background-color .6s ease,color .6s ease;
+}
+.wrap{max-width:1060px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:11px;letter-spacing:.3em;color:var(--blue);text-transform:uppercase;
+  margin-bottom:14px;text-decoration:none}
+h1{font-size:clamp(28px,6vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+h1 span{background:linear-gradient(100deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);margin-top:12px;font-size:14.5px;line-height:1.75;max-width:640px}
+.bar{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 30px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+.pill b{color:var(--txt);font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:#3a4258;flex:none}
+.dot.on{background:var(--green);box-shadow:0 0 10px rgba(55,230,154,.7)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:11px;padding:22px;
+  border-radius:17px;background:var(--panel);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:.22s ease;text-decoration:none;color:inherit;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:var(--hover);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.card::after{content:"";position:absolute;inset:0 auto auto 0;height:2px;width:100%;
+  background:linear-gradient(90deg,var(--blue),var(--purple));opacity:.55}
+.card.beta::after{background:linear-gradient(90deg,var(--amber),var(--purple))}
+.card.old{opacity:.9}
+.card.old::after{background:linear-gradient(90deg,#6f7d9c,#8b97b5)}
+.tag{font-size:10.5px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.card.beta .tag{color:var(--amber)}
+.card.old .tag{color:var(--dim)}
+.card h2{font-size:20px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:600;letter-spacing:.08em;padding:3px 8px;border-radius:999px;
+  background:rgba(77,157,255,.16);border:1px solid rgba(77,157,255,.35);color:#bcd8ff}
+.card.beta .badge{background:rgba(255,180,84,.14);border-color:rgba(255,180,84,.35);color:#ffd39a}
+.card p{font-size:13px;color:var(--dim);line-height:1.7}
+.meta{display:flex;flex-direction:column;gap:5px;margin-top:auto;padding-top:10px;font-size:12px;
+  font-family:"LcdD",ui-monospace,"SF Mono",Menlo,monospace;color:#9fb0d4}
+.meta b{color:var(--txt);font-weight:600;word-break:break-all}
+.go{font-size:13px;font-weight:600;color:var(--blue);margin-top:2px}
+.card.beta .go{color:var(--amber)}
+.card.old .go{color:var(--dim)}
+.sec{margin:34px 0 14px;display:flex;align-items:center;gap:14px;
+  font-size:11.5px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.note{margin-top:26px;padding:18px 20px;border-radius:15px;background:var(--panel);border:1px solid var(--line);
+  font-size:12.5px;color:var(--dim);line-height:1.8}
+.note b{color:var(--txt);font-weight:600}
+footer{margin-top:32px;font-size:11.5px;color:#5d6780;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:#6f7d9c;text-decoration:none}
+footer a:hover{color:var(--blue)}
+.eggline{cursor:pointer;border-bottom:1px dashed rgba(140,160,200,.35)}
+.eggline:hover{color:var(--blue)}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:98;overflow:hidden}
+.fx i{position:absolute;display:block;border-radius:2px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,16px);opacity:0;
+  padding:10px 18px;border-radius:12px;background:rgba(10,13,20,.92);border:1px solid var(--line);
+  color:var(--txt);font-size:12.5px;z-index:100;pointer-events:none;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:opacity .28s ease,transform .28s ease;max-width:86vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+body.shake{animation:shake .6s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{
+  10%,90%{transform:translate(-1px,1px)} 20%,80%{transform:translate(2px,-2px)}
+  30%,50%,70%{transform:translate(-3px,2px)} 40%,60%{transform:translate(-3px,-1px)}
+}
+body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
+.walker{position:fixed;top:9%;left:-70px;z-index:98;pointer-events:none;opacity:.9}
+.backnew{position:fixed;right:16px;top:16px;z-index:60;padding:8px 14px;border-radius:999px;
+  font-size:12px;text-decoration:none;color:var(--txt);background:var(--panel);
+  border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:.2s}
+.backnew:hover{border-color:var(--hover);transform:translateY(-2px)}
+</style>
+<script src="assets/account.js"></script>
+<script src="assets/daily.js" defer></script>
+</head>
+<body>
+<a class="backnew" href="./">返回入口 →</a>
+<div class="wrap">
+  <a class="eyebrow" href="./">← 回到入口 · SCMC</a>
+  <h1>下载 <span>整合包</span></h1>
+  <p class="sub">1.21.1 NeoForge 客户端整合包，稳定版与测试版分开提供。稳定版经过更长时间验证，推荐日常游玩；测试版包含最新模组，可能不稳定。</p>
+
+  <div class="bar">
+    <span class="pill"><i class="dot on"></i>稳定版已发布</span>
+    <span class="pill"><i class="dot" style="background:var(--amber)"></i>测试版可尝鲜</span>
+    <span class="pill">今日主题 <b id="t-theme">—</b></span>
+  </div>
+
+  <div class="sec">当前版本</div>
+  <div class="grid">
+    <!-- 稳定版：最新稳定通道，下载地址固定 modpack-stable -->
+    <a class="card stable" id="pack-stable" href="https://github.com/hahamc15342971950/fuwuqi/releases/download/modpack-stable/1.21.1-NeoForge-stable.zip" target="_blank" rel="noopener">
+      <span class="tag">Stable · 稳定版</span>
+      <h2>稳定版下载 <span class="badge">推荐</span></h2>
+      <p>久经验证的版本，适合日常游玩和开服使用。自带 HMCL 3.17.3，解压即用；内容模组与服务端保持一致。</p>
+      <div class="meta">
+        <span>版本 <b>稳定版</b></span>
+        <span>模组 <b>77 个</b></span>
+        <span>体积 <b>210 MB</b></span>
+        <span>内含 <b>Dragonforged 0.3.1</b></span>
+      </div>
+      <span class="go">下载稳定版 →</span>
+    </a>
+
+    <!-- 测试版：最新测试通道，下载地址固定 modpack-beta -->
+    <a class="card beta" id="pack-beta" href="https://github.com/hahamc15342971950/fuwuqi/releases/download/modpack-beta/1.21.1-NeoForge-beta.zip" target="_blank" rel="noopener">
+      <span class="tag">Beta · 测试版</span>
+      <h2>测试版下载 <span class="badge">最新内容</span></h2>
+      <p>尝鲜通道：在稳定版基础上加入 VanillaBackport、WebDisplays + MCEF、Tiny 系列、Xaero 地图等新模组，可能不稳定。</p>
+      <div class="meta">
+        <span>版本 <b>测试版</b></span>
+        <span>模组 <b>89 个</b></span>
+        <span>体积 <b>353 MB</b></span>
+        <span>内含 <b>Dragonforged 0.3.1</b></span>
+      </div>
+      <span class="go">下载测试版 →</span>
+    </a>
+  </div>
+
+  <!-- 旧版区：当测试版之后直接发布新稳定版时，把被取代的测试版入口挪到这里，标签改成「旧版」并去掉 hidden -->
+  <div id="pack-old-wrap" hidden>
+    <div class="sec">旧版</div>
+    <div class="grid">
+      <a class="card old" id="pack-old" href="#">
+        <span class="tag">Old · 旧版</span>
+        <h2>旧版测试版下载</h2>
+        <p>已被新的稳定版取代的测试版，仅留作回滚使用。</p>
+        <div class="meta">
+          <span>模组 <b>—</b></span>
+          <span>体积 <b>—</b></span>
+        </div>
+        <span class="go">下载旧版 →</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>该选哪个？</b> 只想稳定玩、和朋友联机，下载<strong>稳定版</strong>；想体验最新模组、能接受小问题，下载<strong>测试版</strong>。两个版本都自带 HMCL 3.17.3，解压后直接用 HMCL 打开即可。<br>
+    <b>更新规则：</b>以后每次整合包更新都会标明「测试版」或「稳定版」。如果测试版之后直接发布了稳定版，被取代的测试版会移到上面的<b>旧版</b>区域继续提供下载。
+  </div>
+
+  <footer>
+    <span>Copyright © 2026 hahamc（lsy） · 由豆包编写　<a href="./">返回入口</a></span>
+    <span>
+      <span class="eggline" id="egg-line">今日彩蛋：—</span>
+      <span id="egg-count" style="margin-left:10px">0/10</span>
+      <span id="build" style="margin-left:12px">GitHub Pages · 整合包下载</span>
+    </span>
+  </footer>
+</div>
+</body>
+</html>

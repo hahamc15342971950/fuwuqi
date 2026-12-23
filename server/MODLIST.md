@@ -43,4 +43,4 @@ server/
 
 ## 客户端要装吗
 
-要。玩家的客户端直接下载 Release 里的 `1.21.1-NeoForge.zip`（89 个模组，含 KubeJS 模组）即可；服务端 84 个模组，内容模组与客户端一致，只比客户端少 `iris`、`sodium-extra`、`irisveil`、`xaerominimap`、`xaeroworldmap` 五个纯客户端模组以及 `kubejs-neoforge`、`kubejs-create` 两个 KubeJS 模组，多 `immersive_portals` 和它的 Sable bridge。
+要。玩家的客户端在下载页 `pack.html` 选版本：稳定版 `1.21.1-NeoForge-stable.zip`（77 个模组）或测试版 `1.21.1-NeoForge-beta.zip`（89 个模组，含 KubeJS 模组）；当前服务端按测试版同步，服务端 84 个模组，内容模组与客户端一致，只比客户端少 `iris`、`sodium-extra`、`irisveil`、`xaerominimap`、`xaeroworldmap` 五个纯客户端模组以及 `kubejs-neoforge`、`kubejs-create` 两个 KubeJS 模组，多 `immersive_portals` 和它的 Sable bridge。

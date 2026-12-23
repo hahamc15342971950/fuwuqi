@@ -12,7 +12,9 @@
 | --- | --- | --- |
 | `/` | 主页 | 服务状态卡片 + 全部入口 |
 | `/scratch/` | Scratch 创作台 | 自托管 TurboWarp，支持 3D / Box2D 扩展 |
-| [整合包](https://github.com/hahamc15342971950/fuwuqi/releases/tag/modpack-1.21.1) | 1.21.1 NeoForge 客户端整合包 | 89 个模组，自带 HMCL 3.17.3，与服务端同一套；`353 MB`，从 Release 直链下载 |
+| `/pack.html` | 整合包下载页 | 整合包分稳定版 / 测试版下载；当前稳定版 77 模组 `210 MB`，测试版 89 模组 `353 MB`，均自带 HMCL 3.17.3 |
+| [稳定版整合包](https://github.com/hahamc15342971950/fuwuqi/releases/tag/modpack-stable) | 1.21.1 NeoForge 客户端整合包 | 77 个模组，`210 MB`，久经验证，推荐日常使用 |
+| [测试版整合包](https://github.com/hahamc15342971950/fuwuqi/releases/tag/modpack-beta) | 1.21.1 NeoForge 客户端整合包 | 89 个模组，`353 MB`，包含最新模组（服务端按测试版内容同步） |
 | `/mcjs/` | MCJS 离线版 | 浏览器里跑 Minecraft，R2 WASM-GC 单文件构建。**版权归 Enchantment-Niko，由 MCJS-R2 离线下载器生成，官网 https://mcjs-r2.pages.dev/**，本仓库只做转发托管，未改动其内容 |
 | `/shawarma/` | 沙威玛小店 | 经营类网页小游戏 |
 | `/qwop/` | QWOP 走路 | Q/W 大腿、O/P 小腿 |
@@ -21,6 +23,8 @@
 | `/api/status` | 状态接口 | 仅自建部署时可用：MC 列表 ping + 各服务健康 |
 
 `mcjs / shawarma / qwop / jipai / fei` 这几个页面原本是带豆包埋点壳的应用，进仓库前统一做了清理：去掉 `base href`、slardar 与 collect.js 埋点、评论 iframe、`data-inspector-id`，只保留游戏本体，单文件即可离线运行。
+
+整合包发布规则：以后每次更新会标明「测试版」或「稳定版」。测试版通过后直接发布稳定版时，被取代的测试版会移到下载页的「旧版」区域继续提供下载。
 
 ## 两种部署方式
 
@@ -59,6 +63,7 @@ A 方案不需要任何服务器：`git push` 到 `main`，`.github/workflows/pa
 fuwuqi/
 ├── site/                       静态站（Pages 部署内容）
 │   ├── index.html              主页
+│   ├── pack.html               整合包下载页（稳定版 / 测试版 / 旧版）
 │   ├── scratch/                TurboWarp 构建产物
 │   ├── mcjs/  shawarma/  qwop/  jipai/  fei/
 │   └── _headers                Cloudflare 缓存头
