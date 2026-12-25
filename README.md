@@ -20,6 +20,7 @@
 | `/qwop/` | QWOP 走路 | Q/W 大腿、O/P 小腿 |
 | `/jipai/` | 豪大大鸡排 | 街边小吃经营，一律不切 |
 | `/fei/` | 中国人能飞 | Canvas 街机，点击续力 |
+| `/duck/` | 机器鸭步态实验室 | 六关节双足物理仿真，步态调参、外设与进化训练，支持 SCMC 账号最佳成绩同步 |
 | `/api/status` | 状态接口 | 仅自建部署时可用：MC 列表 ping + 各服务健康 |
 
 `mcjs / shawarma / qwop / jipai / fei` 这几个页面原本是带豆包埋点壳的应用，进仓库前统一做了清理：去掉 `base href`、slardar 与 collect.js 埋点、评论 iframe、`data-inspector-id`，只保留游戏本体，单文件即可离线运行。
@@ -65,7 +66,7 @@ fuwuqi/
 │   ├── index.html              主页
 │   ├── pack.html               整合包下载页（稳定版 / 旧版稳定版）
 │   ├── scratch/                TurboWarp 构建产物
-│   ├── mcjs/  shawarma/  qwop/  jipai/  fei/
+│   ├── mcjs/  shawarma/  qwop/  jipai/  fei/  duck/
 │   └── _headers                Cloudflare 缓存头
 ├── server/                     NeoForge 服务端（1.21.1）
 │   ├── mods/                   84 个模组
