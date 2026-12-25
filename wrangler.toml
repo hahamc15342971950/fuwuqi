@@ -1,0 +1,15 @@
+name = "scmc-data"
+main = "worker/scmc-worker.js"
+compatibility_date = "2026-12-01"
+
+# Cloudflare Workers Builds 在仓库根目录执行 `npx wrangler deploy`，
+# 因此根目录需要这份配置；本地在 worker/ 目录手动部署时仍可用 worker/wrangler.toml。
+
+# SCMC 隧道 WebSocket 中继（全局单实例 TunnelRoom）
+[[durable_objects.bindings]]
+name = "TUNNEL"
+class_name = "TunnelRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TunnelRoom"]
