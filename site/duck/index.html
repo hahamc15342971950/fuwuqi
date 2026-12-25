@@ -255,14 +255,14 @@ s.footL/R  双脚离地高度(m) s.mass   总质量(kg)
       <!-- 外设 -->
       <div class="pane" id="pPeri">
         <div class="hint" style="margin-bottom:10px">
-          最多装 <b id="slotTxt">3</b> 个外设，每个都有重量——重了就走不快，这是真实的取舍。
+          外设槽位不限，想装几件装几件，也不增加重量——它们只改控制能力（力矩、摩擦、感知、阻尼、推力）。
         </div>
         <div class="periph" id="periphs"></div>
         <div class="diy">
-          <label class="diy-head"><input type="checkbox" id="diyOn"> <b>自制外设</b><small>自己定一个，重量和增益都由你说了算</small></label>
-          <div class="diy-row"><span>重量</span><input type="range" id="diyG" min="10" max="200" step="5" value="80"><b id="diyGv">80 g</b></div>
+          <label class="diy-head"><input type="checkbox" id="diyOn"> <b>自制外设</b><small>抓地、力矩、推力自己拉，不占槽位也不算重量</small></label>
           <div class="diy-row"><span>抓地</span><input type="range" id="diyGrip" min="0" max="0.25" step="0.01" value="0.10"><b id="diyGripv">+10%</b></div>
           <div class="diy-row"><span>力矩</span><input type="range" id="diyTq" min="0" max="0.5" step="0.05" value="0.15"><b id="diyTqv">+15%</b></div>
+          <div class="diy-row"><span>推力</span><input type="range" id="diyTh" min="0" max="3" step="0.2" value="1.0"><b id="diyThv">1.0 N</b></div>
         </div>
         <p class="tip" id="massTip"></p>
       </div>
@@ -310,7 +310,7 @@ s.footL/R  双脚离地高度(m) s.mass   总质量(kg)
       <div style="display:grid;gap:8px;margin-top:12px">
         <div class="pitem" style="cursor:default"><div class="ico">①</div><div class="txt"><b>先让它在平地站得住</b><small>俯仰反馈小、步幅大 → 容易前扑；步幅小、抬腿高 → 慢但稳。</small></div></div>
         <div class="pitem" style="cursor:default"><div class="ico">②</div><div class="txt"><b>再上 15 mm 台阶</b><small>前脚掌抬不够高就会踢到台阶边缘。想看过得去的走法，点「载入进阶版」。</small></div></div>
-        <div class="pitem" style="cursor:default"><div class="ico">③</div><div class="txt"><b>加外设、写代码</b><small>陀螺压住俯仰、抓地垫蹬得更实、碳纤减重——同一套动作，装备不同，结局就不同。</small></div></div>
+        <div class="pitem" style="cursor:default"><div class="ico">③</div><div class="txt"><b>加外设、写代码</b><small>陀螺压住俯仰、雷达提前抬腿、风扇帮你顶一把——同一套动作，装备不同，结局就不同。</small></div></div>
       </div>
       <p class="tip" style="margin-top:12px">换了外设就等于换了台机器，原来的步态可能立刻失效——在进化面板里用当前装备重新搜一遍就行。这也是真机调试的日常。</p>
     </div>
@@ -397,12 +397,16 @@ window.DUCK = (function () {
   };
 
   const PERIPH = [
-    { id: 'gyro', ico: '🌀', name: '陀螺稳定器', desc: '反作用轮压住机身，俯仰控制力矩 +8 N·m。', g: 55 },
-    { id: 'grip', ico: '🥾', name: '抓地脚垫', desc: '橡胶底，地面摩擦 ×1.3，蹬地更实。', g: 30 },
-    { id: 'servo', ico: '⚙️', name: '高扭矩舵机', desc: '舵机力矩 ×1.35，但腿变重 40%。', g: 85 },
-    { id: 'radar', ico: '📡', name: '抬腿雷达', desc: '提前 18 cm 发现台阶，自动多抬腿跨过去。', g: 35 },
-    { id: 'tail', ico: '🪶', name: '尾部配重', desc: '重心后移、转动惯量变大，抗前扑但更慢。', g: 70 },
-    { id: 'carbon', ico: '🪁', name: '碳纤骨架', desc: '腿部减重 30%，抬腿更轻快。', g: 15 }
+    { id: 'gyro', ico: '🌀', name: '陀螺稳定器', desc: '反作用轮压住机身：俯仰纠偏力矩 +8 N·m。' },
+    { id: 'servo', ico: '⚙️', name: '高扭矩舵机', desc: '髋关节力矩 ×1.4，蹬地更狠。' },
+    { id: 'knee', ico: '🦵', name: '弹簧膝', desc: '膝关节力矩 ×1.6，抬腿收腿更快。' },
+    { id: 'grip', ico: '🥾', name: '抓地脚垫', desc: '橡胶底：地面摩擦 ×1.12。' },
+    { id: 'spike', ico: '🧲', name: '磁吸防滑钉', desc: '再叠一层抓地：摩擦 ×1.15，蹬得住也刹得住。' },
+    { id: 'radar', ico: '📡', name: '抬腿雷达', desc: '17 cm 内探到台阶，摆动腿提前抬膝。' },
+    { id: 'cam', ico: '👁️', name: '前视摄像头', desc: '探测距离 32 cm，和雷达一起装能更早抬腿。' },
+    { id: 'foot', ico: '🦶', name: '长脚掌', desc: '脚板加长 30%：支撑面更大、前倾更稳，代价是迈步变笨。' },
+    { id: 'wing', ico: '🪶', name: '尾翼', desc: '俯仰阻尼 +2.5，机身摇晃被吃掉。' },
+    { id: 'fan', ico: '💨', name: '涵道风扇', desc: '恒定前推力 1.8 N，帮你顶过台阶边缘。' }
   ];
 
   const LEVELS = [
@@ -416,7 +420,7 @@ window.DUCK = (function () {
 
   // ---------------- 建世界 ----------------
   function build(opt) {
-    const o = Object.assign({ friction: 0.9, gyro: 12, torque: 22, legMul: 1, tail: false, steps: [] }, opt || {});
+    const o = Object.assign({ friction: 0.9, gyro: 12, torque: 22, kneeTorque: 18.7, wingD: 0, footMul: 1, thrust: 0, sense: 0, tail: false, steps: [] }, opt || {});
     const world = new pl.World({ gravity: pl.Vec2(0, -9.8) });
     world.setContinuousPhysics(true);
 
@@ -434,9 +438,6 @@ window.DUCK = (function () {
     if (o.tail) {
       torso.createFixture(pl.Box(0.045, 0.016, pl.Vec2(-GEO.torsoW / 2 - 0.035, 0.012), 0.22), { density: 900, friction: 0.8, filterGroupIndex: -1 });
     }
-    if (o.ballast > 0) {
-      torso.createFixture(pl.Box(0.03, 0.03), { density: o.ballast / 0.0036, friction: 0.8, filterGroupIndex: -1 });
-    }
     torso.setUserData('torso');
 
     const head = world.createBody({ type: 'dynamic', position: pl.Vec2(GEO.torsoW / 2 + 0.012, hipY + GEO.torsoH / 2 + 0.062) });
@@ -453,14 +454,15 @@ window.DUCK = (function () {
       const c1 = pl.Vec2((hip.x + knee.x) / 2, (hip.y + knee.y) / 2);
       const a1 = Math.atan2(knee.y - hip.y, knee.x - hip.x);
       const thigh = world.createBody({ type: 'dynamic', position: c1, angle: a1 });
-      thigh.createFixture(pl.Box(GEO.th / 2 + 0.007, 0.017), { density: 200 * o.legMul, friction: 0.85, filterGroupIndex: -1 });
+      thigh.createFixture(pl.Box(GEO.th / 2 + 0.007, 0.017), { density: 200, friction: 0.85, filterGroupIndex: -1 });
 
       const c2 = pl.Vec2((knee.x + ankle.x) / 2, (knee.y + ankle.y) / 2);
       const a2 = Math.atan2(ankle.y - knee.y, ankle.x - knee.x);
       const shin = world.createBody({ type: 'dynamic', position: c2, angle: a2 });
-      shin.createFixture(pl.Box(GEO.sh / 2 + 0.004, 0.013), { density: 280 * o.legMul, friction: 0.85, filterGroupIndex: -1 });
-      shin.createFixture(pl.Box(GEO.fl / 2, GEO.fh / 2, pl.Vec2(GEO.sh / 2 - GEO.fl / 2, -GEO.fh / 2 + 0.002), 0),
-        { density: 320 * o.legMul, friction: Math.min(1.4, 0.95 * o.friction / 0.9), filterGroupIndex: -1 });
+      shin.createFixture(pl.Box(GEO.sh / 2 + 0.004, 0.013), { density: 280, friction: 0.85, filterGroupIndex: -1 });
+      const fl = GEO.fl * (o.footMul || 1);
+      shin.createFixture(pl.Box(fl / 2, GEO.fh / 2, pl.Vec2(GEO.sh / 2 - GEO.fl + fl / 2, -GEO.fh / 2 + 0.002), 0),
+        { density: 320 * (GEO.fl / fl), friction: Math.min(1.4, 0.95 * o.friction / 0.9), filterGroupIndex: -1 });
       shin.setUserData('leg' + side);
 
       const hipJ = world.createJoint(pl.RevoluteJoint({
@@ -468,7 +470,7 @@ window.DUCK = (function () {
         enableLimit: true, lowerAngle: -1.4, upperAngle: 1.4
       }, torso, thigh, hip));
       const kneeJ = world.createJoint(pl.RevoluteJoint({
-        enableMotor: true, motorSpeed: 0, maxMotorTorque: o.torque * 0.85,
+        enableMotor: true, motorSpeed: 0, maxMotorTorque: o.kneeTorque,
         enableLimit: true, lowerAngle: -2.2, upperAngle: 0.2
       }, thigh, shin, knee));
 
@@ -499,8 +501,8 @@ window.DUCK = (function () {
     hip += cl(g.hipBal * st.pitch + g.hipBalD * st.pv, 0.45);
     knee += cl(g.kneeBal * st.pitch, 0.35);
     // 雷达抬腿辅助
-    if (o.radar && st.stepDist != null && st.stepDist < 0.16 && st.stepDist > -0.04 && ph < g.swing) {
-      const k = 1 - Math.max(0, st.stepDist) / 0.16;
+    if (o.sense > 0 && st.stepDist != null && st.stepDist < o.sense && st.stepDist > -0.04 && ph < g.swing) {
+      const k = 1 - Math.max(0, st.stepDist) / o.sense;
       knee -= 0.50 * k;
     }
     return { hip, knee };
@@ -516,18 +518,17 @@ window.DUCK = (function () {
   function runTrial(opts) {
     const per = opts.periph || {};
     const steps = opts.steps || [];
-    let grams = 0;
-    PERIPH.forEach(p => { if (per[p.id]) grams += p.g; });
     const cus = per.custom || null;
-    if (cus) grams += (cus.g || 0);
+    const tq = 1 + (cus ? (cus.torque || 0) : 0);
     const o = {
       gyro: 12 + (per.gyro ? 8 : 0),
-      torque: 22 * (per.servo ? 1.35 : 1) * (cus ? 1 + (cus.torque || 0) : 1),
-      legMul: (per.servo ? 1.4 : 1) * (per.carbon ? 0.7 : 1),
-      friction: Math.min(1.25, (opts.friction || 0.9) * (per.grip ? 1.06 : 1) * (cus ? 1 + (cus.grip || 0) : 1)),
-      tail: !!per.tail,
-      radar: !!per.radar,
-      ballast: grams / 1000,
+      torque: 22 * (per.servo ? 1.4 : 1) * tq,
+      kneeTorque: 22 * 0.85 * (per.knee ? 1.6 : 1) * tq,
+      friction: Math.min(1.45, (opts.friction || 0.9) * (per.grip ? 1.12 : 1) * (per.spike ? 1.15 : 1) * (cus ? 1 + (cus.grip || 0) : 1)),
+      sense: (per.cam ? 0.32 : 0) + (per.radar ? 0.17 : 0),
+      wingD: per.wing ? 2.5 : 0,
+      footMul: per.foot ? 1.3 : 1,
+      thrust: (per.fan ? 1.8 : 0) + (cus ? (cus.thrust || 0) : 0),
       steps: steps
     };
     const d = build(o);
@@ -557,7 +558,8 @@ window.DUCK = (function () {
         for (const s of steps) { const dd = s.x - (tp.x + 0.10); if (dd > -0.05 && (dmin === null || dd < dmin)) dmin = dd; }
         st.stepDist = dmin;
       }
-      d.torso.applyTorque(Math.max(-o.gyro, Math.min(o.gyro, -(g ? (g.kgP * st.pitch + g.kgD * st.pv) : 9 * st.pitch))), true);
+      d.torso.applyTorque(Math.max(-o.gyro, Math.min(o.gyro, -(g ? (g.kgP * st.pitch + (g.kgD + o.wingD) * st.pv) : 9 * st.pitch))), true);
+      if (o.thrust) d.torso.applyForce(pl.Vec2(o.thrust, 0), d.torso.getWorldCenter(), true);
 
       const targets = [];
       for (const L of d.legs) {
@@ -716,10 +718,9 @@ window.DUCK = (function () {
   D.PERIPH.forEach(p => {
     const el = document.createElement('div');
     el.className = 'pitem';
-    el.innerHTML = '<div class="ico">' + p.ico + '</div><div class="txt"><b>' + p.name + '</b><small>' + p.desc + '</small></div><div class="cost">' + p.g + ' g</div>';
+    el.innerHTML = '<div class="ico">' + p.ico + '</div><div class="txt"><b>' + p.name + '</b><small>' + p.desc + '</small></div>';
     el.onclick = () => {
       const on = !!state.periph[p.id];
-      if (!on && Object.keys(state.periph).length >= 3) { flashMass('外设槽位只有 3 个，先卸一个'); return; }
       state.periph[p.id] = !on;
       el.classList.toggle('on', !on);
       updateMass(); resetTrial();
@@ -727,25 +728,20 @@ window.DUCK = (function () {
     perEl.appendChild(el);
   });
   function updateMass() {
-    let g = Object.keys(state.periph).reduce((a, id) => a + ((D.PERIPH.find(x => x.id === id) || {}).g || 0), 0);
-    if (state.periph.custom) g += state.periph.custom.g || 0;
-    $('#massTip').textContent = '当前外设负载：' + g + ' g（越重迈步越费劲，但很多能力只有装备才能解锁）';
-    $('#slotTxt').textContent = 3 - Object.keys(state.periph).length;
+    const on = D.PERIPH.filter(p => state.periph[p.id]).map(p => p.name);
+    if (state.periph.custom) on.push('自制外设');
+    $('#massTip').textContent = on.length ? ('已装 ' + on.length + ' 件：' + on.join('、')) : '还没装外设。随便装，装多少个都行，也不占重量。';
   }
   /* ---------------- 自制外设 ---------------- */
-  const diy = { g: 80, grip: 0.10, torque: 0.15 };
+  const diy = { grip: 0.10, torque: 0.15, thrust: 1.0 };
   function syncDiy() {
     const on = $('#diyOn').checked;
-    if (on) {
-      if (!state.periph.custom && Object.keys(state.periph).length >= 3) {
-        $('#diyOn').checked = false; flashMass('外设槽位只有 3 个，先卸一个'); return;
-      }
-      state.periph.custom = { g: diy.g, grip: diy.grip, torque: diy.torque };
-    } else delete state.periph.custom;
+    if (on) state.periph.custom = { grip: diy.grip, torque: diy.torque, thrust: diy.thrust };
+    else delete state.periph.custom;
     updateMass(); resetTrial();
   }
   $('#diyOn').onchange = syncDiy;
-  [['#diyG', 'g', v => v + ' g'], ['#diyGrip', 'grip', v => '+' + Math.round(v * 100) + '%'], ['#diyTq', 'torque', v => '+' + Math.round(v * 100) + '%']]
+  [['#diyGrip', 'grip', v => '+' + Math.round(v * 100) + '%'], ['#diyTq', 'torque', v => '+' + Math.round(v * 100) + '%'], ['#diyTh', 'thrust', v => v.toFixed(1) + ' N']]
     .forEach(([sel, key, fmt]) => {
       const el = $(sel);
       el.oninput = () => { diy[key] = +el.value; $(sel + 'v').textContent = fmt(+el.value); syncDiy(); };
@@ -1040,13 +1036,13 @@ window.DUCK = (function () {
     const ankleX = b[0] + Math.cos(b[2]) * sh / 2, ankleY = b[1] + Math.sin(b[2]) * sh / 2;
     capsule(px(hipX), py(hipY), px(kneeX), py(kneeY), 0.034 * s, '#5b6b7c');
     // 脚（小腿上的固定件）
-    const fL = D.GEO.fl, fH = D.GEO.fh;
+    const fL = D.GEO.fl * (state.periph.foot ? 1.3 : 1), fH = D.GEO.fh;
     capsule(px(kneeX), py(kneeY), px(ankleX), py(ankleY), 0.026 * s, '#7b8da0');
-    // 脚板：相对小腿是「L 形」固定件，横着贴地
-    const u = fH / 2, v = fL / 2 - 0.035;
-    const fx = ankleX + u * Math.cos(b[2]) - v * Math.sin(b[2]);
-    const fy = ankleY + u * Math.sin(b[2]) + v * Math.cos(b[2]);
-    const pts = bodyCorners(px(fx), py(fy), fL * s, fH * s, -(b[2] + Math.PI / 2));
+    // 脚板：固定在小腿上的长条，随脚掌加长向前伸
+    const u = D.GEO.sh / 2 - D.GEO.fl + fL / 2, v = -fH / 2 + 0.002;
+    const fx = b[0] + u * Math.cos(b[2]) - v * Math.sin(b[2]);
+    const fy = b[1] + u * Math.sin(b[2]) + v * Math.cos(b[2]);
+    const pts = bodyCorners(px(fx), py(fy), fL * s, fH * s, -b[2]);
     ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
     for (let i = 1; i < 4; i++) ctx.lineTo(pts[i][0], pts[i][1]);
     ctx.closePath();
@@ -1175,7 +1171,7 @@ window.DUCK = (function () {
   };
   // 初始质量显示
   try {
-    const probe = D.runTrial({ genome: state.genome, steps: [], periph: state.periph, duration: 0.02 });
+    const probe = D.runTrial({ genome: state.genome, steps: [], periph: {}, duration: 0.02 });
     $('#hMass').textContent = probe.mass.toFixed(1) + ' kg';
   } catch (e) {}
   // 打开就自己走一遍，省得用户不知道点哪
