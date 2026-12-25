@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><script src="../assets/account.js"></script>
+<head>
+<script src="../assets/i18n-data.js"></script>
+<script src="../assets/i18n.js"></script><script src="../assets/account.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#F6E3B4">
@@ -426,6 +428,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 <script>
 "use strict";
 /* ================= 常量 ================= */
+function T(s){var i=window.SCMC&&window.SCMC.i18n;if(!i)return s;var a=[].slice.call(arguments,1);return a.length?i.t.apply(i,[s].concat(a)):i.t(s);}
 const CFG = {
   dayLen: 90,            // 每天秒数
   targetBase: 50,        // 首日目标金币
@@ -673,7 +676,7 @@ function tryServe(c,quiet){
   if(!S.hand){ SFX.err(); toast('先把沙威玛卷好再交付'); return; }
   const missing=c.order.filter(k=>!S.hand.includes(k));
   const extraArr=S.hand.filter(k=>!c.order.includes(k));
-  const r = c.pat>CFG.perfect?{k:'perfect',mult:1.5,label:'完美'}: (c.pat>CFG.good?{k:'good',mult:1.2,label:'不错'}:{k:'ok',mult:1,label:'一般'});
+  const r = c.pat>CFG.perfect?{k:'perfect',mult:1.5,label:T('完美')}: (c.pat>CFG.good?{k:'good',mult:1.2,label:T('不错')}:{k:'ok',mult:1,label:T('一般')});
   let earn=Math.round((CFG.priceBase+CFG.priceExtra*(c.order.length-1))*r.mult);
   const diff=missing.length+extraArr.length;
   let note='';
@@ -681,9 +684,10 @@ function tryServe(c,quiet){
     const deduct=Math.min(diff, earn-1);          // 少了或多放都会少收钱，至少留 1
     earn-=deduct;
     const parts=[];
-    if(missing.length) parts.push('少了'+missing.length+'样');
-    if(extraArr.length) parts.push('多放'+extraArr.length+'样');
-    note='（'+parts.join('、')+'，客人少付'+deduct+'金币）';
+    if(missing.length && extraArr.length) parts.push(T('少了{0}样、多放{1}样', missing.length, extraArr.length));
+    else if(missing.length) parts.push(T('少了{0}样', missing.length));
+    else parts.push(T('多放{0}样', extraArr.length));
+    note=T('（{0}，客人少付{1}金币）', parts.join(T('、')), deduct);
   }
   S.gold+=earn; S.todayEarn+=earn;
   S.star=Math.min(100,S.star+(r.k==='perfect'?8:(r.k==='good'?5:2)));
@@ -692,7 +696,7 @@ function tryServe(c,quiet){
   SFX[r.k==='perfect'?'perfect':(r.k==='good'?'good':'coin')]();
   const rect=c.el.getBoundingClientRect();
   coinFloat(rect.left+rect.width/2-18, rect.top, '+'+earn);
-  toast(r.label+(r.k==='perfect'?'！真棒':'')+note, quiet);
+  toast(r.label+(r.k==='perfect'?T('！真棒'):'')+note, quiet);
   c.el.classList.add('done');
   setTimeout(()=>{ const i=S.custs.indexOf(c); if(i>=0)S.custs.splice(i,1); c.el.remove(); },320);
   S.hand=null;
@@ -753,8 +757,8 @@ function addToWrap(k){
   ensureAudio();
   if(S.view!=='game'||S.paused) return;
   if(S.hand){ SFX.err(); toast('手上的成品先交付或丢弃'); return; }
-  if(S.wrap.length>=CFG.wrapMax){ SFX.err(); toast('饼塞满了，最多 '+CFG.wrapMax+' 样'); return; }
-  if(S.stock[k]<=0){ SFX.err(); toast('没有'+INGRED[k].name+'库存，先备料'); return; }
+  if(S.wrap.length>=CFG.wrapMax){ SFX.err(); toast(T('饼塞满了，最多 {0} 样', CFG.wrapMax)); return; }
+  if(S.stock[k]<=0){ SFX.err(); toast(T('没有{0}库存，先备料', T(INGRED[k].name))); return; }
   S.stock[k]--; S.wrap.push(k);
   SFX.add();
   renderStock(); renderWrap();
@@ -782,7 +786,7 @@ function discardIt(){
 function renderHUD(){
   setTxt($('hud-gold'),S.gold);
   setTxt($('hud-day'),S.day);
-  setTxt($('hud-goal'),'今日目标 '+S.target+' 金币');
+  setTxt($('hud-goal'),T('今日目标 {0} 金币', S.target));
   setTxt($('hud-star-v'),Math.round(S.star));
 }
 function renderStock(){
@@ -825,8 +829,8 @@ function renderWrap(){
   }else{
     hint.style.display=''; badge.classList.remove('show');
     hint.innerHTML = S.wrap.includes('meat')
-      ? '饼上 '+S.wrap.length+' 样，点<b>卷饼</b>包起来'
-      : (S.wrap.length? '还差<b>烤肉</b>才能卷':'点击食材加入饼皮，<b>烤肉</b>是灵魂');
+      ? T('饼上 {0} 样，点<b>卷饼</b>包起来', S.wrap.length)
+      : (S.wrap.length? T('还差<b>烤肉</b>才能卷') : T('点击食材加入饼皮，<b>烤肉</b>是灵魂'));
   }
 }
 /* ================= 结算 ================= */
@@ -839,19 +843,19 @@ function endDay(){
 }
 function renderOver(){
   const r=S.dayResult;
-  $('over-title').textContent=r.ok?'收工大吉':'今天没达标';
-  $('over-sub').textContent='第 '+S.day+' 天营业结束';
+  $('over-title').textContent=T(r.ok?'收工大吉':'今天没达标');
+  $('over-sub').textContent=T('第 {0} 天营业结束', S.day);
   const stars = S.star>=85?3:(S.star>=60?2:(S.star>=35?1:0));
   const names=['手忙脚乱','新手学徒','熟练师傅','金牌大厨'];
   $('over-rate').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
-  $('over-rate-name').textContent=names[stars];
+  $('over-rate-name').textContent=T(names[stars]);
   $('over-earn').textContent=r.earn;
   $('over-gold').textContent=S.gold;
   $('over-best').textContent=S.bestDay;
   const v=$('over-verdict');
-  v.textContent = r.ok?('达成目标 '+r.target+' 金币，明天客人会更多！'):('还差 '+(r.target-r.earn)+' 金币，再试一次！');
+  v.textContent = r.ok?T('达成目标 {0} 金币，明天客人会更多！', r.target):T('还差 {0} 金币，再试一次！', r.target-r.earn);
   v.className='over-verdict '+(r.ok?'ok':'fail');
-  $('btn-nextday').textContent=r.ok?('开启第 '+(S.day+1)+' 天'):'重试今天';
+  $('btn-nextday').textContent=r.ok?T('开启第 {0} 天', S.day+1):T('重试今天');
   renderShop();
 }
 function renderShop(){
@@ -859,10 +863,10 @@ function renderShop(){
   UPGRADES.forEach(u=>{
     const lv=S.ups[u.id];
     const card=document.createElement('div'); card.className='upg';
-    card.innerHTML='<div class="u-ic">'+ICON(u.ic,24)+'</div><div class="u-info"><div class="u-name">'+u.name+'</div><div class="u-desc">'+u.desc+'</div><div class="u-lv">'+[0,1,2].map(i=>'<i class="'+(i<lv?'on':'')+'"></i>').join('')+'</div></div>';
+    card.innerHTML='<div class="u-ic">'+ICON(u.ic,24)+'</div><div class="u-info"><div class="u-name">'+T(u.name)+'</div><div class="u-desc">'+T(u.desc)+'</div><div class="u-lv">'+[0,1,2].map(i=>'<i class="'+(i<lv?'on':'')+'"></i>').join('')+'</div></div>';
     const btn=document.createElement('button');
     btn.className='u-btn'+(lv>=u.max?' max':'');
-    btn.textContent=lv>=u.max?'MAX':(u.cost[lv]+' 金币');
+    btn.textContent=lv>=u.max?'MAX':T('{0} 金币', u.cost[lv]);
     if(lv<u.max) btn.addEventListener('click',()=>{
       ensureAudio();
       if(S.gold<u.cost[lv]){ SFX.no(); toast('金币不够'); return; }
@@ -877,24 +881,24 @@ function renderShop(){
 function renderItemShop(){
   const list=$('item-list'); if(!list) return;
   list.innerHTML='';
-  $('shop-gold').textContent=S.gold+' 金币';
+  $('shop-gold').textContent=T('{0} 金币', S.gold);
   ITEMS.forEach(it=>{
     const lv=S.items[it.id];
     const card=document.createElement('div'); card.className='upg';
     card.innerHTML='<div class="u-ic">'+ICON(it.ic,24)+'</div>'
-      +'<div class="u-info"><div class="u-name">'+it.name+(lv?'<span class="u-run">运转中</span>':'')+'</div>'
-      +'<div class="u-desc">'+it.desc+'<br>现在每 '+STEP_IV[it.step][lv]+' 秒'+(lv<3?('，升级后 '+STEP_IV[it.step][lv+1]+' 秒'):'')+'</div>'
+      +'<div class="u-info"><div class="u-name">'+T(it.name)+(lv?'<span class="u-run">'+T('运转中')+'</span>':'')+'</div>'
+      +'<div class="u-desc">'+T(it.desc)+'<br>'+T('现在每 {0} 秒', STEP_IV[it.step][lv])+(lv<3?T('，升级后 {0} 秒', STEP_IV[it.step][lv+1]):'')+'</div>'
       +'<div class="u-lv">'+[0,1,2].map(i=>'<i class="'+(i<lv?'on':'')+'"></i>').join('')+'</div></div>';
     const btn=document.createElement('button');
     btn.className='u-btn'+(lv>=3?' max':'');
-    btn.textContent=lv>=3?'MAX':(it.cost[lv]+' 金币');
+    btn.textContent=lv>=3?'MAX':T('{0} 金币', it.cost[lv]);
     if(lv<3){
       btn.addEventListener('click',()=>{
         ensureAudio();
         if(S.gold<it.cost[lv]){ SFX.no(); toast('金币不够'); return; }
         S.gold-=it.cost[lv]; S.items[it.id]++;
         SFX.buy(); save(); renderHUD(); renderItemShop();
-        toast(it.name+' 上岗（Lv'+S.items[it.id]+'）');
+        toast(T('{0} 上岗（Lv{1}）', T(it.name), S.items[it.id]));
       });
     }
     card.appendChild(btn); list.appendChild(card);
@@ -906,7 +910,7 @@ function renderProg(){
   $('prog-count').textContent=S.prog.length+' / 8';
   line.innerHTML='';
   if(!S.prog.length){
-    line.innerHTML='<div class="prog-empty">还没有指令 —— 点下面的积木，排一条流水线</div>';
+    line.innerHTML='<div class="prog-empty">'+T('还没有指令 —— 点下面的积木，排一条流水线')+'</div>';
   }else{
     S.prog.forEach((id,i)=>{
       const st=stepByName(id);
@@ -922,7 +926,7 @@ function renderProg(){
       line.appendChild(card);
       if(i<S.prog.length-1){ const a=document.createElement('span'); a.className='parrow'; a.textContent='→'; line.appendChild(a); }
     });
-    const lp=document.createElement('span'); lp.className='ploop'; lp.textContent='↻ 回到第 1 条';
+    const lp=document.createElement('span'); lp.className='ploop'; lp.textContent=T('↻ 回到第 1 条');
     line.appendChild(lp);
   }
   pool.innerHTML='';
@@ -932,7 +936,7 @@ function renderProg(){
     b.innerHTML=ICON(st.ic,18)+'<span>'+st.name+'</span>';
     b.addEventListener('click',()=>{
       ensureAudio();
-      if(S.prog.length>=8){ SFX.err(); toast('流水线最多 8 条'); return; }
+      if(S.prog.length>=8){ SFX.err(); toast(T('流水线最多 8 条')); return; }
       S.prog.push(st.id); SFX.add(); save(); renderProg();
     });
     pool.appendChild(b);
@@ -1024,7 +1028,7 @@ function renderProgNow(){
   if(!S.prog.length){ tag.classList.remove('show'); return; }
   const st=stepByName(S.prog[S.progPos])||{name:'—',ic:'gear'};
   tag.classList.add('show');
-  setTxt(tag.querySelector('.pn-name'),'自动 · '+st.name);
+  setTxt(tag.querySelector('.pn-name'),T('自动 · {0}', T(st.name)));
   const icEl=tag.querySelector('.pn-ic');
   if(icEl.dataset.id!==st.id){ icEl.dataset.id=st.id; icEl.innerHTML=ICON(st.ic,16); }
 }
@@ -1242,7 +1246,7 @@ function init(){
   });
   $('btn-new').addEventListener('click',()=>{ ensureAudio(); newGame(); });
   const d=load();
-  if(d&&d.day){ $('btn-continue').classList.add('show'); $('btn-continue').textContent='继续营业（第 '+d.day+' 天）'; }
+  if(d&&d.day){ $('btn-continue').classList.add('show'); $('btn-continue').textContent=T('继续营业（第 {0} 天）', d.day); }
   if(d){ S.bestDay=Math.max(S.bestDay||0, d.bestDay||d.bestRate||0); }
   refreshBestTag();
   try {
@@ -1271,11 +1275,12 @@ function syncFromAccount(){
     S.items=Object.assign({autoCut:0,autoFry:0,autoPrep:0,autoWrap:0,autoServe:0}, d.items||{});
     S.prog=Array.isArray(d.prog)?d.prog.slice(0,8):[];
     $('btn-continue').classList.add('show');
-    $('btn-continue').textContent='继续营业（第 '+d.day+' 天）';
+    $('btn-continue').textContent=T('继续营业（第 {0} 天）', d.day);
     setSoundIcon(S.muted);
   }
   refreshBestTag();
 }
+if(window.SCMC&&window.SCMC.i18n){SCMC.i18n.onChange(function(){try{renderHUD();renderWrap();renderStock();renderItemShop();if(S.dayResult)renderOver();if(S.prog&&S.prog.length)renderProg();}catch(e){}});}
 init();
 </script>
 <script src="../assets/game-account.js"></script>

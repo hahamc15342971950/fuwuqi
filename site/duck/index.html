@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script src="../assets/i18n-data.js"></script>
+<script src="../assets/i18n.js"></script>
 <script src="../assets/account.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -654,7 +656,8 @@ window.DUCK = (function () {
    UI
    ============================================================ */
 (function () {
-  const D = window.DUCK;
+  function T(s){var i=window.SCMC&&window.SCMC.i18n;if(!i)return s;var a=[].slice.call(arguments,1);return a.length?i.t.apply(i,[s].concat(a)):i.t(s);}
+const D = window.DUCK;
   const $ = s => document.querySelector(s);
   const state = {
     genome: Object.assign({}, D.PRESETS.flat),
@@ -675,7 +678,7 @@ window.DUCK = (function () {
   D.LEVELS.forEach((lv, i) => {
     const b = document.createElement('button');
     b.className = 'chip' + (i === 0 ? ' on' : '');
-    b.innerHTML = '<b>' + lv.name + '</b><small>' + lv.sub + '</small>';
+    b.innerHTML = '<b>' + T(lv.name) + '</b><small>' + T(lv.sub) + '</small>';
     b.onclick = () => {
       state.level = i;
       [...levelsEl.children].forEach((c, j) => c.classList.toggle('on', j === i));
@@ -690,7 +693,7 @@ window.DUCK = (function () {
   D.GENES.forEach(g => {
     const wrap = document.createElement('div');
     wrap.className = 'slider';
-    wrap.innerHTML = '<div class="row"><span>' + g.label + '</span><b id="v_' + g.k + '"></b></div>';
+    wrap.innerHTML = '<div class="row"><span>' + T(g.label) + '</span><b id="v_' + g.k + '"></b></div>';
     const inp = document.createElement('input');
     inp.type = 'range'; inp.min = g.min; inp.max = g.max; inp.step = g.step; inp.value = state.genome[g.k];
     inp.oninput = () => {
@@ -718,7 +721,7 @@ window.DUCK = (function () {
   D.PERIPH.forEach(p => {
     const el = document.createElement('div');
     el.className = 'pitem';
-    el.innerHTML = '<div class="ico">' + p.ico + '</div><div class="txt"><b>' + p.name + '</b><small>' + p.desc + '</small></div>';
+    el.innerHTML = '<div class="ico">' + p.ico + '</div><div class="txt"><b>' + T(p.name) + '</b><small>' + T(p.desc) + '</small></div>';
     el.onclick = () => {
       const on = !!state.periph[p.id];
       state.periph[p.id] = !on;
@@ -728,9 +731,9 @@ window.DUCK = (function () {
     perEl.appendChild(el);
   });
   function updateMass() {
-    const on = D.PERIPH.filter(p => state.periph[p.id]).map(p => p.name);
-    if (state.periph.custom) on.push('自制外设');
-    $('#massTip').textContent = on.length ? ('已装 ' + on.length + ' 件：' + on.join('、')) : '还没装外设。随便装，装多少个都行，也不占重量。';
+    const on = D.PERIPH.filter(p => state.periph[p.id]).map(p => T(p.name));
+    if (state.periph.custom) on.push(T('自制外设'));
+    $('#massTip').textContent = on.length ? T('已装 {0} 件：{1}', on.length, on.join(T('、'))) : T('还没装外设。随便装，装多少个都行，也不占重量。');
   }
   /* ---------------- 自制外设 ---------------- */
   const diy = { grip: 0.10, torque: 0.15, thrust: 1.0 };
@@ -791,7 +794,7 @@ window.DUCK = (function () {
       fn = new Function('s', codeEl.value);
       fn({ t: 0, pitch: 0, pv: 0, v: 0, x: 0, stepDist: null, mass: 5, footL: 0, footR: 0 });
     } catch (e) {
-      errEl.textContent = '代码有错：' + (e.message || e);
+      errEl.textContent = T('代码有错：') + (e.message || e);
       return;
     }
     state.program = fn;
@@ -813,7 +816,7 @@ window.DUCK = (function () {
     state.trial = null;
     state.play.playing = false; state.play.i = 0;
     $('#hScore').style.display = 'none';
-    $('#hState').textContent = '待机'; $('#hState').className = 'state-badge';
+    $('#hState').textContent = T('待机'); $('#hState').className = 'state-badge';
     $('#hDist').textContent = '0.00 m'; $('#hTime').textContent = '0.00 s';
     $('#hPitch').textContent = '0°';
     draw();
@@ -833,7 +836,7 @@ window.DUCK = (function () {
       });
     } catch (e) {
       console.error(e);
-      $('#codeErr').textContent = '仿真出错：' + (e.message || e);
+      $('#codeErr').textContent = T('仿真出错：') + (e.message || e);
       return;
     }
     res.ms = performance.now() - t0;
@@ -847,11 +850,11 @@ window.DUCK = (function () {
     $('#hMass').textContent = res.mass.toFixed(1) + ' kg';
     $('#hScore').style.display = '';
     $('#hScore').innerHTML = res.endless
-      ? (res.fell ? '摔于 <b>' + res.alive.toFixed(1) + ' s</b>' : '跑满 <b>60 s</b>') + ' · <b>' + res.dist.toFixed(1) + ' m</b>'
-      : '得分 <b>' + res.score.toFixed(2) + '</b>';
-    $('#hState').textContent = res.err ? '代码中断' : (res.fell ? '摔倒了' : (res.endless ? '一直跑' : '站住了'));
+      ? (res.fell ? T('摔于 <b>{0} s</b>', res.alive.toFixed(1)) : T('跑满 <b>60 s</b>')) + ' · <b>' + res.dist.toFixed(1) + ' m</b>'
+      : T('得分 <b>{0}</b>', res.score.toFixed(2));
+    $('#hState').textContent = res.err ? T('代码中断') : (res.fell ? T('摔倒了') : (res.endless ? T('一直跑') : T('站住了')));
     $('#hState').className = 'state-badge' + ((res.fell || res.err) ? ' bad' : '');
-    if (res.err) $('#codeErr').textContent = '运行中断：' + res.err;
+    if (res.err) $('#codeErr').textContent = T('运行中断：{0}', res.err);
     saveRecord(res);
     renderRecords();
     requestAnimationFrame(loop);
@@ -1140,15 +1143,16 @@ window.DUCK = (function () {
     tb.innerHTML = D.LEVELS.map(lv => {
       const r = rec[lv.id];
       const e = rec[lv.id + '::endless'];
-      const rows = ['<tr><td>' + lv.name + '</td><td>' + (r ? '<b>' + r.dist.toFixed(2) + ' m</b>' : '—') + '</td><td>' +
-        (r ? r.score.toFixed(2) : '—') + '</td><td>' + (r ? r.src + (r.fell ? ' · 摔' : ' · 稳') : '—') + '</td></tr>'];
-      if (e) rows.push('<tr class="endless-row"><td>' + lv.name + ' · 一直跑</td><td><b>' + e.dist.toFixed(1) + ' m</b></td><td>' +
-        (e.fell ? '摔于 ' + e.t.toFixed(1) + ' s' : '跑满 60 s') + '</td><td>' + e.src + '</td></tr>');
+      const rows = ['<tr><td>' + T(lv.name) + '</td><td>' + (r ? '<b>' + r.dist.toFixed(2) + ' m</b>' : '—') + '</td><td>' +
+        (r ? r.score.toFixed(2) : '—') + '</td><td>' + (r ? T(r.src) + (r.fell ? T(' · 摔') : T(' · 稳')) : '—') + '</td></tr>'];
+      if (e) rows.push('<tr class="endless-row"><td>' + T('{0} · 一直跑', T(lv.name)) + '</td><td><b>' + e.dist.toFixed(1) + ' m</b></td><td>' +
+        (e.fell ? T('摔于 {0} s', e.t.toFixed(1)) : T('跑满 60 s')) + '</td><td>' + T(e.src) + '</td></tr>');
       return rows.join('');
     }).join('');
   }
   $('#btnClearRec').onclick = () => { try { localStorage.removeItem('ducklab.rec'); } catch (e) {} renderRecords(); };
   renderRecords();
+  try { if (window.SCMC && window.SCMC.i18n) window.SCMC.i18n.onChange(function () { try { renderRecords(); updateMass(); drawPots(); } catch (e) {} }); } catch (e) {}
   // SCMC 账号：登录 / 下载存档 / 退出后刷新最佳成绩表
   try {
     if (window.SCMC && window.SCMC.account) {
@@ -1179,7 +1183,7 @@ window.DUCK = (function () {
   $('#btnEndless').onclick = () => {
     state.endless = !state.endless;
     const b = $('#btnEndless');
-    b.textContent = state.endless ? '一直跑 · 开' : '一直跑';
+    b.textContent = state.endless ? T('一直跑 · 开') : T('一直跑');
     b.classList.toggle('primary', state.endless);
     b.classList.toggle('ghost', !state.endless);
     if (state.endless) { state.play.speed = 2; $('#btnSpeed').textContent = '2×'; }
@@ -1268,10 +1272,7 @@ window.DUCK = (function () {
     $('#evoBest').textContent = best.score.toFixed(2);
     drawSpark();
     const logEl = $('#evoLog');
-    logEl.innerHTML = ('第 <b>' + evo.gen + '</b> 代 · 最佳 ' + best.score.toFixed(2) +
-      ' 分 · 前进 ' + best.dist.toFixed(2) + ' m · ' + (best.fell ? '摔倒' : '站住') +
-      (evo.bestScore === best.score ? ' <b>← 新纪录</b>' : '') +
-      ' · 预览中，满意再点「装上冠军」') + '<br>' + logEl.innerHTML;
+    logEl.innerHTML = T('第 <b>{0}</b> 代 · 最佳 {1} 分 · 前进 {2} m · {3}{4} · 预览中，满意再点「装上冠军」', evo.gen, best.score.toFixed(2), best.dist.toFixed(2), T(best.fell ? '摔倒' : '站住'), (evo.bestScore === best.score ? T(' <b>← 新纪录</b>') : '')) + '<br>' + logEl.innerHTML;
     // 下一代
     const elites = results.slice(0, 10).map(x => x.g);
     const sigma = 0.20 * Math.pow(0.94, evo.gen);
@@ -1285,8 +1286,8 @@ window.DUCK = (function () {
     state.play.i = 0; state.play.playing = true; state.play.last = 0;
     $('#hMass').textContent = state.trial.mass.toFixed(1) + ' kg';
     $('#hScore').style.display = '';
-    $('#hScore').innerHTML = '得分 <b>' + state.trial.score.toFixed(2) + '</b>';
-    $('#hState').textContent = state.trial.fell ? '摔倒了' : '站住了';
+    $('#hScore').innerHTML = T('得分 <b>{0}</b>', state.trial.score.toFixed(2));
+    $('#hState').textContent = state.trial.fell ? T('摔倒了') : T('站住了');
     $('#hState').className = 'state-badge' + (state.trial.fell ? ' bad' : '');
     $('#evoBar').style.width = '0%';
     requestAnimationFrame(loop);

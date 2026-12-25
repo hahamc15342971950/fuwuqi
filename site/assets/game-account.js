@@ -7,6 +7,7 @@
   var A = w.SCMC && w.SCMC.account;
   if (!A) return;
   if (d.getElementById('gaChip')) return;
+  function T(s){ var i=w.SCMC && w.SCMC.i18n; if(!i) return s; var a=[].slice.call(arguments,1); return a.length ? i.t.apply(i,[s].concat(a)) : i.t(s); }
 
   var CSS = [
     '#gaChip{position:fixed;left:12px;top:12px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;',
@@ -104,14 +105,14 @@
 
   function render() {
     var u = A.user;
-    d.getElementById('gaLabel').textContent = u ? (u + ' · 已同步') : '登录 / 存档';
+    d.getElementById('gaLabel').textContent = u ? T('{0} · 已同步', u) : T('登录 / 存档');
     d.getElementById('gaDot').className = u ? 'on' : '';
     d.getElementById('gaLoginBox').style.display = u ? 'none' : '';
     d.getElementById('gaAuthBox').style.display = u ? '' : 'none';
     if (u) {
       var us = A.usage ? A.usage() : { keys: 0, bytes: 0 };
-      d.getElementById('gaWho').textContent = '已登录：' + u + '　存档 ' + us.keys + ' 项 · ' + us.bytes + ' 字节' +
-        (A.hasWrite ? '　（可上传）' : '　（只读，主站配 Worker 后可写）');
+      d.getElementById('gaWho').textContent = T('已登录：{0}　存档 {1} 项 · {2} 字节', u, us.keys, us.bytes) +
+        (A.hasWrite ? T('　（可上传）') : T('　（只读，主站配 Worker 后可写）'));
     }
   }
 
@@ -132,50 +133,50 @@
   function creds() {
     var n = d.getElementById('gaName').value.trim();
     var p = d.getElementById('gaPass').value;
-    if (!n) { say('先填账号名', 'err'); return null; }
-    if (!p) { say('先填密码', 'err'); return null; }
+    if (!n) { say(T('先填账号名'), 'err'); return null; }
+    if (!p) { say(T('先填密码'), 'err'); return null; }
     return { name: n, pass: p };
   }
 
   d.getElementById('gaLogin').addEventListener('click', function () {
     var c = creds(); if (!c) return;
-    busy(true); say('正在登录并下载存档…');
+    busy(true); say(T('正在登录并下载存档…'));
     A.login(c.name, c.pass).then(function (r) {
-      say('登录成功 · 已下载 ' + r.keys + ' 项存档', 'ok'); toast('存档已同步：' + c.name);
+      say(T('登录成功 · 已下载 {0} 项存档', r.keys), 'ok'); toast(T('存档已同步：{0}', c.name));
       d.getElementById('gaPass').value = '';
     }).catch(function (e) { say(e.message || String(e), 'err'); }).finally(function () { busy(false); render(); });
   });
 
   d.getElementById('gaReg').addEventListener('click', function () {
     var c = creds(); if (!c) return;
-    busy(true); say('正在注册…（需要主站填过有写权限的 Token）');
+    busy(true); say(T('正在注册…（需要主站填过有写权限的 Token）'));
     A.register(c.name, c.pass).then(function () {
-      say('注册成功，已登录', 'ok'); toast('账号已创建：' + c.name);
+      say(T('注册成功，已登录'), 'ok'); toast(T('账号已创建：{0}', c.name));
       d.getElementById('gaPass').value = '';
     }).catch(function (e) { say(e.message || String(e), 'err'); }).finally(function () { busy(false); render(); });
   });
 
   d.getElementById('gaPull').addEventListener('click', function () {
-    busy(true); say('正在下载…');
+    busy(true); say(T('正在下载…'));
     A.pull().then(function (r) {
-      say('已下载 ' + r.keys + ' 项存档', 'ok'); toast('已下载最新存档');
+      say(T('已下载 {0} 项存档', r.keys), 'ok'); toast(T('已下载最新存档'));
     }).catch(function (e) { say(e.message || String(e), 'err'); }).finally(function () { busy(false); render(); });
   });
 
   d.getElementById('gaPush').addEventListener('click', function () {
-    busy(true); say('正在上传…');
+    busy(true); say(T('正在上传…'));
     A.push().then(function (r) {
-      say('已上传 ' + r.keys + ' 项存档（commit ' + String(r.sha || '').slice(0, 7) + '）', 'ok'); toast('存档已上传');
+      say(T('已上传 {0} 项存档（commit {1}）', r.keys, String(r.sha || '').slice(0, 7)), 'ok'); toast(T('存档已上传'));
     }).catch(function (e) { say(e.message || String(e), 'err'); }).finally(function () { busy(false); render(); });
   });
 
   d.getElementById('gaOut').addEventListener('click', function () {
-    A.logout(); say('已退出，当前是本机未登录状态'); render();
+    A.logout(); say(T('已退出，当前是本机未登录状态')); render();
   });
 
   A.onChange(function (ev, extra) {
-    if (ev === 'pull-done' && extra && extra.keys != null) { toast('已从账号下载 ' + extra.keys + ' 项存档'); }
-    if (ev === 'push-done' && extra && extra.keys != null) { toast('存档已上传 · ' + extra.keys + ' 项'); }
+    if (ev === 'pull-done' && extra && extra.keys != null) { toast(T('已从账号下载 {0} 项存档', extra.keys)); }
+    if (ev === 'push-done' && extra && extra.keys != null) { toast(T('存档已上传 · {0} 项', extra.keys)); }
     render();
   });
 

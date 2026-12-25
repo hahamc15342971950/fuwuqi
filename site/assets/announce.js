@@ -4,6 +4,9 @@
  * Worker 地址取 localStorage 的 scmc.acct.worker（主站账号面板里可改），默认用线上的 scmc-data Worker。
  * 要改公告内容：改 scmc-data 仓库根目录的 announce.json，不用改这个文件。 */
 (function (w, d) {
+  // 暂时隐藏开屏公告：改回 true 即可恢复
+  var ENABLED = false;
+  if (!ENABLED) return;
   var DEFAULT_WORKER = 'https://scmc-data.83166954.workers.dev';
   var POLL_MS = 60 * 1000;
   // Worker 拉不到时的兜底（内容与线上 announce.json 一致）
