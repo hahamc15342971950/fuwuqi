@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SCMC · 整合包下载</title>
-<meta name="description" content="SCMC 1.21.1 NeoForge 整合包下载：当前稳定版，旧版稳定版留作回滚。">
+<title>SCMC · 下载</title>
+<meta name="description" content="SCMC 下载页：1.21.1 NeoForge 整合包（当前稳定版、旧版稳定版）与 DeskPilot 1.1.1 桌面端安装包。">
 <style>
 @font-face{font-family:"LcdD";src:url("assets/LcdD.ttf") format("truetype");font-display:swap}
 :root{
@@ -104,8 +104,8 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
 <a class="backnew" href="./">返回入口 →</a>
 <div class="wrap">
   <a class="eyebrow" href="./">← 回到入口 · SCMC</a>
-  <h1>下载 <span>整合包</span></h1>
-  <p class="sub">1.21.1 NeoForge 客户端整合包。当前推荐稳定版；上一版稳定版留在旧版区供回滚，原测试版已下架。</p>
+  <h1>下载 <span>整合包与工具</span></h1>
+  <p class="sub">1.21.1 NeoForge 客户端整合包：当前推荐稳定版，上一版稳定版留在旧版区供回滚，原测试版已下架。下方附 DeskPilot 1.1.1 Windows / Linux 桌面端安装包。</p>
 
   <div class="bar">
     <span class="pill"><i class="dot on"></i>稳定版已发布</span>
@@ -149,9 +149,39 @@ body.invert{filter:invert(1) hue-rotate(180deg);transition:filter .25s ease}
     </div>
   </div>
 
+  <div class="sec">桌面工具</div>
+  <div class="grid">
+    <a class="card" id="deskpilot-windows" href="https://github.com/hahamc15342971950/fuwuqi/releases/download/deskpilot-1.1.1/DeskPilot-Setup-1.1.1-Windows.bat" target="_blank" rel="noopener">
+      <span class="tag">DeskPilot · Windows</span>
+      <h2>DeskPilot 1.1.1 <span class="badge">安装包</span></h2>
+      <p>Windows 单文件安装程序，已内嵌 DeskPilot 本体、独立 Python 3.12 与全部依赖。无需联网、无需管理员权限，双击运行即可安装到 <code>%LOCALAPPDATA%\DeskPilot</code>。</p>
+      <div class="meta">
+        <span>系统 <b>Windows</b></span>
+        <span>版本 <b>1.1.1</b></span>
+        <span>体积 <b>25 MB</b></span>
+        <span>安装 <b>双击 DeskPilot-Setup-1.1.1-Windows.bat</b></span>
+      </div>
+      <span class="go">下载 Windows 安装包 →</span>
+    </a>
+
+    <a class="card" id="deskpilot-linux" href="https://github.com/hahamc15342971950/fuwuqi/releases/download/deskpilot-1.1.1/DeskPilot-Setup-1.1.1-Linux.sh" target="_blank" rel="noopener">
+      <span class="tag">DeskPilot · Linux</span>
+      <h2>DeskPilot 1.1.1 <span class="badge">安装包</span></h2>
+      <p>Linux 单文件自解压安装程序，已内嵌 DeskPilot 本体、依赖 wheel 与选装组件，支持 x86_64 / aarch64。完全离线、不需要 root，需系统已有 Python 3.10~3.13。</p>
+      <div class="meta">
+        <span>系统 <b>Linux x86_64 / aarch64</b></span>
+        <span>版本 <b>1.1.1</b></span>
+        <span>体积 <b>95 MB</b></span>
+        <span>安装 <b>bash DeskPilot-Setup-1.1.1-Linux.sh</b></span>
+      </div>
+      <span class="go">下载 Linux 安装包 →</span>
+    </a>
+  </div>
+
   <div class="note">
     <b>该选哪个？</b> 日常游玩、和朋友联机请下载<strong>稳定版</strong>（90 个模组，434 MB）；旧版稳定版（77 个模组，210 MB）只用于回滚。两个包都自带 HMCL 3.17.3，解压后直接用 HMCL 打开即可。<br>
-    <b>更新规则：</b>以后每次整合包更新都会标明「测试版」或「稳定版」。测试版如有重大问题会直接下架；旧版区只保留上一版稳定版供回滚。
+    <b>更新规则：</b>以后每次整合包更新都会标明「测试版」或「稳定版」。测试版如有重大问题会直接下架；旧版区只保留上一版稳定版供回滚。<br>
+    <b>DeskPilot：</b>Windows 双击 <code>.bat</code> 安装；Linux 运行 <code>bash DeskPilot-Setup-1.1.1-Linux.sh</code> 安装（需要 Python 3.10~3.13）。
   </div>
 
   <footer>
