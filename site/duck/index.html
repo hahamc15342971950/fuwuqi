@@ -276,13 +276,13 @@ s.footL/R  双脚离地高度(m) s.mass   总质量(kg)
         </div>
         <canvas id="spark" width="700" height="136"></canvas>
         <div class="copy" style="margin-top:10px">
-          <button class="btn primary small" id="btnEvo1">跑 1 代（24 只）</button>
+          <button class="btn primary small" id="btnEvo1">跑 1 代（64 只）</button>
           <button class="btn small" id="btnEvoAuto">自动进化</button>
           <button class="btn small" id="btnEvoApply">装上冠军</button>
         </div>
         <div class="progress"><i id="evoBar"></i></div>
         <div class="log" id="evoLog"></div>
-        <p class="tip">每代 24 只，每只跑 6 秒，评分＝前进距离＋站稳时间－摇晃惩罚。在「15 mm 台阶」关卡上训练，才会学到抬腿。</p>
+        <p class="tip">每代 64 只，每只跑 6 秒，评分＝前进距离＋站稳时间－摇晃惩罚。想着到抬腿，就切到「15 mm 台阶」关卡上训练。</p>
       </div>
 
       <!-- 成绩 -->
@@ -1201,7 +1201,7 @@ window.DUCK = (function () {
   function resetEvo() {
     evo.gen = 0; evo.tried = 0; evo.best = null; evo.bestScore = -1e9; evo.history = [];
     evo.pop = [Object.assign({}, state.genome)];
-    for (let i = 1; i < 24; i++) evo.pop.push(i < 6 ? D.mutG(state.genome, 0.22) : D.randG());
+    for (let i = 1; i < 64; i++) evo.pop.push(i < 16 ? D.mutG(state.genome, 0.22) : D.randG());
     $('#evoGen').textContent = 0; $('#evoTried').textContent = 0; $('#evoBest').textContent = '—';
     $('#evoLog').innerHTML = '';
     drawSpark();
@@ -1214,9 +1214,15 @@ window.DUCK = (function () {
     g2.clearRect(0, 0, W, H);
     g2.fillStyle = '#0b1218'; g2.fillRect(0, 0, W, H);
     const hist = evo.history;
-    if (hist.length < 2) {
+    if (!hist.length) {
       g2.fillStyle = '#3d5063'; g2.font = '22px "LcdD","Noto Sans SC",sans-serif';
       g2.fillText('等待第一代结果…', 16, H / 2 + 8);
+      return;
+    }
+    if (hist.length === 1) {
+      g2.beginPath(); g2.arc(28, H / 2, 5, 0, 7); g2.fillStyle = '#f7c948'; g2.fill();
+      g2.fillStyle = '#5b7288'; g2.font = '13px "LcdD","JetBrains Mono",monospace';
+      g2.fillText('第 1 代  ' + hist[0].toFixed(2), 42, H / 2 + 5);
       return;
     }
     const mn = Math.min(...hist), mx = Math.max(...hist);
@@ -1251,7 +1257,7 @@ window.DUCK = (function () {
       evo.tried++;
       $('#evoBar').style.width = ((i + 1) / evo.pop.length * 100) + '%';
       $('#evoTried').textContent = evo.tried;
-      if (i % 4 === 3) await new Promise(r2 => setTimeout(r2, 0));
+      if (i % 8 === 7) await new Promise(r2 => setTimeout(r2, 0));
     }
     results.sort((a, b) => b.score - a.score);
     const best = results[0];
@@ -1267,10 +1273,10 @@ window.DUCK = (function () {
       (evo.bestScore === best.score ? ' <b>← 新纪录</b>' : '') +
       ' · 预览中，满意再点「装上冠军」') + '<br>' + logEl.innerHTML;
     // 下一代
-    const elites = results.slice(0, 6).map(x => x.g);
+    const elites = results.slice(0, 10).map(x => x.g);
     const sigma = 0.20 * Math.pow(0.94, evo.gen);
     const next = elites.slice();
-    while (next.length < 24) next.push(D.mutG(elites[Math.floor(Math.random() * elites.length)], sigma));
+    while (next.length < 64) next.push(D.mutG(elites[Math.floor(Math.random() * elites.length)], sigma));
     evo.pop = next;
     // 只预览冠军，不动你手上的参数（想用就点「装上冠军」）
 
