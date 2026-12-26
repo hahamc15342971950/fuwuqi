@@ -111,7 +111,7 @@
     var parent = node.parentNode;
     if (!parent || (parent.nodeType === 1 && SKIP[parent.tagName])) return;
     var cur = node.nodeValue;
-    if (!cur || !/[\u4e00-\u9fff]/.test(cur)) return;
+    if (!cur || !/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(cur)) return;
     if (current === 'zh-CN') {
       var src = nodeSrc.get(node);
       if (src != null && src !== cur) { node.nodeValue = src; nodeSrc.delete(node); }
@@ -139,14 +139,14 @@
       if (a === 'value' && !(el.tagName === 'INPUT' && /^(button|submit|reset)$/i.test(el.type || ''))) continue;
       if (!el.hasAttribute(a)) continue;
       var cur = el.getAttribute(a);
-      if (!cur || !/[\u4e00-\u9fff]/.test(cur)) continue;
+      if (!cur || !/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(cur)) continue;
       if (!map) { map = {}; attrSrc.set(el, map); }
       if (current === 'zh-CN') {
         if (map[a] != null && map[a] !== cur) el.setAttribute(a, map[a]);
         continue;
       }
       if (map[a] == null) map[a] = cur;
-      else if (el.__scmcAttrLast && el.__scmcAttrLast[a] !== cur && cur !== map[a] && !/[\u4e00-\u9fff]/.test(cur)) {
+      else if (el.__scmcAttrLast && el.__scmcAttrLast[a] !== cur && cur !== map[a] && !/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(cur)) {
         // 页面脚本用翻译后的值重设了属性，保持原值
       } else if (map[a] !== cur && el.__scmcAttrLast && el.__scmcAttrLast[a] === cur) {
         // 已经是译文

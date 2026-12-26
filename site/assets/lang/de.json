@@ -702,5 +702,8 @@
  "人流量": "Kundenandrang",
  "{0}，客人少付了": "{0} — Kunde zahlte weniger",
  "客人等不及，气走了": "Kunde wurde ungeduldig und ging wütend",
- "点一种口味撒上去<br>再按客人要求切或不切": "Eine Sorte anklicken zum Bestreuen<br>Dann nach Wunsch schneiden oder nicht"
+ "点一种口味撒上去<br>再按客人要求切或不切": "Eine Sorte anklicken zum Bestreuen<br>Dann nach Wunsch schneiden oder nicht",
+ "。": ".",
+ "：": ": ",
+ "DeskPilot：": "DeskPilot: "
 }

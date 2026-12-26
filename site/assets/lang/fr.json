@@ -702,5 +702,8 @@
  "人流量": "Affluence",
  "{0}，客人少付了": "{0} — le client a payé moins",
  "客人等不及，气走了": "Le client a perdu patience et est parti fâché",
- "点一种口味撒上去<br>再按客人要求切或不切": "Cliquez sur un goût pour saupoudrer<br>Puis coupez ou non selon la demande"
+ "点一种口味撒上去<br>再按客人要求切或不切": "Cliquez sur un goût pour saupoudrer<br>Puis coupez ou non selon la demande",
+ "。": ".",
+ "：": " : ",
+ "DeskPilot：": "DeskPilot : "
 }

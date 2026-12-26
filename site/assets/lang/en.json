@@ -702,5 +702,8 @@
  "人流量": "Customer flow",
  "{0}，客人少付了": "{0} — customer paid less",
  "客人等不及，气走了": "Customer ran out of patience and left angry",
- "点一种口味撒上去<br>再按客人要求切或不切": "Click a flavor to sprinkle it<br>Then cut or not cut as requested"
+ "点一种口味撒上去<br>再按客人要求切或不切": "Click a flavor to sprinkle it<br>Then cut or not cut as requested",
+ "。": ".",
+ "：": ": ",
+ "DeskPilot：": "DeskPilot: "
 }
