@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const langs = ['en', 'ja', 'ru', 'fr', 'de'];
+const langs = ['zh-TW', 'en', 'ja', 'ru', 'fr', 'de'];
 const data = {};
 for (const l of langs) {
   data[l] = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'lang', l + '.json'), 'utf8'));

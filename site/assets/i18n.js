@@ -1,5 +1,5 @@
 'use strict';
-/* SCMC 多语言引擎（中文 / English / 日本語 / Русский / Français / Deutsch）
+/* SCMC 多语言引擎（简体中文 / 繁體中文 / English / 日本語 / Русский / Français / Deutsch）
  * 用法：页面先引入 assets/i18n-data.js，再引入本文件。
  * 会自动翻译 DOM 文本、占位符/标题/aria 等属性以及 Canvas 文字，并注入右下角语言切换器。
  * 也可以主动调用：SCMC.i18n.t('待翻译文案 {0}', value) / SCMC.i18n.setLang('en') / SCMC.i18n.onChange(fn)
@@ -7,6 +7,7 @@
 (function (w, d) {
   var LANGS = [
     { id: 'zh-CN', label: '简体中文' },
+    { id: 'zh-TW', label: '繁體中文' },
     { id: 'en', label: 'English' },
     { id: 'ja', label: '日本語' },
     { id: 'ru', label: 'Русский' },
