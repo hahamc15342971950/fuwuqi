@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | `/` | 主页 | 服务状态卡片 + 全部入口 |
 | `/scratch/` | Scratch 创作台 | 自托管 TurboWarp，支持 3D / Box2D 扩展 |
-| `/pack.html` | 下载页 | 整合包：当前稳定版 90 模组 `434 MB`、旧版稳定版 77 模组 `210 MB`（原测试版因重大问题下架），均自带 HMCL 3.17.3；另提供 DeskPilot 1.1.2 Windows / Linux 安装包 |
+| `/pack.html` | 下载页 | 整合包：当前稳定版 90 模组 `434 MB`、旧版稳定版 77 模组 `210 MB`（原测试版因重大问题下架），均自带 HMCL 3.17.3；另提供 DeskPilot 1.1.5 Windows / Linux 安装包 |
 | [稳定版整合包](https://github.com/hahamc15342971950/fuwuqi/releases/tag/modpack-stable) | 1.21.1 NeoForge 客户端整合包 | 90 个模组，`434 MB`，最新验证通过的稳定版，推荐日常使用 |
 | [旧版稳定版整合包](https://github.com/hahamc15342971950/fuwuqi/releases/tag/modpack-stable-old) | 1.21.1 NeoForge 客户端整合包 | 77 个模组，`210 MB`，上一版稳定版，下载页旧版区留作回滚 |
 | `/mcjs/` | MCJS 离线版 | 浏览器里跑 Minecraft，R2 WASM-GC 单文件构建。**版权归 Enchantment-Niko，由 MCJS-R2 离线下载器生成，官网 https://mcjs-r2.pages.dev/**，本仓库只做转发托管，未改动其内容 |
