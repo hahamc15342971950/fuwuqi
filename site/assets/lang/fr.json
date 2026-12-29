@@ -710,5 +710,7 @@
  "启动器 · Windows": "Lanceur · Windows",
  "HMCL 3.17.3 启动器，整合包中已自带；需要单独下载、重装或更换启动器时可直接使用。": "Lanceur HMCL 3.17.3, déjà inclus dans le modpack ; à télécharger séparément pour le réinstaller ou changer de lanceur.",
  "下载启动器 →": "Télécharger le lanceur →",
- "文件": "Fichier"
+ "文件": "Fichier",
+ "启动器 · HMCL 3.18.SNAPSHOT": "Lanceur · HMCL 3.18.SNAPSHOT",
+ "HMCL 3.18.SNAPSHOT 插件化改造版，包含 Windows / Linux 启动器、安装包、插件与完整说明文档，需要 Java 17 及以上；整合包内已自带 HMCL 3.17.3，可在此单独下载或替换。": "Version HMCL 3.18.SNAPSHOT avec plugins : lanceurs Windows / Linux, installateurs, plugins et documentation complète ; nécessite Java 17+. Le modpack inclut HMCL 3.17.3 ; téléchargez ou remplacez-le séparément ici."
 }
