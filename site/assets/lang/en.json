@@ -711,7 +711,7 @@
  "上一版稳定版（90 个模组），仅留作回滚使用，日常游玩请下载上面的新稳定版。": "The previous stable (90 mods), kept only for rollback; for daily play download the new stable above.",
  "90 个": "90",
  "（98 个模组，462 MB）；旧版稳定版（90 个模组，434 MB）只用于回滚。稳定版自带 HMCL 3.18.SNAPSHOT，旧版稳定版自带 HMCL 3.17.3，解压后直接用 HMCL 打开即可。": "(98 mods, 462 MB); the old stable (90 mods, 434 MB) is only for rollback. The stable includes HMCL 3.18.SNAPSHOT and the old stable includes HMCL 3.17.3 — unzip and open with HMCL.",
- "HMCL 3.18.SNAPSHOT 插件化改造版，包含 Windows / Linux 启动器、安装包、插件与完整说明文档，需要 Java 17 及以上；稳定版整合包内已自带 HMCL 3.18.SNAPSHOT，可在此单独下载或替换。": "HMCL 3.18.SNAPSHOT plugin-enabled build with Windows / Linux launchers, installers, plugins and full docs; requires Java 17+. The stable modpack already bundles HMCL 3.18.SNAPSHOT; download or replace it separately here.",
  "稳定版 98 模组 · DeskPilot 1.1.9": "Stable 98 mods · DeskPilot 1.1.9",
- "源码仓库（GitHub）": "Source repository (GitHub)"
+ "源码仓库（GitHub）": "Source repository (GitHub)",
+ "HMCL 3.18.SNAPSHOT 插件化改造版，包含 Windows / Linux 启动器、安装包、插件与完整说明文档，新增 GitHub / Gitee 模组下载源与自动 Gradle 编译，需要 Java 17 及以上；稳定版整合包内已自带 HMCL 3.18.SNAPSHOT，可在此单独下载或替换。": "HMCL 3.18.SNAPSHOT plugin-enabled build with Windows / Linux launchers, installers, plugins and full docs, plus GitHub / Gitee mod sources with automatic Gradle builds; requires Java 17+. The stable modpack already bundles HMCL 3.18.SNAPSHOT; download or replace it separately here."
 }
