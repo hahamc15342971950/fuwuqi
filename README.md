@@ -15,7 +15,7 @@
 | `/pack.html` | 下载页 | 整合包：当前稳定版 98 模组 `462 MB`（自带 HMCL 3.18.SNAPSHOT）、旧版稳定版 90 模组 `434 MB`（自带 HMCL 3.17.3，原测试版因重大问题下架）；下载页可单独下载 HMCL 3.18.SNAPSHOT 启动器全套文件与源码仓库，另提供 DeskPilot 1.1.9 Windows / Linux 安装包 |
 | [稳定版整合包](https://github.com/hahamc15342971950/fuwuqi/releases/tag/modpack-stable) | 1.21.1 NeoForge 客户端整合包 | 98 个模组，`462 MB`，最新验证通过的稳定版，补回 createutilities 并清理重复旧版，推荐日常使用 |
 | [旧版稳定版整合包](https://github.com/hahamc15342971950/fuwuqi/releases/tag/modpack-stable-old) | 1.21.1 NeoForge 客户端整合包 | 90 个模组，`434 MB`，上一版稳定版，下载页旧版区留作回滚 |
-| [HMCL 插件版源码](https://github.com/hahamc15342971950/HMCL-plugin-edition) | 启动器源码仓库 | HMCL 3.18.SNAPSHOT 插件化改造版源码，支持 GitHub / Gitee 模组下载与自动 Gradle 编译，GPL-3.0-or-later，公开可读 |
+| [HMCL 插件版源码](https://github.com/hahamc15342971950/HMCL-plugin-edition) | 启动器源码仓库 | HMCL 3.18.SNAPSHOT 插件化改造版源码，支持自动选择下载源、CurseForge MCIM 镜像、Gitee 模组源与自动 Gradle 编译，GPL-3.0-or-later，公开可读 |
 | `/mcjs/` | MCJS 离线版 | 浏览器里跑 Minecraft，R2 WASM-GC 单文件构建。**版权归 Enchantment-Niko，由 MCJS-R2 离线下载器生成，官网 https://mcjs-r2.pages.dev/**，本仓库只做转发托管，未改动其内容 |
 | `/shawarma/` | 沙威玛小店 | 经营类网页小游戏 |
 | `/qwop/` | QWOP 走路 | Q/W 大腿、O/P 小腿 |

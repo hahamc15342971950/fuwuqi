@@ -711,5 +711,5 @@
  "（98 个模组，462 MB）；旧版稳定版（90 个模组，434 MB）只用于回滚。稳定版自带 HMCL 3.18.SNAPSHOT，旧版稳定版自带 HMCL 3.17.3，解压后直接用 HMCL 打开即可。": "（98 個模組，462 MB）；舊版穩定版（90 個模組，434 MB）只用於回滾。穩定版自帶 HMCL 3.18.SNAPSHOT，舊版穩定版自帶 HMCL 3.17.3，解壓後直接用 HMCL 開啟即可。",
  "稳定版 98 模组 · DeskPilot 1.1.9": "穩定版 98 模組 · DeskPilot 1.1.9",
  "源码仓库（GitHub）": "原始碼倉庫（GitHub）",
- "HMCL 3.18.SNAPSHOT 插件化改造版，包含 Windows / Linux 启动器、安装包、插件与完整说明文档，新增 GitHub / Gitee 模组下载源与自动 Gradle 编译，需要 Java 17 及以上；稳定版整合包内已自带 HMCL 3.18.SNAPSHOT，可在此单独下载或替换。": "HMCL 3.18.SNAPSHOT 外掛改造版，包含 Windows / Linux 啟動器、安裝包、外掛與完整說明文件，新增 GitHub / Gitee 模組下載來源與自動 Gradle 編譯，需要 Java 17 及以上；穩定版整合包內已自帶 HMCL 3.18.SNAPSHOT，可在此單獨下載或替換。"
+ "HMCL 3.18.SNAPSHOT 插件化改造版，包含 Windows / Linux 启动器、安装包、插件与完整说明文档，支持自动选择下载源（Modrinth / CurseForge / GitHub）、CurseForge 无 Key 时走 MCIM 镜像、Gitee 模组源与自动 Gradle 编译，需要 Java 17 及以上；稳定版整合包内已自带 HMCL 3.18.SNAPSHOT，可在此单独下载或替换。": "HMCL 3.18.SNAPSHOT 外掛改造版，包含 Windows / Linux 啟動器、安裝包、外掛與完整說明文件，支援自動選擇下載來源（Modrinth / CurseForge / GitHub）、CurseForge 無 Key 時走 MCIM 鏡像、Gitee 模組來源與自動 Gradle 編譯，需要 Java 17 及以上；穩定版整合包內已自帶 HMCL 3.18.SNAPSHOT，可在此單獨下載或替換。"
 }
